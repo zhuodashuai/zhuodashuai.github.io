@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "kind": "actual-published125-git-blobs",
+  "gitCommit": "4e5efdc32665d29cb46520018605d0d0f9797abf",
+  "files": [
+    {
+      "file": "vocab/dictionary.html",
+      "gitBlob": "4b8289be59370319ea0a191c265e98901aa70ba9",
+      "bytes": 7911,
+      "sha256": "634cc635a41171d0cd2bb47ad9dac8f5098daf3443ce8a7a4ece6b9b2619058f",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/dictionary.html"
+    },
+    {
+      "file": "vocab/index.html",
+      "gitBlob": "96ac31c825cb43d36ed660967fceb09879fe49c3",
+      "bytes": 14536,
+      "sha256": "745f027c7ae12af45d3e8c3e9b05fc0701b15d19673007dfe81a6b036ff07577",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/index.html"
+    },
+    {
+      "file": "vocab/js/chinese-query-cache.js",
+      "gitBlob": "41d73bd04a7ae8f6b9b6ec3fe81c2a4b647b8f9e",
+      "bytes": 21608,
+      "sha256": "a7295f52b5a3295eb1c02dddfb9098389905d10a5d98bb67839428135dd2727b",
+      "storage": "tooling/dictionary/query-cache-origins/4497ffbbad7fe1bf8e739fd871a77b7408540db6aded8cad58a49961197f3259/kernel/vocab/js/chinese-query-cache.js"
+    },
+    {
+      "file": "vocab/js/chinese-ranking.js",
+      "gitBlob": "28c032da156a8472c1f4a14ece5bbe0550c8646e",
+      "bytes": 17208,
+      "sha256": "abde8c3d84ac8ab3d184eced3650c9fec7e0baa8e89a67c62b10a86a62844ac9",
+      "storage": "tooling/dictionary/query-cache-origins/4497ffbbad7fe1bf8e739fd871a77b7408540db6aded8cad58a49961197f3259/kernel/vocab/js/chinese-ranking.js"
+    },
+    {
+      "file": "vocab/js/dictionary-app-v108.js",
+      "gitBlob": "ea5fb4fd87bdcac168cb1022ff84bf6804893d73",
+      "bytes": 27488,
+      "sha256": "0973b981cd646edfe5f3e7578b595731d30c3a336c453f06d3dad408f0046d78",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/dictionary-app-v108.js"
+    },
+    {
+      "file": "vocab/js/dictionary-app-v109.js",
+      "gitBlob": "01ce64525e82aa9334e365d12dd5c16dc5f7fef1",
+      "bytes": 40660,
+      "sha256": "cdcbe52775e7686304f984f7044ed5bf6acae8be9d71bbe41c7547d833b7d602",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/dictionary-app-v109.js"
+    },
+    {
+      "file": "vocab/js/dictionary-app.js",
+      "gitBlob": "a96f0c951a81d35c1aa51d2c16a743b0dcdf246b",
+      "bytes": 40135,
+      "sha256": "30844ac35c60c296d71e24746a06037cccf04d6916335deb81a3d1952688a9a2",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/dictionary-app.js"
+    },
+    {
+      "file": "vocab/js/dictionary-entry-v109.js",
+      "gitBlob": "a9e9257ea600e194b11af1a9e858f762eece23c1",
+      "bytes": 703,
+      "sha256": "3f97cf1df246e3d637c792a86f33dcd96759dc9aa95e9e1210051427e010f3c1",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/dictionary-entry-v109.js"
+    },
+    {
+      "file": "vocab/js/dictionary-entry.js",
+      "gitBlob": "e1f595d45a3393a76bdb26663157b3b32ed3b022",
+      "bytes": 693,
+      "sha256": "827db615cdb51ea3a51dc52f922e3b0cf8ad72fd1af2338212feb584f984a67f",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/dictionary-entry.js"
+    },
+    {
+      "file": "vocab/js/dictionary-examples-current-v4.js",
+      "gitBlob": "5926a88030a9a8dc1ae6eb895b0b61091337cf9b",
+      "bytes": 17437,
+      "sha256": "c712501ab0217ff60617557cfdbb3513e6ebb0c08e5dca6dc7aea7a6af6d6207",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/dictionary-examples-current-v4.js"
+    },
+    {
+      "file": "vocab/js/dictionary-examples-ui-v108.js",
+      "gitBlob": "cc25294a6a6a1da3c10981096efb9e3660db49a0",
+      "bytes": 3877,
+      "sha256": "29e905edda748e52c158f18c73aa4fff620e69a8873dac1ec7de196a40a56aab",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/dictionary-examples-ui-v108.js"
+    },
+    {
+      "file": "vocab/js/dictionary-suggestions.js",
+      "gitBlob": "6533aa009e986d332ee5c35eff1f460592336e72",
+      "bytes": 14745,
+      "sha256": "9a31921137e433b83cf48fa46656e20d65b72f8a45fd1a5c7a07390889b67d44",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/dictionary-suggestions.js"
+    },
+    {
+      "file": "vocab/js/english-laundry-phrase-evidence.js",
+      "gitBlob": "276c76cc97949a33d689d813a9733e2405899971",
+      "bytes": 3654,
+      "sha256": "5f30825a70af112eb7ed577d2303b9d7c1eb57338e37d4469590a065931f4be6",
+      "storage": "tooling/dictionary/query-cache-origins/4497ffbbad7fe1bf8e739fd871a77b7408540db6aded8cad58a49961197f3259/kernel/vocab/js/english-laundry-phrase-evidence.js"
+    },
+    {
+      "file": "vocab/js/entry-detail-v108.js",
+      "gitBlob": "0df517a7ea420884c66868bc99079566ac3b1b16",
+      "bytes": 19040,
+      "sha256": "ee2a2bf7318636db381b4a2b4df35765da145466173bbad27efc0f267fff04fd",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/entry-detail-v108.js"
+    },
+    {
+      "file": "vocab/js/entry-detail-v113.js",
+      "gitBlob": "5fe41a6515917ed1e4ad69eb834157d780647535",
+      "bytes": 22064,
+      "sha256": "b35f181e41b967d2412b4889f74bb39299b4482305efdecaa7da00317bf9c2e4",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/entry-detail-v113.js"
+    },
+    {
+      "file": "vocab/js/everyday-lookup-data.js",
+      "gitBlob": "477fb1a268fafee5bfdb1a65852752941297751d",
+      "bytes": 509828,
+      "sha256": "f5167a14401d3660cbb000378cf174961df479310b2bf34c6328d113c45f53c1",
+      "storage": "tooling/dictionary/query-cache-origins/4497ffbbad7fe1bf8e739fd871a77b7408540db6aded8cad58a49961197f3259/kernel/vocab/js/everyday-lookup-data.js"
+    },
+    {
+      "file": "vocab/js/everyday-lookup.js",
+      "gitBlob": "6ccc0e2a7c12fe149c8ac4806f1ba3c813ab1f32",
+      "bytes": 24414,
+      "sha256": "608dec83574a79dbca96b9ab5b728d16afc97e1497754435b8609b758e53552b",
+      "storage": "tooling/dictionary/query-cache-origins/4497ffbbad7fe1bf8e739fd871a77b7408540db6aded8cad58a49961197f3259/kernel/vocab/js/everyday-lookup.js"
+    },
+    {
+      "file": "vocab/js/expanded-dictionary.js",
+      "gitBlob": "06f9b08c4924744f5f8be979bb1d05497fc99042",
+      "bytes": 64448,
+      "sha256": "afd0c24e0b49c87f832d1b50da22dc1c6e9aafa6482ddca17d48374ec0128743",
+      "storage": "tooling/dictionary/query-cache-origins/4497ffbbad7fe1bf8e739fd871a77b7408540db6aded8cad58a49961197f3259/kernel/vocab/js/expanded-dictionary.js"
+    },
+    {
+      "file": "vocab/js/library-lookup-controller.js",
+      "gitBlob": "2936900bada7c7efc29bbf9a63b86e18de4eb69d",
+      "bytes": 7098,
+      "sha256": "4f006909960f73d70f3083bb3bf053e88568d0037bce463b352e432a697f9ff3",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/library-lookup-controller.js"
+    },
+    {
+      "file": "vocab/js/library-lookup-ui.js",
+      "gitBlob": "154ae05850670835bd74064cf31121eb75f3479d",
+      "bytes": 12627,
+      "sha256": "eb6d0e7868f9f377a027b5bdbe0eb8f65ce8284c03148a968300eefc5c43f6ec",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/library-lookup-ui.js"
+    },
+    {
+      "file": "vocab/js/owner-app-v108.js",
+      "gitBlob": "4bc453997ca642da0af1254614a7b8692b6b9027",
+      "bytes": 97561,
+      "sha256": "c33c0a1fb5cf72c4cae20b5b1f803d668d7cb5f8bfba233cf1428b46c3386586",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/owner-app-v108.js"
+    },
+    {
+      "file": "vocab/js/owner-app.js",
+      "gitBlob": "281b92f2db9b02482a8de067d16895e1d7d44fa3",
+      "bytes": 97555,
+      "sha256": "1be5cea51b4982e51001b6aa026dbc6518f787db9b430e92e10021391234f36a",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/owner-app.js"
+    },
+    {
+      "file": "vocab/js/owner-public-library.js",
+      "gitBlob": "cb5fa3f1f7c729008b949579f8d869b01e65447a",
+      "bytes": 3091,
+      "sha256": "624b14ed1746341e0a32ba9615b8bbd4291c8dcb1f59f9766fadacb2bbf08876",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/owner-public-library.js"
+    },
+    {
+      "file": "vocab/js/personal-app-v108.js",
+      "gitBlob": "08d27dceb22c2bf3bc499fe7763f4c374b2f7909",
+      "bytes": 124522,
+      "sha256": "630bf3e9e7068f9bdb68acee6570e272f5443d6c058b3f8a7a2d50d9a8369c87",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/personal-app-v108.js"
+    },
+    {
+      "file": "vocab/js/personal-app.js",
+      "gitBlob": "1685b118724ef3cf7d1e4c68a78df5ce5170e576",
+      "bytes": 124516,
+      "sha256": "7690635606c49145021cd88be69657f184ef748a49df1ea5837dc855aff20a6b",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/personal-app.js"
+    },
+    {
+      "file": "vocab/js/personal-lookup-flow.js",
+      "gitBlob": "df9671b4f1c0fa4586fbacbf89c6339b6a219eba",
+      "bytes": 11636,
+      "sha256": "e4da1e5126bb16517f0ab1b0447f63aa4c7c5fce6756d7f7cbbc4779a47793b5",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/personal-lookup-flow.js"
+    },
+    {
+      "file": "vocab/js/public-app-v108.js",
+      "gitBlob": "45ec20389714e8bfc71a5eece8bf2bd4df92e76d",
+      "bytes": 41786,
+      "sha256": "f308b30917869c4356b06805df6a6668887ea3305ce71af338f95f7a282a3337",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/public-app-v108.js"
+    },
+    {
+      "file": "vocab/js/public-app-v113.js",
+      "gitBlob": "7df6e28e7dd67543743fa55ea07bb9e1524c088a",
+      "bytes": 49366,
+      "sha256": "b3525d0d3792121bdcfa129e68cc12fc70697f773159109eda87811d5c061169",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/public-app-v113.js"
+    },
+    {
+      "file": "vocab/js/public-app.js",
+      "gitBlob": "c402a6915fc2a0daa7be97d7fd0efcfc0defa65b",
+      "bytes": 48912,
+      "sha256": "7e7e1217bc692ae65a36cb2b0afd138e88c9fa168e3ec542ef1d46300ca175c0",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/public-app.js"
+    },
+    {
+      "file": "vocab/js/reviewed-canonical-forms.js",
+      "gitBlob": "86e487750291c429e03f63c0b66c82c3ed836316",
+      "bytes": 4789,
+      "sha256": "4cdbb8cb11419f761776168841d3743dc7bb164477f3414227d1043ed65f711f",
+      "storage": "tooling/dictionary/query-cache-origins/4497ffbbad7fe1bf8e739fd871a77b7408540db6aded8cad58a49961197f3259/kernel/vocab/js/reviewed-canonical-forms.js"
+    },
+    {
+      "file": "vocab/js/saved-card-search.js",
+      "gitBlob": "050a01441f968ddb3f5318e56832eaf761be2500",
+      "bytes": 2836,
+      "sha256": "589ae9299f64bd835c8192472b48a934f38a099b37a1d7de96b69f5cb3bd0770",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/saved-card-search.js"
+    },
+    {
+      "file": "vocab/js/selected-common-sense.js",
+      "gitBlob": "52cce101c831e637586b9f6a90d365a1b8334eef",
+      "bytes": 4406,
+      "sha256": "3ec6756e7efe4460f4715b3632517ab7ec3eb48f16b9b3869344895abecd52bb",
+      "storage": "tooling/dictionary/query-cache-origins/4497ffbbad7fe1bf8e739fd871a77b7408540db6aded8cad58a49961197f3259/kernel/vocab/js/selected-common-sense.js"
+    },
+    {
+      "file": "vocab/js/selected-legacy-examples.js",
+      "gitBlob": "db3e8590d15181a4df8518195783ec7ff52035f8",
+      "bytes": 3404,
+      "sha256": "5fbaf2a84e351b4aff358ec4f449facac19e820b067444220706bc24a76284a6",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/js/selected-legacy-examples.js"
+    },
+    {
+      "file": "vocab/owner.html",
+      "gitBlob": "8f2cb6b14f1c9907d0f7d89f917f9f2f8d197d48",
+      "bytes": 12864,
+      "sha256": "3784b894e132b75499a1118bc15f1b72c4dc1518a95b0cfa69a70cd3cccd7fcf",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/owner.html"
+    },
+    {
+      "file": "vocab/personal.html",
+      "gitBlob": "6221befc43b30142b2b5910e44ad5b2799749ff1",
+      "bytes": 24104,
+      "sha256": "ffb2595190cd7feaacdd69b52b4dcf6650c0fbdf319672a68ad7cf02172a731b",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/personal.html"
+    },
+    {
+      "file": "vocab/sw.js",
+      "gitBlob": "5ab78a204e4e5ea9ce0447b5d625eba02acf0fd5",
+      "bytes": 24904,
+      "sha256": "b9e08685a186484f09ad2da2780bd9d10667d38ecc6c096a00d21912e430f018",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/sw.js"
+    },
+    {
+      "file": "vocab/tests/saved-card-search.test.mjs",
+      "gitBlob": "b868001e45a75c2a4e7bcaa00b6c6362f6934efc",
+      "bytes": 6614,
+      "sha256": "ede810e9ec95ab672179259713695533197365526a25e39384dfed3f84488f8d",
+      "storage": "tooling/tests/fixtures/published125-raw/vocab/tests/saved-card-search.test.mjs"
+    }
+  ],
+  "normalization": "none"
+}
