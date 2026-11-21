@@ -1,6 +1,7 @@
 import { createDictionaryController } from "./dictionary-app.js?v=125";
 import { automaticDictionaryCollection, createDictionaryCollectionQueue } from "./dictionary-collection.js?v=98";
 import { validatePersonalSession, createPersonalExpiryTimer } from "./personal-storage.js?v=82";
+import { queryScopedCollectionPlan } from './query-scoped-senses.js';
 
 // Lookup remains public/read-only unless a fixed-origin, explicit owner session
 // is independently verified. Reading never grants write authority.
@@ -72,6 +73,11 @@ export function createLibraryLookupController({ ownerRequested = false, ownerOri
   async function collectResult(result, current) {
     if (authPhase === "checking" && verification) await verification;
     if (disposed || current !== sequence || !authorized()) return false;
+    if (queryScopedCollectionPlan(result)) {
+      collection = { term: result.term, phase: 'error',
+        message: '此义项暂未开放公开收录；没有保存为其他释义。' };
+      publish(); return false;
+    }
     const verified = session, authority = epoch;
     return collector.enqueue(result.term, { userId: verified.user.id, csrfToken: verified.csrfToken,
       isCurrent: () => authorized() && authority === epoch && session === verified });

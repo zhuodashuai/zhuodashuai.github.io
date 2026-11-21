@@ -4,6 +4,7 @@ import { searchEverydayDictionary, isReviewedCanonicalSenseHead, isSupersededChi
   isRetainedCanonicalSenseHead, sanitizeRetainedCanonicalResult } from "./everyday-lookup.js?v=125";
 import { chineseSearchPlan } from './chinese-search.js?v=118';
 import { hasSelectedCommonSensePlan } from './selected-common-sense.js?v=125';
+import { hasQueryScopedSensePlan } from './query-scoped-senses.js';
 
 const abortError = () => new DOMException("查词已停止。", "AbortError");
 const settled = operation => Promise.resolve().then(operation).then(value => ({ value }), error => ({ error }));
@@ -50,6 +51,7 @@ export async function lookupPersonalDictionaryFast(input, { signal, hotLookup, h
   const groupPlan = typeof input === 'string' && /\p{Script=Han}/u.test(input)
     ? chineseSearchPlan(input.normalize('NFKC').replace(/^[\p{P}\p{Z}]+|[\p{P}\p{Z}]+$/gu,'').trim()) : null;
   const completeSelectedGroup = groupPlan && hasSelectedCommonSensePlan(groupPlan.term);
+  const completeQueryScopedSense = hasQueryScopedSensePlan(input);
   // A known Chinese alias is evidence for one source, not a complete search.
   // English literal heads retain their existing exact, offline shortcut.
   if (everyday && !chinese && !completeSelectedGroup) return everyday;
@@ -70,7 +72,7 @@ export async function lookupPersonalDictionaryFast(input, { signal, hotLookup, h
   try {
     // A compact old row cannot prove the new selected primary or complete its
     // existing group. Only the finitely bound group uses this verified route.
-    if (full || completeSelectedGroup || literalFirst) return await race([Promise.resolve().then(fullLookup)]);
+    if (full || completeSelectedGroup || completeQueryScopedSense || literalFirst) return await race([Promise.resolve().then(fullLookup)]);
     if (/\p{Script=Han}/u.test(input)) {
       const hot = settled(async () => {
         if (everyday) return { result: everyday, retainedMismatch: false };

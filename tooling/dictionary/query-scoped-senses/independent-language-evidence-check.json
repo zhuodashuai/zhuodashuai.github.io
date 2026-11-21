@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "status": "INDEPENDENT_READ_ONLY_SOURCE_AND_OLD_CONTEXT_EVIDENCE_PASS_NOT_RUNTIME_ADMISSION",
+  "at": "2026-11-21T01:27:46.598Z",
+  "reviewer": "AI/ci_receipts_finish_now_independent_language_reviewer",
+  "sourceAuthor": "AI/scoped_six_positive_sense_draft_author",
+  "sourceDraft": {
+    "file": "positive-senses-draft.json",
+    "bytes": 17562,
+    "sha256": "625a81fca9c0950b31f841382343be6fcfd0cff16fb9a5c802a053e9658de515"
+  },
+  "capturedEvidence": {
+    "file": "current-six-source-and-contexts.json",
+    "bytes": 50677,
+    "sha256": "805c2c7cb54995493713461545ce05f98066afd8e152f3f3d37f7c5ab4a2e490"
+  },
+  "rows": [
+    {
+      "term": "leftover",
+      "canonicalId": 903578,
+      "canonicalSourceSha256": "848add88fda5a3dfcd4480f343c5aefde2df3836ff75fbf31102c45a8956ba97",
+      "positiveRowSha256": "dfdb7d19a0bf35170652fba8b811071da707106ce28bdcb5d521d9e42a45be62",
+      "wholeRawSourceTuples": 1,
+      "sourceTupleContextOccurrences": 2,
+      "uniqueSavedContexts": 2,
+      "emptyLegacyPOSContexts": 0,
+      "actualOldDefaultAndContextExamplesPreserved": true,
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "tighten",
+      "canonicalId": 489080,
+      "canonicalSourceSha256": "7637d93cb1f42379a25c1a3a4eaac3f3af669ff410df1db340107a6a98786d4a",
+      "positiveRowSha256": "2ece7c78117d9d27cb98895353eff8217856ce30f76933e7455c7cdd9afd24cc",
+      "wholeRawSourceTuples": 2,
+      "sourceTupleContextOccurrences": 4,
+      "uniqueSavedContexts": 2,
+      "emptyLegacyPOSContexts": 0,
+      "actualOldDefaultAndContextExamplesPreserved": true,
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "get lost",
+      "canonicalId": 9533579,
+      "canonicalSourceSha256": "6c7b796940ab8720f3e8592063531ccbcde6ff08797a6c3120342d56b0c9cfd5",
+      "positiveRowSha256": "a027eb07d529a2954cfc1c24b9fc994ed4f531b9f6f32df1653ff83bafe93c42",
+      "wholeRawSourceTuples": 2,
+      "sourceTupleContextOccurrences": 4,
+      "uniqueSavedContexts": 4,
+      "emptyLegacyPOSContexts": 2,
+      "actualOldDefaultAndContextExamplesPreserved": true,
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "stand in for",
+      "canonicalId": 10317029,
+      "canonicalSourceSha256": "416e74bbf78fb4f1d0ae01e9a9ffa48281af477cbb463e7887ca1f636a784356",
+      "positiveRowSha256": "a3258d6ae9dd41be05bc26c1f72c1ca0ae3a82dfd6d2fdb9d1e78277e967278e",
+      "wholeRawSourceTuples": 2,
+      "sourceTupleContextOccurrences": 4,
+      "uniqueSavedContexts": 4,
+      "emptyLegacyPOSContexts": 2,
+      "actualOldDefaultAndContextExamplesPreserved": true,
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "break even",
+      "canonicalId": 10866148,
+      "canonicalSourceSha256": "2c6be01356320513292d1626edfddbaa8b62c6b47ecfa4b45c492e30aa787e03",
+      "positiveRowSha256": "8d35da29294457e197265b9aee382123e79f8b48d58515edaafd4dea181c6351",
+      "wholeRawSourceTuples": 2,
+      "sourceTupleContextOccurrences": 4,
+      "uniqueSavedContexts": 4,
+      "emptyLegacyPOSContexts": 2,
+      "actualOldDefaultAndContextExamplesPreserved": true,
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "coach",
+      "canonicalId": 132049,
+      "canonicalSourceSha256": "2f997d7378ad4c40140ddc470d716d00b85eb4a2784d77d78955e20949819085",
+      "positiveRowSha256": "4c2117791cc5d26f9429a2d21a2fc1a1fd9802e31aba73413b6ddd5793818e49",
+      "wholeRawSourceTuples": 2,
+      "sourceTupleContextOccurrences": 4,
+      "uniqueSavedContexts": 2,
+      "emptyLegacyPOSContexts": 0,
+      "actualOldDefaultAndContextExamplesPreserved": true,
+      "privateFieldsUnchanged": true
+    }
+  ],
+  "staticReads": [
+    {
+      "file": "vocab/data/expanded-dictionary/manifest.json",
+      "bytes": 55060,
+      "sha256": "2ef468b0443d76996e31fb910a904a3e05cb677d695715cfc325ad46c8a8bf3f"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-026.json",
+      "bytes": 349628,
+      "sha256": "0269715df90b716436ca39e44f3fe93afcaf499752b5cd82ca25652a28887440"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/manifest-v2.json",
+      "bytes": 57577,
+      "sha256": "23846f67b86c43bcd3b5b2e8b36fcf93ef19c63f2ac28ce982e989b3a13557e9"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-154.json",
+      "bytes": 123540,
+      "sha256": "9820247ae33bbc4559bc93b23288b1b7696cc45443006195e53d4c5a95474365"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-120.json",
+      "bytes": 346800,
+      "sha256": "084c5d230b04db861f325cc2d3af4f7a2c6b4456f582ff04cbfca37d5b726a6a"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-120.json",
+      "bytes": 125272,
+      "sha256": "2272e44e8ea305d92a4c9b2e9a552aa61abbdb5350a0f07f513b4a206dc491c8"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-011.json",
+      "bytes": 339100,
+      "sha256": "f58bae3c54e168c498d5c011fe5233f27b0666782e18379ee15e992b70625ab7"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-11.json",
+      "bytes": 105010,
+      "sha256": "e3b2f88ba42f7b75af223bb013552e374fa659ca54e863152304d30b50ed5293"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-101.json",
+      "bytes": 365640,
+      "sha256": "9212d6ad9515b7f19cd2e6be3922343a810599a5ca80e1df9499b0a411465253"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-101.json",
+      "bytes": 119683,
+      "sha256": "e8824d327eaef84531c388da0af65f8c2959475555b6cb5f6032a259507bddd9"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-100.json",
+      "bytes": 337733,
+      "sha256": "c8cc838a552a26ff5f38c40f073534c2fd368ee647db3a73e4fb7f3f42ae0a1d"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-100.json",
+      "bytes": 116978,
+      "sha256": "6b11209cb58548a591bee9eb3a25aee929642dd65b2407fbc9e995aea044cfcc"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-081.json",
+      "bytes": 358628,
+      "sha256": "ff3ef7346ad200c0e5f98e7fcc7cedf7a1b5c429553383387ae4e49eb97a7461"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-81.json",
+      "bytes": 121704,
+      "sha256": "0ccc1c86f588986b1faef680b5ed56ac6aa6a0cee1408e68eb15c66eec8c0863"
+    }
+  ],
+  "externalNetworkCalls": 0,
+  "accountReads": 0,
+  "accountWrites": 0,
+  "productWrites": 0,
+  "fullImmutableCorpusCollisionAuditExecuted": false,
+  "compilerPolicyApproval": false,
+  "runtimeAdmissionApproval": false
+}

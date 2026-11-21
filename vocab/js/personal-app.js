@@ -16,6 +16,7 @@ import { lookupPersonalDictionary, preloadPersonalDictionary, searchPersonalDict
 import { lookupPersonalDictionaryFast } from "./personal-lookup-flow.js?v=125";
 import { mergePersonalDictionaryPage } from "./personal-lookup-flow.js?v=125";
 import { automaticDictionaryCollection, createDictionaryCollectionQueue } from "./dictionary-collection.js?v=98";
+import { queryScopedCollectionPlan } from './query-scoped-senses.js';
 import { searchExpandedDictionary, searchRelatedChineseDictionary, preloadExpandedDictionary } from "./expanded-dictionary.js?v=125";
 import { createPersonalSpellingSuggestions } from "./personal-spelling.js?v=119";
 import { matchesChineseSearchEntry } from "./chinese-search.js?v=95";
@@ -1001,6 +1002,10 @@ async function saveDictionaryToFolder() {
   let entry = state.entries.find(value => value.normalized === normalizeEnglish(result.term));
   state.entryBusy = true; renderChrome();
   try {
+    if (queryScopedCollectionPlan(result) && entry
+      && (entry.partOfSpeech !== result.partOfSpeech || entry.meaning !== result.meaning)) {
+      throw new Error('这个词已收录其他释义；原词卡和学习记录已保留，本次义项尚未追加。');
+    }
     if (!entry) {
       const payload = validatePersonalInput({ term: result.term, partOfSpeech: result.partOfSpeech || "", meaning: result.meaning, note: "" });
       const slot = `dictionary-private:${normalizeEnglish(result.term)}`;
@@ -1037,6 +1042,13 @@ async function collectDictionaryResult() {
   const result = state.dictionaryResult;
   if (state.phase !== "ready" || !state.user || state.authType !== "github-owner" || !result
     || ["queued", "saving", "saved"].includes(state.dictionaryCollectionPhase)) return;
+  if (queryScopedCollectionPlan(result)) {
+    state.dictionaryCollectionPhase = 'error';
+    $("member-dictionary-collection-status").hidden = false;
+    $("member-dictionary-collection-status").textContent = '此义项暂未开放公开收录；没有保存为其他释义。';
+    $("member-dictionary-public-link").hidden = true;
+    return;
+  }
   const token = scope.capture(), userId = state.user.id;
   await dictionaryCollector.enqueue(result.term, { userId, csrfToken: state.csrfToken,
     isCurrent: () => scope.current(token) && state.phase === "ready" && state.authType === "github-owner"

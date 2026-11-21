@@ -11,6 +11,7 @@ import { loadEverydayExamples,hasAssociatedEverydayExampleHead,loadAssociatedEve
 import { applyExampleCorrections } from './dictionary-example-corrections.js';
 import { selectedGroupOriginalContext, matchesSelectedGroupOriginalDTO, hasSelectedCommonSenseHead } from './selected-common-sense.js?v=125';
 import { hasSelectedLegacyExampleHead, selectedLegacyOriginalContext, matchesSelectedLegacyOriginalDTO } from './selected-legacy-examples.js?v=125';
+import { queryScopedExamples } from './query-scoped-senses.js';
 export { DICTIONARY_EXAMPLE_SOURCE };
 let clients=new WeakMap();
 let repairClients=new WeakMap(), componentClients=new WeakMap(), generation=0;
@@ -122,6 +123,14 @@ function sameSavedSense(sense, card) {
 export function loadDictionaryExamples(term,{fetchImpl=globalThis.fetch,savedEntry,...options}={}){
   if(typeof fetchImpl!=='function')return Promise.reject(new Error('无法读取学习例句。'));
   if(options.signal?.aborted){const error=new Error('已取消读取例句。');error.name='AbortError';return Promise.reject(error);}
+  const queryScoped = queryScopedExamples(term, savedEntry);
+  if (queryScoped.recognized) {
+    if (Object.keys(options).some(key => key !== 'signal')) return Promise.resolve(null);
+    return Promise.resolve(queryScoped.entry).then(entry => {
+      if (options.signal?.aborted) throw Object.assign(new Error('已取消读取例句。'), { name: 'AbortError' });
+      return queryScopedExamples(term, savedEntry).contextJSON === queryScoped.contextJSON ? entry : null;
+    });
+  }
   if(hasSourceCorrectionExampleHead(term)){
     if(Object.keys(options).some(key=>key!=='signal'))return Promise.resolve(null);
     const head=loadSourceCorrectionExamples(term)?.term;
@@ -221,7 +230,15 @@ export function createDictionaryExamplesController({load=loadDictionaryExamples,
       // change the meaning associated with an already started async request.
       const entry = options.savedEntry;
       managedGuard=undefined;
-      if((canonicalRepairHeads.has(term)||componentHeads.has(term)||hasSelectedCommonSenseHead(term)||hasSelectedLegacyExampleHead(term)||hasAssociatedEverydayExampleHead(term)||hasSourceCorrectionExampleHead(term))&&entry!==undefined){
+      const queryScoped = queryScopedExamples(term, entry);
+      if (queryScoped.recognized) {
+        // The selected context needs its canonical term and any explicitly
+        // declared provenance too. The legacy generic copy below omits them.
+        const valid = queryScoped.entry !== null;
+        savedEntry = valid ? JSON.parse(queryScoped.contextJSON) : null;
+        const identity = queryScoped.contextJSON;
+        managedGuard = () => valid && queryScopedExamples(term, entry).contextJSON === identity;
+      } else if((canonicalRepairHeads.has(term)||componentHeads.has(term)||hasSelectedCommonSenseHead(term)||hasSelectedLegacyExampleHead(term)||hasAssociatedEverydayExampleHead(term)||hasSourceCorrectionExampleHead(term))&&entry!==undefined){
         savedEntry=canonicalCard(entry,term);
         const identity=JSON.stringify(savedEntry);
         managedGuard=()=>identity!=='null'&&JSON.stringify(canonicalCard(entry,term))===identity;

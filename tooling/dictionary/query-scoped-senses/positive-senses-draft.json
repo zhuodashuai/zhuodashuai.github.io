@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "status": "EXTERNAL_DRAFT_NOT_ADMITTED_NOT_COMPILED_NOT_PUBLISHED",
+  "author": "AI/scoped_six_positive_sense_draft_author",
+  "createdAtUTC": "2026-11-21T01:24:36.998419+00:00",
+  "sourceBindingEvidence": {
+    "file": "outputs/next-scoped-six-20261121/current-six-source-and-contexts.json",
+    "bytes": 50677,
+    "sha256": "805c2c7cb54995493713461545ce05f98066afd8e152f3f3d37f7c5ab4a2e490"
+  },
+  "referenceLedgerFile": "primary-reference-ledger.json",
+  "sourcePreparationPins": [
+    {
+      "file": "outputs/next-holdout-fixes-20261120/canonical-binding-preparation.json",
+      "bytes": 57945,
+      "sha256": "bdc72308da07fcbd3cf37f923207b9d7d881fd06da26c6e60639d5c73ef2e902"
+    },
+    {
+      "file": "outputs/next-holdout-fixes-20261120/canonical-binding-preparation.schema-addendum.json",
+      "bytes": 4035,
+      "sha256": "f428ee5ce24c25b47a61d1db3e38644fb6e494eaa1bf103632102efbcd2e23e2"
+    },
+    {
+      "file": "outputs/next-holdout-fixes-20261120/scoped-alias-candidates.json",
+      "bytes": 12121,
+      "sha256": "07771fda3687c29512ebe6fdf2a4cc6ae230e3523a70cbbad0929ad5f6b9e441"
+    },
+    {
+      "file": "outputs/next-holdout-fixes-20261120/coach-additive-sense.json",
+      "bytes": 3685,
+      "sha256": "d6eb0ba6e4e9a20631c7aff1532b175d0c6a442d3bea16ae5485be75c1b07e0f"
+    }
+  ],
+  "scope": "Six existing literal canonical identities only. Positive original Chinese/English sense and bilingual example drafts; existing raw source tuples and saved-card contexts retained separately. No old tuple is relabelled or newly approved by the draft.",
+  "entries": [
+    {
+      "term": "leftover",
+      "canonicalId": 903578,
+      "canonicalSourceSha256": "848add88fda5a3dfcd4480f343c5aefde2df3836ff75fbf31102c45a8956ba97",
+      "proposedPositiveRow": {
+        "term": "leftover",
+        "partOfSpeech": "noun",
+        "meaning": "① （食物义，通常用复数 leftovers）剩饭；剩菜；一餐后留下、尚未吃完的食物。",
+        "englishDefinition": "Uneaten food left when a meal has finished, usually described with the plural leftovers.",
+        "chineseAliases": [
+          "剩菜",
+          "剩饭"
+        ],
+        "englishForms": [],
+        "en": "We packed the leftovers from dinner for tomorrow's lunch.",
+        "zh": "我们把晚餐剩下的饭菜打包，留作明天的午饭。",
+        "references": [
+          "https://dictionary.cambridge.org/dictionary/english/leftovers"
+        ],
+        "exampleReviewer": null,
+        "dictionarySource": "卓式词典·义项补充",
+        "exampleSource": "原创学习例句"
+      },
+      "senseScope": "noun food, normally plural",
+      "operation": "PROPOSE_ONE_SEPARATELY_AUTHORED_SCOPED_OR_ADDITIVE_SENSE",
+      "existingIdentityPreserved": true,
+      "existingEnglishFormsUnchanged": [
+        "leftovers"
+      ],
+      "legacyEvidence": {
+        "file": "current-six-source-and-contexts.json",
+        "term": "leftover",
+        "wholeRawSourceTuples": 1,
+        "sourceDerivedRawAndFormattedContexts": 2,
+        "defaultExampleSha256": "34296480206b813b2a37171f607d3332744bc3ab0f11a73e782240363fd6ea1b",
+        "allContextHashes": [
+          "f1e0ca6fd273839e67452bedb77807cbd3652659dcd4c77136fb840f1b7887e9",
+          "f2afb8445e5e19236d79cf414478df72e9f385019a9aca63dc8ea008346fa3ad"
+        ],
+        "emptyLegacyPOSContexts": [],
+        "sourceTupleContextOccurrences": 2,
+        "uniqueSavedContextCount": 2,
+        "uniqueSavedContextHashes": [
+          "f1e0ca6fd273839e67452bedb77807cbd3652659dcd4c77136fb840f1b7887e9",
+          "f2afb8445e5e19236d79cf414478df72e9f385019a9aca63dc8ea008346fa3ad"
+        ]
+      },
+      "admissionStatus": "DRAFT_ONLY_ROOT_INDEPENDENT_REVIEW_AND_EXISTING_PIPELINE_ADMISSION_PENDING",
+      "numericCanonicalIdIsSenseId": false,
+      "newRuntimeSenseId": null
+    },
+    {
+      "term": "tighten",
+      "canonicalId": 489080,
+      "canonicalSourceSha256": "7637d93cb1f42379a25c1a3a4eaac3f3af669ff410df1db340107a6a98786d4a",
+      "proposedPositiveRow": {
+        "term": "tighten",
+        "partOfSpeech": "verb",
+        "meaning": "① 拧紧；使螺丝或旋盖等固定得更紧、更牢。",
+        "englishDefinition": "To turn a screw or screw-on lid so it is held more firmly in place.",
+        "chineseAliases": [
+          "拧紧",
+          "旋紧"
+        ],
+        "englishForms": [],
+        "en": "Please tighten the loose screw on the cupboard handle.",
+        "zh": "请把橱柜把手上松动的螺丝拧紧。",
+        "references": [
+          "https://www.oxfordlearnersdictionaries.com/definition/english/tighten"
+        ],
+        "exampleReviewer": null,
+        "dictionarySource": "卓式词典·义项补充",
+        "exampleSource": "原创学习例句"
+      },
+      "senseScope": "transitive physical-fastening action",
+      "operation": "PROPOSE_ONE_SEPARATELY_AUTHORED_SCOPED_OR_ADDITIVE_SENSE",
+      "existingIdentityPreserved": true,
+      "existingEnglishFormsUnchanged": [
+        "tightened",
+        "tightening",
+        "tightens"
+      ],
+      "legacyEvidence": {
+        "file": "current-six-source-and-contexts.json",
+        "term": "tighten",
+        "wholeRawSourceTuples": 2,
+        "sourceDerivedRawAndFormattedContexts": 4,
+        "defaultExampleSha256": "0810e5f60a0ac236d9d883910a3c3975a66836992540936b336f97d3f2f9e54e",
+        "allContextHashes": [
+          "167fb1dbb01b851e1b53abf84b37b83db851583455ba3f0eccd0dac8ec0aa34f",
+          "09a2697ea387ebdb90dd6c64aaf3e0018ab14168f799c6ad5d80f65c03aaa4ab",
+          "167fb1dbb01b851e1b53abf84b37b83db851583455ba3f0eccd0dac8ec0aa34f",
+          "09a2697ea387ebdb90dd6c64aaf3e0018ab14168f799c6ad5d80f65c03aaa4ab"
+        ],
+        "emptyLegacyPOSContexts": [],
+        "sourceTupleContextOccurrences": 4,
+        "uniqueSavedContextCount": 2,
+        "uniqueSavedContextHashes": [
+          "167fb1dbb01b851e1b53abf84b37b83db851583455ba3f0eccd0dac8ec0aa34f",
+          "09a2697ea387ebdb90dd6c64aaf3e0018ab14168f799c6ad5d80f65c03aaa4ab"
+        ]
+      },
+      "admissionStatus": "DRAFT_ONLY_ROOT_INDEPENDENT_REVIEW_AND_EXISTING_PIPELINE_ADMISSION_PENDING",
+      "numericCanonicalIdIsSenseId": false,
+      "newRuntimeSenseId": null
+    },
+    {
+      "term": "get lost",
+      "canonicalId": 9533579,
+      "canonicalSourceSha256": "6c7b796940ab8720f3e8592063531ccbcde6ff08797a6c3120342d56b0c9cfd5",
+      "proposedPositiveRow": {
+        "term": "get lost",
+        "partOfSpeech": "verb",
+        "meaning": "① 迷路；迷失方向，找不到前往目的地或返回的路线。",
+        "englishDefinition": "To become unable to identify the route needed to reach a place or return.",
+        "chineseAliases": [
+          "找不到路",
+          "迷路"
+        ],
+        "englishForms": [],
+        "en": "We got lost after taking the wrong exit from the station.",
+        "zh": "我们从车站走错出口后迷路了。",
+        "references": [
+          "https://dictionary.cambridge.org/dictionary/english/get-lost?topic=difficult-to-understand"
+        ],
+        "exampleReviewer": null,
+        "dictionarySource": "卓式词典·义项补充",
+        "exampleSource": "原创学习例句"
+      },
+      "senseScope": "human navigation verbal phrase",
+      "operation": "PROPOSE_ONE_SEPARATELY_AUTHORED_SCOPED_OR_ADDITIVE_SENSE",
+      "existingIdentityPreserved": true,
+      "existingEnglishFormsUnchanged": [],
+      "legacyEvidence": {
+        "file": "current-six-source-and-contexts.json",
+        "term": "get lost",
+        "wholeRawSourceTuples": 2,
+        "sourceDerivedRawAndFormattedContexts": 4,
+        "defaultExampleSha256": "3cc093adc280f1687cfc82922149e853609e03cc8b60e387fdb0aa349591eb3e",
+        "allContextHashes": [
+          "62926621778ac0285384979a298ac7e5a635651bf40604ffb051add172a57e65",
+          "877e3e2e4db93fafc49ea57973aa90979974acff6f4a793e03ff09c76168ee18",
+          "d1c7659cb7f6bd164927f78acd55a3177fd46e71dfb5ea9d349b7d3c27039851",
+          "183ea7f777c8cf3f5bdae043d28765607a07fe87b18895bdab214164d001a202"
+        ],
+        "emptyLegacyPOSContexts": [
+          "d1c7659cb7f6bd164927f78acd55a3177fd46e71dfb5ea9d349b7d3c27039851",
+          "183ea7f777c8cf3f5bdae043d28765607a07fe87b18895bdab214164d001a202"
+        ],
+        "sourceTupleContextOccurrences": 4,
+        "uniqueSavedContextCount": 4,
+        "uniqueSavedContextHashes": [
+          "62926621778ac0285384979a298ac7e5a635651bf40604ffb051add172a57e65",
+          "877e3e2e4db93fafc49ea57973aa90979974acff6f4a793e03ff09c76168ee18",
+          "d1c7659cb7f6bd164927f78acd55a3177fd46e71dfb5ea9d349b7d3c27039851",
+          "183ea7f777c8cf3f5bdae043d28765607a07fe87b18895bdab214164d001a202"
+        ]
+      },
+      "admissionStatus": "DRAFT_ONLY_ROOT_INDEPENDENT_REVIEW_AND_EXISTING_PIPELINE_ADMISSION_PENDING",
+      "numericCanonicalIdIsSenseId": false,
+      "newRuntimeSenseId": null
+    },
+    {
+      "term": "stand in for",
+      "canonicalId": 10317029,
+      "canonicalSourceSha256": "416e74bbf78fb4f1d0ae01e9a9ffa48281af477cbb463e7887ca1f636a784356",
+      "proposedPositiveRow": {
+        "term": "stand in for",
+        "partOfSpeech": "verb",
+        "meaning": "① 临时代班；在某人暂时无法到岗时，代其履行工作职责。",
+        "englishDefinition": "To temporarily carry out an unavailable person’s work duties.",
+        "chineseAliases": [
+          "临时顶班",
+          "临时代班"
+        ],
+        "englishForms": [],
+        "en": "Mina will stand in for me during tomorrow's morning shift.",
+        "zh": "明天的早班将由米娜临时替我值班。",
+        "references": [
+          "https://dictionary.cambridge.org/dictionary/english/stand-in?topic=replacing-and-exchanging"
+        ],
+        "exampleReviewer": null,
+        "dictionarySource": "卓式词典·义项补充",
+        "exampleSource": "原创学习例句"
+      },
+      "senseScope": "temporary work-duty substitution",
+      "operation": "PROPOSE_ONE_SEPARATELY_AUTHORED_SCOPED_OR_ADDITIVE_SENSE",
+      "existingIdentityPreserved": true,
+      "existingEnglishFormsUnchanged": [],
+      "legacyEvidence": {
+        "file": "current-six-source-and-contexts.json",
+        "term": "stand in for",
+        "wholeRawSourceTuples": 2,
+        "sourceDerivedRawAndFormattedContexts": 4,
+        "defaultExampleSha256": "6b31eb4bc309772c5ecd10f5cbe25b28e7ccf3cc1ad04e958f708ecb03e09f53",
+        "allContextHashes": [
+          "7e8ad90b3a04c9d91f51e796acb63f511f0d889703a9aef0daa415e456a71662",
+          "c80066d252826e65bf4eeb262dd1c746d35379f4b844a2e6c943312837fbd12f",
+          "8facc9bc47a58c1cf6c6d8cc21229d6b77afe492f7a7e311c0b96917567bc391",
+          "ff2d87cb331c545d3bf365a79d524437342b3d2ab21f735a6befc54fcde180da"
+        ],
+        "emptyLegacyPOSContexts": [
+          "8facc9bc47a58c1cf6c6d8cc21229d6b77afe492f7a7e311c0b96917567bc391",
+          "ff2d87cb331c545d3bf365a79d524437342b3d2ab21f735a6befc54fcde180da"
+        ],
+        "sourceTupleContextOccurrences": 4,
+        "uniqueSavedContextCount": 4,
+        "uniqueSavedContextHashes": [
+          "7e8ad90b3a04c9d91f51e796acb63f511f0d889703a9aef0daa415e456a71662",
+          "c80066d252826e65bf4eeb262dd1c746d35379f4b844a2e6c943312837fbd12f",
+          "8facc9bc47a58c1cf6c6d8cc21229d6b77afe492f7a7e311c0b96917567bc391",
+          "ff2d87cb331c545d3bf365a79d524437342b3d2ab21f735a6befc54fcde180da"
+        ]
+      },
+      "admissionStatus": "DRAFT_ONLY_ROOT_INDEPENDENT_REVIEW_AND_EXISTING_PIPELINE_ADMISSION_PENDING",
+      "numericCanonicalIdIsSenseId": false,
+      "newRuntimeSenseId": null
+    },
+    {
+      "term": "break even",
+      "canonicalId": 10866148,
+      "canonicalSourceSha256": "2c6be01356320513292d1626edfddbaa8b62c6b47ecfa4b45c492e30aa787e03",
+      "proposedPositiveRow": {
+        "term": "break even",
+        "partOfSpeech": "verb",
+        "meaning": "① 收支平衡；收入刚好抵消成本，既不盈利也不亏损。",
+        "englishDefinition": "To finish an activity with income equal to its costs, leaving neither a profit nor a loss.",
+        "chineseAliases": [
+          "收支平衡",
+          "收支相抵",
+          "不赚不赔"
+        ],
+        "englishForms": [],
+        "en": "With income and costs both at $600, the stall managed to break even.",
+        "zh": "收入和成本同为600美元，因此这个摊位刚好收支平衡。",
+        "references": [
+          "https://dictionary.cambridge.org/us/dictionary/english/break-even"
+        ],
+        "exampleReviewer": null,
+        "dictionarySource": "卓式词典·义项补充",
+        "exampleSource": "原创学习例句"
+      },
+      "senseScope": "financial verbal idiom",
+      "operation": "PROPOSE_ONE_SEPARATELY_AUTHORED_SCOPED_OR_ADDITIVE_SENSE",
+      "existingIdentityPreserved": true,
+      "existingEnglishFormsUnchanged": [],
+      "legacyEvidence": {
+        "file": "current-six-source-and-contexts.json",
+        "term": "break even",
+        "wholeRawSourceTuples": 2,
+        "sourceDerivedRawAndFormattedContexts": 4,
+        "defaultExampleSha256": "ebd3a5a2ea7be45f6396d0989ccd468506be34abf5288629b8a65c53a88f7e3d",
+        "allContextHashes": [
+          "9515ee4dff8f0568918edd3dfd575f43573833ec2e53c5e1b99f1f141554ed3b",
+          "c884a95e4d183b659bc6012ae2f0e24c44f689121cd4b51570530885aa8d7d2e",
+          "b847ec8e671fe35729f1514a9ac34f645980c9756146274409ab8fb6cb62cf44",
+          "fb33fc8d5c63a8c0cec79b8cd12dc3bc858b710d0cdc22d722f4adb7e62f6083"
+        ],
+        "emptyLegacyPOSContexts": [
+          "b847ec8e671fe35729f1514a9ac34f645980c9756146274409ab8fb6cb62cf44",
+          "fb33fc8d5c63a8c0cec79b8cd12dc3bc858b710d0cdc22d722f4adb7e62f6083"
+        ],
+        "sourceTupleContextOccurrences": 4,
+        "uniqueSavedContextCount": 4,
+        "uniqueSavedContextHashes": [
+          "9515ee4dff8f0568918edd3dfd575f43573833ec2e53c5e1b99f1f141554ed3b",
+          "c884a95e4d183b659bc6012ae2f0e24c44f689121cd4b51570530885aa8d7d2e",
+          "b847ec8e671fe35729f1514a9ac34f645980c9756146274409ab8fb6cb62cf44",
+          "fb33fc8d5c63a8c0cec79b8cd12dc3bc858b710d0cdc22d722f4adb7e62f6083"
+        ]
+      },
+      "admissionStatus": "DRAFT_ONLY_ROOT_INDEPENDENT_REVIEW_AND_EXISTING_PIPELINE_ADMISSION_PENDING",
+      "numericCanonicalIdIsSenseId": false,
+      "newRuntimeSenseId": null
+    },
+    {
+      "term": "coach",
+      "canonicalId": 132049,
+      "canonicalSourceSha256": "2f997d7378ad4c40140ddc470d716d00b85eb4a2784d77d78955e20949819085",
+      "proposedPositiveRow": {
+        "term": "coach",
+        "partOfSpeech": "noun",
+        "meaning": "① （主要英式）长途客车；供较长距离或团体旅行使用的大型载客汽车。",
+        "englishDefinition": "A large passenger bus for longer journeys or organised group trips, especially in British usage.",
+        "chineseAliases": [
+          "长途汽车",
+          "长途客车"
+        ],
+        "englishForms": [],
+        "en": "The coach stopped at a motorway service area halfway through the journey.",
+        "zh": "长途客车在行程过半时停靠了一处高速公路服务区。",
+        "references": [
+          "https://dictionary.cambridge.org/dictionary/essential-british-english/coach"
+        ],
+        "exampleReviewer": null,
+        "dictionarySource": "卓式词典·义项补充",
+        "exampleSource": "原创学习例句"
+      },
+      "senseScope": "countable passenger-bus noun, chiefly British",
+      "operation": "PROPOSE_ONE_SEPARATELY_AUTHORED_SCOPED_OR_ADDITIVE_SENSE",
+      "existingIdentityPreserved": true,
+      "existingEnglishFormsUnchanged": [
+        "coached",
+        "coaches",
+        "coaching"
+      ],
+      "legacyEvidence": {
+        "file": "current-six-source-and-contexts.json",
+        "term": "coach",
+        "wholeRawSourceTuples": 2,
+        "sourceDerivedRawAndFormattedContexts": 4,
+        "defaultExampleSha256": "209546196a168411114b1d5688a0a706bb6cf052787ec5355ddff25c6a0d573c",
+        "allContextHashes": [
+          "22a184a5682cf9fe2332014c149c362cfedca6164e1b32201f9b8c745d385087",
+          "f8ac7f95603b2f218a30cbbf9aa057e108774c4ed9527f2e005e05e1957fb5a1",
+          "22a184a5682cf9fe2332014c149c362cfedca6164e1b32201f9b8c745d385087",
+          "f8ac7f95603b2f218a30cbbf9aa057e108774c4ed9527f2e005e05e1957fb5a1"
+        ],
+        "emptyLegacyPOSContexts": [],
+        "sourceTupleContextOccurrences": 4,
+        "uniqueSavedContextCount": 2,
+        "uniqueSavedContextHashes": [
+          "22a184a5682cf9fe2332014c149c362cfedca6164e1b32201f9b8c745d385087",
+          "f8ac7f95603b2f218a30cbbf9aa057e108774c4ed9527f2e005e05e1957fb5a1"
+        ]
+      },
+      "admissionStatus": "DRAFT_ONLY_ROOT_INDEPENDENT_REVIEW_AND_EXISTING_PIPELINE_ADMISSION_PENDING",
+      "numericCanonicalIdIsSenseId": false,
+      "newRuntimeSenseId": null
+    }
+  ],
+  "newCanonicalIdentities": 0,
+  "newEnglishFormAliases": 0,
+  "proposedChineseAliases": 13,
+  "newBilingualPairs": 6,
+  "productWrites": 0,
+  "runtimeAdmissionExecuted": false,
+  "fullImmutableCorpusCollisionAuditExecuted": false
+}
