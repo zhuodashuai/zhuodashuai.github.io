@@ -4,7 +4,7 @@ import { searchEverydayDictionary, isReviewedCanonicalSenseHead, isSupersededChi
   isRetainedCanonicalSenseHead, sanitizeRetainedCanonicalResult } from "./everyday-lookup.js?v=125";
 import { chineseSearchPlan } from './chinese-search.js?v=118';
 import { hasSelectedCommonSensePlan } from './selected-common-sense.js?v=125';
-import { hasQueryScopedSensePlan } from './query-scoped-senses.js';
+import { hasQueryScopedSensePlan } from './query-scoped-senses.js?v=126';
 
 const abortError = () => new DOMException("查词已停止。", "AbortError");
 const settled = operation => Promise.resolve().then(operation).then(value => ({ value }), error => ({ error }));

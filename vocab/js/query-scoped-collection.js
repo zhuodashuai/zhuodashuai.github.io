@@ -1,5 +1,5 @@
 import { normalizeEnglish } from './wordbook-schema.js?v=82';
-import { queryScopedBindingById, queryScopedCollectionPlan } from './query-scoped-senses.js';
+import { queryScopedBindingById, queryScopedCollectionPlan } from './query-scoped-senses.js?v=126';
 
 const SOURCE = '卓式词典·义项补充', ROOT = 'https://zhuodashuai.github.io/vocab/';
 const own = (value, key) => {

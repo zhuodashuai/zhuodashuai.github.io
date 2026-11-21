@@ -201,7 +201,7 @@ for (const width of [390, 1280]) test(`owner inline selection appends a visible 
   await page.getByRole('button', { name: '关闭词条详情', exact: true }).click();
   await page.locator('#lookup-input').fill('coach'); await page.locator('#lookup-input').press('Enter');
   await expect(page.locator('#lookup-pos')).toHaveText(oldCoach.results[0].partOfSpeech);
-  const actualDefault = await page.evaluate(async () => (await import('/js/expanded-dictionary.js?v=125')).searchExpandedDictionary('coach', { useChineseQueryCache: false }));
+  const actualDefault = await page.evaluate(async () => (await import('/js/expanded-dictionary.js?v=126')).searchExpandedDictionary('coach', { useChineseQueryCache: false }));
   expect(actualDefault).toEqual(oldCoach);
   expect((await publicSnapshot(context)).entries).toEqual(added);
   await page.reload(); await expect(page.locator('#entry-grid .word-card')).toHaveCount(1);

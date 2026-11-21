@@ -1,5 +1,5 @@
 import { formatMeaningForDisplay } from "./wordbook-schema.js?v=82";
-import { scopedPublicMeaningText, scopedPublicMeaningViews, renderScopedPublicSenses } from "./query-scoped-collection.js";
+import { scopedPublicMeaningText, scopedPublicMeaningViews, renderScopedPublicSenses } from "./query-scoped-collection.js?v=126";
 import { collectionContextForEntry, splitChineseMeaningPoints, visibleEntryTags } from "./collections.js?v=113";
 import { synonymGroupsForEntry } from "./synonym-groups.js?v=82";
 import { renderSynonymGroups } from "./synonym-view.js?v=82";

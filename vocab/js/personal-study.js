@@ -1,5 +1,5 @@
 import { buildDueQueue, buildStudySummary } from "./study.js?v=77";
-import { scopedPrivateMeaningViews } from './query-scoped-collection.js';
+import { scopedPrivateMeaningViews } from './query-scoped-collection.js?v=126';
 
 const RATINGS = new Set(["again", "hard", "good", "easy"]);
 const FIELDS = ["schemaVersion", "entryId", "level", "dueAt", "reviewCount", "lapseCount", "lastRating", "history", "updatedAt", "revision"];

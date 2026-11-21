@@ -1,5 +1,5 @@
 import { normalizeEnglish, validateEnglishInput, validatePublicEntry } from "./wordbook-schema.js?v=82";
-import { checkedDictionarySelection, dictionaryCollectionIdentity, confirmedScopedPublicSense } from './query-scoped-collection.js';
+import { checkedDictionarySelection, dictionaryCollectionIdentity, confirmedScopedPublicSense } from './query-scoped-collection.js?v=126';
 
 export function automaticDictionaryCollection(query, response) {
   if (typeof query !== "string" || /\p{Script=Han}/u.test(query) || !response || response.hasMore || response.results?.length !== 1) return false;

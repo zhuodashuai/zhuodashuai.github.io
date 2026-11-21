@@ -1,6 +1,6 @@
 import { buildCollectionCatalog, collectionMemberships, filterEntriesByCollection } from "./collections.js?v=82";
 import { contextualizeReadingEntry, normalizePublicSearchQuery, parsePublicSnapshot, publicEntryMatchesQuery } from "./wordbook-schema.js?v=82";
-import { isScopedPrivateContext } from './query-scoped-collection.js';
+import { isScopedPrivateContext } from './query-scoped-collection.js?v=126';
 
 export async function fetchPersonalPublicCatalog({ fetchImpl = globalThis.fetch, signal, timeoutMs = 20_000, apiTimeoutMs = 2_500 } = {}) {
   const controller = new AbortController();

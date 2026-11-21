@@ -2,28 +2,28 @@ import { personalWordbookUrl } from "./runtime-config.js?v=77";
 import { copyPublicNavigationContext } from "./app-navigation.js?v=107";
 import { setupPwa } from "./pwa.js?v=77";
 import { normalizeEnglish, normalizePublicSearchQuery } from "./wordbook-schema.js?v=82";
-import { createPersonalApi } from "./personal-api.js?v=100";
+import { createPersonalApi } from "./personal-api.js?v=126";
 import {
   createPersonalDraftStore, createPersonalExpiryTimer, createPersonalMutationTracker, createPersonalSessionScope,
   isPersonalDraftDirty, personalDraft, serializePersonalExport,
   validatePersonalEntry, validatePersonalInput, validatePersonalList,
   validatePersonalPassword, validatePersonalSession, validatePersonalUsername
-} from "./personal-storage.js?v=82";
+} from "./personal-storage.js?v=126";
 import { alreadySelectedSource, contextualizePersonalEntry, fetchPersonalPublicCatalog, filterPersonalEntries,
-  personalCollectionCatalog, personalSourceContext, publicSelectionCatalog, publicSelectionEntries, selectionPayload } from "./personal-selection.js?v=82";
-import { personalRecentHistory, personalStudyQueue, personalStudySummary, validatePersonalLearning, validatePersonalReview } from "./personal-study.js?v=77";
+  personalCollectionCatalog, personalSourceContext, publicSelectionCatalog, publicSelectionEntries, selectionPayload } from "./personal-selection.js?v=126";
+import { personalRecentHistory, personalStudyQueue, personalStudySummary, validatePersonalLearning, validatePersonalReview } from "./personal-study.js?v=126";
 import { lookupPersonalDictionary, preloadPersonalDictionary, searchPersonalDictionaryChinese } from "./personal-dictionary.js?v=97";
-import { lookupPersonalDictionaryFast } from "./personal-lookup-flow.js?v=125";
-import { mergePersonalDictionaryPage } from "./personal-lookup-flow.js?v=125";
-import { automaticDictionaryCollection, createDictionaryCollectionQueue } from "./dictionary-collection.js?v=98";
-import { queryScopedCollectionPlan } from './query-scoped-senses.js';
-import { dictionaryCollectionIdentity, confirmedScopedPrivateSelection, scopedPrivateMeaningViews, scopedPrivateMeaningText, scopedPublicMeaningText, renderScopedPrivateSenses, isScopedPrivateContext } from './query-scoped-collection.js';
-import { searchExpandedDictionary, searchRelatedChineseDictionary, preloadExpandedDictionary } from "./expanded-dictionary.js?v=125";
+import { lookupPersonalDictionaryFast } from "./personal-lookup-flow.js?v=126";
+import { mergePersonalDictionaryPage } from "./personal-lookup-flow.js?v=126";
+import { automaticDictionaryCollection, createDictionaryCollectionQueue } from "./dictionary-collection.js?v=126";
+import { queryScopedCollectionPlan } from './query-scoped-senses.js?v=126';
+import { dictionaryCollectionIdentity, confirmedScopedPrivateSelection, scopedPrivateMeaningViews, scopedPrivateMeaningText, scopedPublicMeaningText, renderScopedPrivateSenses, isScopedPrivateContext } from './query-scoped-collection.js?v=126';
+import { searchExpandedDictionary, searchRelatedChineseDictionary, preloadExpandedDictionary } from "./expanded-dictionary.js?v=126";
 import { createPersonalSpellingSuggestions } from "./personal-spelling.js?v=119";
 import { matchesChineseSearchEntry } from "./chinese-search.js?v=95";
 import { createDictionaryPrefill, dictionaryQueryFromHash } from "./dictionary-navigation.js?v=80";
 import { createDictionaryExamplesSection } from "./dictionary-examples-ui.js?v=96";
-import { ownerPublicEntries, publicEntryUrl, reconcileOwnerPublicConfirmations } from "./owner-public-library.js?v=124";
+import { ownerPublicEntries, publicEntryUrl, reconcileOwnerPublicConfirmations } from "./owner-public-library.js?v=126";
 import { normalizeEntrySort, sortWordbookEntries } from "./entry-sort.js?v=100";
 import { createPersonalFolderMutation, filterPersonalFolderEntries, serializePersonalFolderExport,
   validatePersonalFolderName, validatePersonalFolderResult, validatePersonalFolders } from "./personal-folders.js?v=100";

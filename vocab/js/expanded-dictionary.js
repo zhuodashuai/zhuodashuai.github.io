@@ -9,10 +9,10 @@ import { chineseVariantRank, chineseVariantEvidence, parseChineseRanking, normal
   createChineseRankingContext } from "./chinese-ranking.js?v=118";
 import { CHINESE_RANKING_RELEASE } from "./chinese-ranking-release.js?v=111";
 import { hasSelectedCommonSensePlan, selectedCommonSenseCandidate, isSelectedCommonSenseCanonicalCandidate } from './selected-common-sense.js?v=125';
-import { queryScopedBindingForQuery, isQueryScopedCanonicalCandidate, queryScopedSenseResult } from './query-scoped-senses.js';
+import { queryScopedBindingForQuery, isQueryScopedCanonicalCandidate, queryScopedSenseResult } from './query-scoped-senses.js?v=126';
 import { rejectedReviewedDictionaryForms } from './dictionary-form-evidence.js?v=118';
 import { reviewedEnglishSurfaceTarget, isReviewedEnglishSurfaceCandidate, authenticatedEnglishSurface } from './english-surface-variants.js?v=118';
-import { readChineseQueryPacket, resetChineseQueryPacketCacheForTests } from './chinese-query-cache.js?v=125';
+import { readChineseQueryPacket, resetChineseQueryPacketCacheForTests } from './chinese-query-cache.js?v=126';
 import { reviewedCanonicalFormTarget, isReviewedCanonicalFormCandidate,
   authenticatedReviewedCanonicalForm, reviewedCanonicalFormContent } from './reviewed-canonical-forms.js?v=125';
 import { isLaundryHangSourceCandidate, authenticatedLaundryHangSource,
@@ -20,7 +20,7 @@ import { isLaundryHangSourceCandidate, authenticatedLaundryHangSource,
 
 // Generated from this engine's complete source/import closure and catalogue
 // inputs. The builder zeroes only this exact marker while computing its hash.
-export const CHINESE_QUERY_ENGINE_BINDING = "906404e880562a13d1889876bc21951ef287aa8d0e7a4ec48713fe11f3e61a0d";
+export const CHINESE_QUERY_ENGINE_BINDING = "ede1780e7a60df6e16e274c551b0c23997d31523310e523a2fea598c66bab6b0";
 
 // Only versioned, public first-party files are read. No query, cookies, private
 // cards or learning records are written to this cache or sent to a provider.

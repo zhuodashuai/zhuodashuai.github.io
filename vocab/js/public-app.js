@@ -1,11 +1,11 @@
 import { getPublicCache, getReviewState, listReviewStates, putPublicCache, putReviewState, ReviewStateConflictError, subscribeStorageChanges } from "./owner-storage.js?v=82";
-import { createEntryDetailController } from "./entry-detail-v113.js?v=125";
+import { createEntryDetailController } from "./entry-detail-v113.js?v=126";
 import { personalWordbookUrl, publicSnapshotUrl } from "./runtime-config.js?v=77";
-import { ownerLibraryLink, ownerPublicEntries, reconcileOwnerPublicConfirmations, publicEntryIdFromUrl } from "./owner-public-library.js?v=124";
-import { mountLibraryLookup } from "./library-lookup-ui.js?v=125";
+import { ownerLibraryLink, ownerPublicEntries, reconcileOwnerPublicConfirmations, publicEntryIdFromUrl } from "./owner-public-library.js?v=126";
+import { mountLibraryLookup } from "./library-lookup-ui.js?v=126";
 import { contextualizeReadingEntry, formatMeaningForDisplay, normalizePublicSearchQuery, parsePublicSnapshot, rankExactEntryMatches } from "./wordbook-schema.js?v=82";
-import { createSavedCardQueryMatcher } from "./saved-card-search.js?v=124";
-import { scopedPublicMeaningText, scopedPublicMeaningViews, retainScopedPublicSenses } from "./query-scoped-collection.js";
+import { createSavedCardQueryMatcher } from "./saved-card-search.js?v=126";
+import { scopedPublicMeaningText, scopedPublicMeaningViews, retainScopedPublicSenses } from "./query-scoped-collection.js?v=126";
 import { setupPwa } from "./pwa.js?v=77";
 import { collectionContextForEntry, filterEntriesByCollection, splitChineseMeaningPoints, visibleEntryTags } from "./collections.js?v=113";
 import { buildLearningCatalog, filterLearningEntries } from "./reading-card-policy.js";

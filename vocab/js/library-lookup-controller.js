@@ -1,7 +1,7 @@
-import { createDictionaryController } from "./dictionary-app.js?v=125";
-import { automaticDictionaryCollection, createDictionaryCollectionQueue } from "./dictionary-collection.js?v=98";
-import { validatePersonalSession, createPersonalExpiryTimer } from "./personal-storage.js?v=82";
-import { queryScopedCollectionPlan } from './query-scoped-senses.js';
+import { createDictionaryController } from "./dictionary-app.js?v=126";
+import { automaticDictionaryCollection, createDictionaryCollectionQueue } from "./dictionary-collection.js?v=126";
+import { validatePersonalSession, createPersonalExpiryTimer } from "./personal-storage.js?v=126";
+import { queryScopedCollectionPlan } from './query-scoped-senses.js?v=126';
 
 // Lookup remains public/read-only unless a fixed-origin, explicit owner session
 // is independently verified. Reading never grants write authority.

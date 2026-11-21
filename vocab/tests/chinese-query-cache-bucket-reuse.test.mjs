@@ -52,7 +52,7 @@ function fixture(change={}){
   return {release,assets,expected,bundleFiles,members,oldMembers,freshQuery,oldBucket};
 }
 async function reader(fx){let actual=source;for(const [before,after]of [
-  ["import { CHINESE_QUERY_CACHE_RELEASE } from './chinese-query-cache-release.js?v=125';",'const CHINESE_QUERY_CACHE_RELEASE = '+JSON.stringify(fx.release)+';'],
+  ["import { CHINESE_QUERY_CACHE_RELEASE } from './chinese-query-cache-release.js?v=126';",'const CHINESE_QUERY_CACHE_RELEASE = '+JSON.stringify(fx.release)+';'],
   ["'./chinese-query-cache-format.js?v=118'",JSON.stringify(new URL('../js/chinese-query-cache-format.js?v=118',import.meta.url).href)],
   ["new URL('../data/chinese-query-cache/', import.meta.url)",'new URL('+JSON.stringify(root.href)+')']]){assert.equal(actual.split(before).length,2);actual=actual.replace(before,after);}
   const mod=await import('data:text/javascript;base64,'+Buffer.from(actual).toString('base64')+'#'+Math.random());live.push(mod);return mod;}

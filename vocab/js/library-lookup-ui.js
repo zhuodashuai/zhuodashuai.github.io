@@ -1,10 +1,10 @@
-import { createLibraryLookupController } from "./library-lookup-controller.js?v=125";
-import { createPersonalApi } from "./personal-api.js?v=100";
+import { createLibraryLookupController } from "./library-lookup-controller.js?v=126";
+import { createPersonalApi } from "./personal-api.js?v=126";
 import { personalWordbookUrl } from "./runtime-config.js?v=77";
-import { ownerLibraryLink } from "./owner-public-library.js?v=99";
-import { dictionaryMeaningLines, dictionaryChoiceDescription } from "./dictionary-app.js?v=125";
-import { searchRelatedChineseDictionary } from "./expanded-dictionary.js?v=125";
-import { scopedSelectionForResult, dictionaryCollectionIdentity, confirmedScopedPublicSense } from './query-scoped-collection.js';
+import { ownerLibraryLink } from "./owner-public-library.js?v=126";
+import { dictionaryMeaningLines, dictionaryChoiceDescription } from "./dictionary-app.js?v=126";
+import { searchRelatedChineseDictionary } from "./expanded-dictionary.js?v=126";
+import { scopedSelectionForResult, dictionaryCollectionIdentity, confirmedScopedPublicSense } from './query-scoped-collection.js?v=126';
 
 export function mountLibraryLookup({ document, window, onCollected, onOpenEntry, resolveEntry } = {}) {
   const get = id => document.getElementById(id);

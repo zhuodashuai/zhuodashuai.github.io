@@ -1,4 +1,4 @@
-import { searchExpandedDictionary, preloadExpandedDictionary, searchRelatedChineseDictionary } from "./expanded-dictionary.js?v=125";
+import { searchExpandedDictionary, preloadExpandedDictionary, searchRelatedChineseDictionary } from "./expanded-dictionary.js?v=126";
 import { chineseSearchPlan } from "./chinese-search.js?v=95";
 import { personalWordbookUrl } from "./runtime-config.js?v=77";
 import { normalizeSuggestionQuery } from "./dictionary-query-normalization.js?v=114";
@@ -395,7 +395,7 @@ export function mountDictionaryPage(document, window) {
     renderExamples({ phase: "loading", message: "正在读取学习例句…" });
     // Do not add a JS/data dependency to the critical meaning/CTA path. A late
     // import/download is guarded separately from the primary query controller.
-    exampleModule ||= import("./dictionary-examples-current-v4.js?v=125");
+    exampleModule ||= import("./dictionary-examples-current-v4.js?v=126");
     void exampleModule.then(module => {
       if (current !== exampleSequence || lastSelected?.term !== term) return;
       exampleController ||= module.createDictionaryExamplesController({ onChange: renderExamples });

@@ -1,4 +1,4 @@
-import { QUERY_SCOPED_SENSE_BINDINGS } from './query-scoped-senses-data.js';
+import { QUERY_SCOPED_SENSE_BINDINGS } from './query-scoped-senses-data.js?v=126';
 
 // A finite authored selection belongs to an exact Chinese query. It never
 // changes an English head's canonical/default definition or existing forms.

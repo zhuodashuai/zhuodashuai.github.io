@@ -11,7 +11,7 @@ import { loadEverydayExamples,hasAssociatedEverydayExampleHead,loadAssociatedEve
 import { applyExampleCorrections } from './dictionary-example-corrections.js';
 import { selectedGroupOriginalContext, matchesSelectedGroupOriginalDTO, hasSelectedCommonSenseHead } from './selected-common-sense.js?v=125';
 import { hasSelectedLegacyExampleHead, selectedLegacyOriginalContext, matchesSelectedLegacyOriginalDTO } from './selected-legacy-examples.js?v=125';
-import { queryScopedExamples } from './query-scoped-senses.js';
+import { queryScopedExamples } from './query-scoped-senses.js?v=126';
 export { DICTIONARY_EXAMPLE_SOURCE };
 let clients=new WeakMap();
 let repairClients=new WeakMap(), componentClients=new WeakMap(), generation=0;

@@ -1,5 +1,5 @@
 import { normalizePublicSearchQuery } from "./wordbook-schema.js?v=82";
-import { scopedPublicMeaningViews } from './query-scoped-collection.js';
+import { scopedPublicMeaningViews } from './query-scoped-collection.js?v=126';
 
 function list(value) {
   return Array.isArray(value) ? value : [];

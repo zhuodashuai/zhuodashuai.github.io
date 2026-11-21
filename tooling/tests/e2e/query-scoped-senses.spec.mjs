@@ -151,7 +151,7 @@ for(const width of[390,1280])test(`member keeps another coach sense and saves a 
   await expect(page.locator('#dictionary-pos')).toHaveText(old.partOfSpeech);await expect(page.locator('#dictionary-meaning')).toHaveText(old.meaning,{useInnerText:true});
   await expect(page.locator('#dictionary-example-content p[lang="en"]')).toHaveText([coachPair.en]);
   await expect(page.locator('#dictionary-example-content p[lang="zh-CN"]')).toHaveText([coachPair.zh]);
-  const actual=await page.evaluate(async()=>{const m=await import('/js/expanded-dictionary.js?v=125');return m.searchExpandedDictionary('coach',{useChineseQueryCache:false});});
+  const actual=await page.evaluate(async()=>{const m=await import('/js/expanded-dictionary.js?v=126');return m.searchExpandedDictionary('coach',{useChineseQueryCache:false});});
   expect(actual).toEqual(coachDefault);expect(writes).toHaveLength(writeCount);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   await info.attach('query-scoped-member-evidence',{body:JSON.stringify({width,selectedContextsConfirmed:true,oldEntry:original,oldStudy:beforeStudy.reviews,
