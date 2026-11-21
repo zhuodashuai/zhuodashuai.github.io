@@ -6,6 +6,9 @@ import {
 } from "./member-security";
 import { prepareSelection, selectionRequest } from "./personal-selection";
 import { validFolderId } from "./private-folders";
+import { PrivateDictionarySelectionRequestSchema } from "./dictionary-selection-schema";
+import { prepareScopedPrivateSelection, resolveScopedDictionarySelection } from "./dictionary-selection";
+import { normalizeEnglish } from "./schema";
 
 const PREFIX = "/api/v1/member";
 
@@ -166,6 +169,26 @@ async function routeMemberRequest(request: Request, env: MemberEnv, options: { r
       const stub = env.PERSONAL_WORDBOOK.get(env.PERSONAL_WORDBOOK.idFromName(`user:${auth.user.id}`));
       return jsonResponse(await memberInternalCall(stub, "/select", { userId: auth.user.id, sessionHash: auth.sessionHash,
         csrfToken: auth.csrfToken, authType: auth.authType, prepared }));
+    }
+    if (path === `${PREFIX}/dictionary-selections` && request.method === "POST") {
+      const parsed = PrivateDictionarySelectionRequestSchema.safeParse(body);
+      if (!parsed.success) throw new ApiError(400, "invalid_dictionary_selection", "请重新选择已核对的词典义项；不能提交自定义释义。");
+      if (!env.ASSETS) throw new ApiError(503, "dictionary_collection_unavailable", "本站词典暂不可核对。");
+      const selected = await resolveScopedDictionarySelection(parsed.data.term, parsed.data.selection, env.ASSETS);
+      const prepared = prepareScopedPrivateSelection(selected, parsed.data.mutationId);
+      const stub = env.PERSONAL_WORDBOOK.get(env.PERSONAL_WORDBOOK.idFromName(`user:${auth.user.id}`));
+      const result = await memberInternalCall(stub, "/select", { userId: auth.user.id, sessionHash: auth.sessionHash,
+        csrfToken: auth.csrfToken, authType: auth.authType, prepared });
+      const wanted = prepared.cards[0].contexts[0];
+      const entries = Array.isArray(result.entries) ? result.entries : [];
+      const present = entries.some(entry => entry && typeof entry === "object" && typeof entry.term === "string" && normalizeEnglish(entry.term) === normalizeEnglish(selected.term)
+        && Array.isArray(entry.sourceContexts) && entry.sourceContexts.some((context: Record<string, unknown>) =>
+          context && Object.entries(wanted).every(([key, value]) => context[key] === value)));
+      // The underlying selection ledger deliberately never resurrects a card
+      // deleted after acknowledgement. Do not turn its empty replay into a
+      // misleading "saved" response for this selected sense.
+      if (!present) throw new ApiError(409, "collected_sense_removed", "这次操作保存的义项已被移除，没有重新添加；请重新查词后再收录。");
+      return jsonResponse({ ...result, selection: selected.selection });
     }
     if (path.startsWith(`${PREFIX}/reviews/`) && request.method === "POST") {
       const reviewEntryId = path.slice(`${PREFIX}/reviews/`.length);

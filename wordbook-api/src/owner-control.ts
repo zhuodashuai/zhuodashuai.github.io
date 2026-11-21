@@ -10,6 +10,7 @@ import {
 } from "./github";
 import { PublishRequestSchema, PublicSnapshotSchema, SynonymScanSchema, normalizeEnglish, validateSnapshot, type PublicEntry, type PublicSnapshot, type PublishRequest } from "./schema";
 import { DictionaryCollectionRequestSchema, findCollectedEntry, resolveDictionaryCollection } from "./dictionary-collection";
+import { appendScopedPublicSense, hasScopedPublicSense, resolveScopedDictionarySelection, type ResolvedDictionarySense } from "./dictionary-selection";
 import { readPublicSnapshotRecord, writePublicSnapshotRecord } from "./public-snapshot-cache";
 import { recognizeSynonyms } from "./synonym-recognizer";
 import { SYNONYM_FEATURE_ENABLED, candidateSynonymFingerprint, entrySynonymFingerprint, isSynonymLexicalEntry, pendingSynonymScan } from "../../vocab/js/synonym-evidence.js";
@@ -593,7 +594,8 @@ export class OwnerControl implements DurableObject {
     const session = await this.loadSession(sessionHash, csrfToken);
     await this.applyRate({ subject: sessionHash, kind: "publish" });
     const key = `mutation:${request.mutationId}`;
-    const semanticHash = await sha256Hex(canonicalJson({ type: "dictionary-collection", term: normalizeEnglish(request.term) }));
+    const semanticHash = await sha256Hex(canonicalJson({ type: "dictionary-collection", term: normalizeEnglish(request.term),
+      ...(request.selection ? { selection: request.selection } : {}) }));
     const now = Date.now();
     const prior = await this.ctx.storage.get<MutationRecord>(key);
     const record = prior && prior.expiresAt > now ? prior : undefined;
@@ -604,6 +606,19 @@ export class OwnerControl implements DurableObject {
     let token = await this.tokenForSession(session);
     await verifyOwnerAndRepository(token, this.config);
     const remote = await readRemoteWordbook(token, this.config, this.lastRemote);
+    if (request.selection) {
+      if (!this.env.ASSETS) throw new ApiError(503, "dictionary_collection_unavailable", "本站词典暂不可核对。");
+      const selected = await resolveScopedDictionarySelection(request.term, request.selection, this.env.ASSETS);
+      const existing = remote.snapshot.entries.find(entry => entry.normalized === normalizeEnglish(selected.term));
+      if (!existing && findCollectedEntry(remote.snapshot, selected.term)) throw new ApiError(409, "dictionary_head_conflict", "这个英文已用作另一张词卡的拼写别名；原词卡没有改变，请先核对词卡后再收录。");
+      if (existing && hasScopedPublicSense(existing, selected)) {
+        await commit(); await this.rememberPublicSnapshot(remote);
+        return jsonResponse({ entry: existing, added: false, senseAdded: false, selection: selected.selection, sha: remote.sha });
+      }
+      if (record?.status === "committed") throw new ApiError(409, "collected_sense_removed", "这次操作收录的义项已被移除，没有重新添加；请重新查词后再收录。");
+      if (remote.snapshot.lastMutationId === request.mutationId) throw new ApiError(409, "dictionary_selection_unconfirmed", "远端操作标识存在，但对应义项内容不一致；没有覆盖或补写，请刷新核对。");
+      return this.writeScopedDictionaryCollection({ selected, existing, remote, sessionHash, csrfToken, mutationId: request.mutationId, commit });
+    }
     const existing = findCollectedEntry(remote.snapshot, request.term);
     if (existing) {
       await commit();
@@ -637,6 +652,35 @@ export class OwnerControl implements DurableObject {
           return jsonResponse({ entry: found, added: confirmed.snapshot.lastMutationId === request.mutationId, sha: confirmed.sha });
         }
       } catch { /* original error retains its classification */ }
+      throw error;
+    }
+  }
+
+  private async writeScopedDictionaryCollection({ selected, existing, remote, sessionHash, csrfToken, mutationId, commit }: {
+    selected: ResolvedDictionarySense; existing: PublicEntry | undefined; remote: RemoteWordbook;
+    sessionHash: string; csrfToken: string; mutationId: string; commit: () => Promise<void>;
+  }): Promise<Response> {
+    const entry = appendScopedPublicSense(existing, selected);
+    const snapshot = validateSnapshot({ ...remote.snapshot, exportedAt: new Date().toISOString(), revisionId: crypto.randomUUID(), lastMutationId: mutationId,
+      entries: existing ? remote.snapshot.entries.map(row => row.id === existing.id ? entry : row) : [...remote.snapshot.entries, entry] });
+    const token = await this.tokenForSession(await this.loadSession(sessionHash, csrfToken));
+    try {
+      const written = await writeRemoteWordbook({ token, config: this.config, expectedSha: remote.sha, snapshot,
+        message: `Collect selected dictionary sense for ${selected.term}` });
+      await commit(); await this.rememberPublicSnapshot({ ...written, snapshot });
+      return jsonResponse({ entry, added: !existing, senseAdded: true, selection: selected.selection, sha: written.sha });
+    } catch (error) {
+      if (error instanceof ApiError && [401, 403, 409, 413, 429].includes(error.status)) throw error;
+      try {
+        const confirmed = await readRemoteWordbook(token, this.config);
+        const found = confirmed.snapshot.entries.find(row => row.normalized === normalizeEnglish(selected.term));
+        // A head by itself cannot confirm a selected-sense append. Match the
+        // complete server-built sense AND its finite original source record.
+        if (found && hasScopedPublicSense(found, selected)) {
+          await commit(); await this.rememberPublicSnapshot(confirmed);
+          return jsonResponse({ entry: found, added: !existing, senseAdded: true, selection: selected.selection, sha: confirmed.sha });
+        }
+      } catch { /* Preserve the original write/transport error. */ }
       throw error;
     }
   }

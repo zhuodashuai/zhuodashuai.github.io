@@ -9,7 +9,12 @@ export interface SourceContext {
   meaning: string; definition: string; exampleEn: string; exampleZh: string; partOfSpeech: string; phonetic: string; usage: string;
 }
 export interface SelectionRequest { entryIds: string[]; collectionId: string; chapterId: string; mutationId: string }
-export interface PreparedSelection { request: SelectionRequest; cards: { term: string; contexts: SourceContext[] }[] }
+export interface PreparedSelection {
+  request: SelectionRequest;
+  cards: { term: string; contexts: SourceContext[] }[];
+  /** Internal append-only mode; never accepted in either public request. */
+  preserveExistingFields?: true;
+}
 export const SOURCE_LIMITS = Object.freeze({ contexts: 50, entryBytes: 128 * 1024, batchBytes: 1536 * 1024 });
 export const SOURCE_FIELD_LIMITS: Record<keyof SourceContext, number> = {
   key: 320, entryId: 180, term: 2000, collectionId: 80, chapterId: 20, bookTitle: 500, chapterTitle: 500, sourceTitle: 500,
