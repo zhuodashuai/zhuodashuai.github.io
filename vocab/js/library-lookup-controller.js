@@ -24,11 +24,12 @@ export function createLibraryLookupController({ ownerRequested = false, ownerOri
     onChange(value) { lookup = value; publish(); } });
   const collector = createDictionaryCollectionQueue({ collect,
     onChange(value) {
-      collection = { term: value.term, phase: value.phase, message: value.message };
+      collection = { term: value.term, phase: value.phase, message: value.message, ...(value.selection ? { selection: value.selection } : {}) };
       if (value.authenticationRequired) { lock("登录已失效，请重新登录；未确认的收录可重试。"); return; }
       if (value.phase === "saved" && value.entry && authorized()) {
-        receipts = [{ entry: value.entry, added: value.added }, ...receipts.filter(item => item.entry.id !== value.entry.id)].slice(0, 5);
-        onCollected(value.entry, { added: value.added });
+        const receipt = { entry: value.entry, added: value.added, ...(value.selection ? { selection: value.selection, senseAdded: value.senseAdded } : {}) };
+        receipts = [receipt, ...receipts.filter(item => item.entry.id !== value.entry.id)].slice(0, 5);
+        onCollected(value.entry, { added: value.added, ...(value.selection ? { selection: value.selection, senseAdded: value.senseAdded } : {}) });
       }
       publish();
     }
@@ -73,13 +74,14 @@ export function createLibraryLookupController({ ownerRequested = false, ownerOri
   async function collectResult(result, current) {
     if (authPhase === "checking" && verification) await verification;
     if (disposed || current !== sequence || !authorized()) return false;
-    if (queryScopedCollectionPlan(result)) {
+    const plan = queryScopedCollectionPlan(result);
+    if (plan && !plan.selection) {
       collection = { term: result.term, phase: 'error',
         message: '此义项暂未开放公开收录；没有保存为其他释义。' };
       publish(); return false;
     }
     const verified = session, authority = epoch;
-    return collector.enqueue(result.term, { userId: verified.user.id, csrfToken: verified.csrfToken,
+    return collector.enqueue(result.term, { userId: verified.user.id, csrfToken: verified.csrfToken, ...(plan ? { selection: plan.selection } : {}),
       isCurrent: () => authorized() && authority === epoch && session === verified });
   }
   function change(input) { sequence++; dictionary.change(input); }

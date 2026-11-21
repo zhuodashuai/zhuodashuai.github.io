@@ -4,6 +4,7 @@ import { personalWordbookUrl } from "./runtime-config.js?v=77";
 import { ownerLibraryLink } from "./owner-public-library.js?v=99";
 import { dictionaryMeaningLines, dictionaryChoiceDescription } from "./dictionary-app.js?v=125";
 import { searchRelatedChineseDictionary } from "./expanded-dictionary.js?v=125";
+import { scopedSelectionForResult, dictionaryCollectionIdentity, confirmedScopedPublicSense } from './query-scoped-collection.js';
 
 export function mountLibraryLookup({ document, window, onCollected, onOpenEntry, resolveEntry } = {}) {
   const get = id => document.getElementById(id);
@@ -50,7 +51,9 @@ export function mountLibraryLookup({ document, window, onCollected, onOpenEntry,
     moreButton.hidden = !lookup.canLoadMore; moreButton.disabled = lookup.morePhase === "loading";
     moreButton.textContent = lookup.morePhase === "loading" ? "加载中…" : lookup.morePhase === "error" ? "重试加载更多" : "查看更多";
     const selected = lookup.results[lookup.selectedIndex];
-    const same = collection.term && selected?.term === collection.term;
+    const plan = selected && scopedSelectionForResult(selected);
+    const same = collection.term && selected?.term === collection.term
+      && dictionaryCollectionIdentity(collection.term, collection.selection) === dictionaryCollectionIdentity(selected.term, plan?.selection || undefined);
     get("lookup-status").textContent = ["limited", "basic"].includes(lookup.coverage) ? lookup.message
       : same && collection.message ? collection.message : lookup.message || "";
     if (!selected && lookup.phase === "empty") {
@@ -72,9 +75,9 @@ export function mountLibraryLookup({ document, window, onCollected, onOpenEntry,
       }));
       get("lookup-source").textContent = [selected.source, selected.license].filter(Boolean).join(" · ");
     }
-    const saved = receipts.some(item => item.entry.term === selected?.term);
+    const saved = receipts.some(item => item.entry.term === selected?.term && (!plan || plan.selection && confirmedScopedPublicSense(item.entry, plan.selection)));
     get("lookup-collect").hidden = !owner || !selected || saved || value.pendingCount > 0;
-    get("lookup-collect").textContent = "收录这个词";
+    get("lookup-collect").textContent = plan ? "收录这个义项" : "收录这个词";
     if (previousResults !== lookup.results || previousSuggestions !== lookup.suggestions) {
       const choices = get("lookup-choices"), scrollTop = choices.scrollTop;
       const focusedChoice = choices.contains(document.activeElement) ? document.activeElement.dataset.lookupChoice : undefined;
@@ -103,11 +106,11 @@ export function mountLibraryLookup({ document, window, onCollected, onOpenEntry,
         choices.querySelector(`[data-lookup-choice="${index}"]`)?.focus({ preventScroll: true });
       }
     }
-    get("lookup-receipts").replaceChildren(...receipts.map(({ entry, added }) => {
+    get("lookup-receipts").replaceChildren(...receipts.map(({ entry, added, selection }) => {
       const control = button("", "lookupEntry", entry.id);
       control.dataset.entryId = entry.id; control.dataset.entryAction = "lookup-receipt";
       const term = document.createElement("strong"), note = document.createElement("span");
-      term.textContent = entry.term; note.textContent = added ? "已公开收录 · 查看词卡" : "已在公开词本 · 查看词卡";
+      term.textContent = entry.term; note.textContent = selection ? "已收录这个义项 · 查看词卡" : added ? "已公开收录 · 查看词卡" : "已在公开词本 · 查看词卡";
       control.append(term, note); return control;
     }));
   }

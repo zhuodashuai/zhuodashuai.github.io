@@ -262,8 +262,8 @@ test('real canonical source or POS swaps cannot activate a new alias, even when 
   }
 });
 
-test('owner selection fails closed before the old term-only collection queue; ordinary owner collection remains usable', async t => {
-  const dto = queryScopedSenseResult(queryScopedBindingForQuery('长途汽车'), '长途汽车');
+test('invalid authored selection fails closed before the collection queue; ordinary owner collection remains usable', async t => {
+  const dto = { ...queryScopedSenseResult(queryScopedBindingForQuery('长途汽车'), '长途汽车'), matchedExampleSenseEvidence: [] };
   const posts = [], states = [];
   const controller = createLibraryLookupController({ ownerRequested: true, ownerOrigin: true,
     now: () => 1000, expiryTimer: { schedule() {}, clear() {} },

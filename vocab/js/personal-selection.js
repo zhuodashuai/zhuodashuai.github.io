@@ -1,5 +1,6 @@
 import { buildCollectionCatalog, collectionMemberships, filterEntriesByCollection } from "./collections.js?v=82";
 import { contextualizeReadingEntry, normalizePublicSearchQuery, parsePublicSnapshot, publicEntryMatchesQuery } from "./wordbook-schema.js?v=82";
+import { isScopedPrivateContext } from './query-scoped-collection.js';
 
 export async function fetchPersonalPublicCatalog({ fetchImpl = globalThis.fetch, signal, timeoutMs = 20_000, apiTimeoutMs = 2_500 } = {}) {
   const controller = new AbortController();
@@ -75,7 +76,7 @@ export function personalSourceContext(entry, collectionId = "all", chapterId = "
 export function contextualizePersonalEntry(entry, collectionId = "all", chapterId = "all") {
   const context = personalSourceContext(entry, collectionId, chapterId);
   if (!context) return { ...entry, selectedSourceContext: null };
-  return { ...entry, meaning: entry.meaningEdited ? entry.meaning : context.meaning, selectedSourceContext: context };
+  return { ...entry, meaning: entry.meaningEdited || isScopedPrivateContext(context) ? entry.meaning : context.meaning, selectedSourceContext: context };
 }
 
 export function filterPersonalEntries(entries, collectionId = "all", chapterId = "all") {

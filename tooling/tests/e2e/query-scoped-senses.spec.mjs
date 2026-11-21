@@ -11,8 +11,8 @@ const coachDefault=before.english.find(row=>row.term==='coach').result;
 const coachPair=captured.rows.find(row=>row.term==='coach').defaultExample.senses[0].examples[0];
 const sourceObservations=new WeakMap();
 
-// These are local fixture account writes. The current stage intentionally has
-// no new cache generation and no server protocol for merging another sense.
+// These are local fixture account writes using the finite backend resolver.
+// New advisory cache generation and production account behavior are not claimed.
 test.use({serviceWorkers:'block'});
 test.setTimeout(60_000);
 test.beforeEach(async({context,page},info)=>{
@@ -78,10 +78,15 @@ async function expectPositive(page,term){
 async function expectCardPair(page,term,pair){
   await expect(page.locator('#member-detail-dialog')).toBeVisible();
   await expect(page.locator('#member-detail-term')).toHaveText(term);
-  const examples=page.locator('#member-detail-dialog .dictionary-learning-examples');
-  await expect(examples).toBeVisible();await expect(examples).toHaveAttribute('aria-busy','false');
-  await expect(examples.locator('p[lang="en"]')).toHaveText([pair.en]);
-  await expect(examples.locator('p[lang="zh-CN"]')).toHaveText([pair.zh]);
+  const authored=positive(term);
+  if(authored.en===pair.en&&authored.zh===pair.zh){
+    const selected=page.locator('#member-detail-scoped-senses');await expect(selected).toBeVisible();
+    await expect(selected.locator('.sense-example-en')).toHaveText([pair.en]);await expect(selected.locator('.sense-example-zh')).toHaveText([pair.zh]);
+  }else{
+    const examples=page.locator('#member-detail-dialog .dictionary-learning-examples');
+    await expect(examples).toBeVisible();await expect(examples).toHaveAttribute('aria-busy','false');
+    await expect(examples.locator('p[lang="en"]')).toHaveText([pair.en]);await expect(examples.locator('p[lang="zh-CN"]')).toHaveText([pair.zh]);
+  }
 }
 function browserWrites(page){
   const writes=[];page.on('request',request=>{
@@ -104,7 +109,7 @@ for(const width of[390,1280])test(`member keeps another coach sense and saves a 
   await page.locator('#member-folder-save').click();await expect(page.locator('#member-folder-dialog')).toBeHidden();
   const beforeFolders=await api(context,'GET','folders');const reading=beforeFolders.folders.find(row=>row.name==='阅读');expect(reading).toBeTruthy();
   const beforeStudy=await api(context,'GET','learning');expect(beforeStudy.reviews).toHaveLength(1);
-  const beforeGuard=await api(context,'GET','entries');const writes=browserWrites(page);
+  const writes=browserWrites(page);
   // Unlike the two missing old aliases below, 迷路 belongs to cache941. Its
   // first lookup must encounter the explicit503 fixture before real-source
   // fallback; later warm queries may legitimately reuse the complete corpus.
@@ -114,10 +119,11 @@ for(const width of[390,1280])test(`member keeps another coach sense and saves a 
   expect(sourceObservations.get(page).rankingRequests.length).toBeGreaterThan(0);
   expect(sourceObservations.get(page).externalRequests).toEqual([]);
   await page.locator('#member-dictionary-folder').selectOption(reading.id);await page.locator('#member-dictionary-save').click();
-  await expect(page.locator('#member-status')).toContainText('本次义项尚未追加');
-  await expect(page.locator('#member-dictionary-private-status')).toBeHidden();expect(writes).toEqual([]);
-  expect(await api(context,'GET','entries')).toEqual(beforeGuard);expect(await api(context,'GET','learning')).toEqual(beforeStudy);
-  expect(await api(context,'GET','folders')).toEqual(beforeFolders);
+  await expect(page.locator('#member-dictionary-private-status')).toContainText('已存入“阅读”');
+  const coachAfter=(await api(context,'GET','entries')).entries.find(row=>row.id===original.id);
+  expect(coachAfter).toMatchObject({id:original.id,term:original.term,meaning:original.meaning,partOfSpeech:original.partOfSpeech,note:original.note,createdAt:original.createdAt});
+  expect(coachAfter.sourceContexts).toHaveLength(1);expect(coachAfter.sourceContexts[0].meaning).toBe(positive('coach').meaning);
+  expect((await api(context,'GET','learning')).reviews).toEqual(beforeStudy.reviews);
   await page.locator('#member-folder-filter').selectOption('all');await page.getByRole('button',{name:'查看 coach',exact:true}).click();
   await expect(page.locator('#member-detail-note')).toHaveText(original.note);await expectCardPair(page,'coach',coachPair);
   await page.locator('#member-detail-close').click();
@@ -126,15 +132,15 @@ for(const width of[390,1280])test(`member keeps another coach sense and saves a 
   await expect(page.locator('#member-dictionary-private-status')).toContainText('已存入“阅读”');
   const after=await api(context,'GET','entries'),stored=after.entries.find(row=>row.term==='leftover');expect(stored).toBeTruthy();
   expect(stored.partOfSpeech).toBe(positive('leftover').partOfSpeech);expect(stored.meaning).toBe(positive('leftover').meaning);
-  expect(after.entries.find(row=>row.id===original.id)).toEqual(original);expect(after.entries).toHaveLength(2);
+  expect(after.entries.find(row=>row.id===original.id)).toEqual(coachAfter);expect(after.entries).toHaveLength(2);
   // Account revision advances for the legitimate new entry; the existing
   // review objects themselves must remain byte-for-byte equal.
   expect((await api(context,'GET','learning')).reviews).toEqual(beforeStudy.reviews);
-  const afterFolders=await api(context,'GET','folders');expect(afterFolders.folders.find(row=>row.id===reading.id).entryIds).toEqual([stored.id]);
+  const afterFolders=await api(context,'GET','folders');expect(afterFolders.folders.find(row=>row.id===reading.id).entryIds.slice().sort()).toEqual([original.id,stored.id].sort());
   await page.locator('#member-dictionary-private-open').click();
   await expectCardPair(page,'leftover',{en:positive('leftover').en,zh:positive('leftover').zh});
   await page.screenshot({path:info.outputPath('private-leftover.png')});await page.locator('#member-detail-close').click();
-  expect(writes.map(row=>[row.method,row.path])).toEqual([['POST','/api/v1/member/entries'],['POST',`/api/v1/member/folders/${reading.id}/entries`]]);
+  expect(writes.map(row=>[row.method,row.path])).toEqual([['POST','/api/v1/member/dictionary-selections'],['POST',`/api/v1/member/folders/${reading.id}/entries`],['POST','/api/v1/member/dictionary-selections'],['POST',`/api/v1/member/folders/${reading.id}/entries`]]);
   const writeCount=writes.length;await lookup(page,'coach','coach');
   const old=coachDefault.results[0];await expect(page.locator('#member-dictionary-pos')).toHaveText(old.partOfSpeech);
   await expect(page.locator('#member-dictionary-meaning')).toHaveText(old.meaning);
@@ -148,11 +154,11 @@ for(const width of[390,1280])test(`member keeps another coach sense and saves a 
   const actual=await page.evaluate(async()=>{const m=await import('/js/expanded-dictionary.js?v=125');return m.searchExpandedDictionary('coach',{useChineseQueryCache:false});});
   expect(actual).toEqual(coachDefault);expect(writes).toHaveLength(writeCount);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
-  await info.attach('query-scoped-member-evidence',{body:JSON.stringify({width,guardNoWrites:true,oldEntry:original,oldStudy:beforeStudy.reviews,
+  await info.attach('query-scoped-member-evidence',{body:JSON.stringify({width,selectedContextsConfirmed:true,oldEntry:original,oldStudy:beforeStudy.reviews,
     newEntry:stored,writes,englishDefaultDTO:actual,transport:sourceObservations.get(page),scope:'Local synthetic member; actual immutable source assets and explicit advisory-cache503 fallback. New packet generation is not tested.'},null,2),contentType:'application/json'});
 });
 
-for(const width of[390,1280])test(`owner does not term-only publish the selected coach bus sense at ${width}px`,async({context,page},info)=>{
+for(const width of[390,1280])test(`owner publishes the selected coach bus sense through its finite reference at ${width}px`,async({context,page},info)=>{
   await page.setViewportSize({width,height:900});await context.addCookies([{name:'e2e_auth',value:'owner',url:ORIGIN}]);
   // Public GET remains actual fixture data; its only transport adjustment is
   // retaining this test's namespace, since public browser reads omit cookies.
@@ -168,16 +174,23 @@ for(const width of[390,1280])test(`owner does not term-only publish the selected
   await lookup(page,'长途汽车','coach');await expectPositive(page,'coach');
   expect(sourceObservations.get(page).rankingRequests.length).toBeGreaterThan(0);
   expect(sourceObservations.get(page).externalRequests).toEqual([]);
-  await page.locator('#member-dictionary-use').click();
-  await expect(page.locator('#member-dictionary-collection-status')).toContainText('此义项暂未开放公开收录');
-  await expect(page.locator('#member-dictionary-collection-status')).toContainText('没有保存为其他释义');
-  await expect(page.locator('#member-dictionary-public-link')).toBeHidden();expect(writes).toEqual([]);
-  expect((await (await context.request.get(ORIGIN+'/api/v1/public/wordbook')).json()).entries).toEqual(initial);
+  await expect(page.locator('#member-dictionary-collection-status')).toContainText('已添加义项');
+  await expect(page.locator('#member-dictionary-public-link')).toBeVisible();
+  expect(writes.map(row=>[row.method,row.path])).toEqual([['POST','/api/v1/owner/dictionary-collection']]);
+  const finalEntries=(await (await context.request.get(ORIGIN+'/api/v1/public/wordbook')).json()).entries;
+  const collected=finalEntries.find(row=>row.term==='coach');expect(collected.meaning).toBe(positive('coach').meaning);
+  expect(collected.senses.some(row=>row.meaningZh===positive('coach').meaning)).toBe(true);
+  expect(finalEntries.filter(row=>row.term!=='coach')).toEqual(initial.filter(row=>row.term!=='coach'));
   expect(await api(context,'GET','entries',undefined,undefined,'github-owner')).toEqual(beforePrivate);
   expect(await api(context,'GET','learning',undefined,undefined,'github-owner')).toEqual(beforeStudy);
-  await page.screenshot({path:info.outputPath('owner-scoped-guard.png')});
+  await page.goto('/?entry='+encodeURIComponent(collected.id));
+  await expect(page.locator('#entry-dialog')).toBeVisible();
+  await expect(page.locator('#dialog-meaning')).toContainText(positive('coach').meaning.replace(/^[①-⑳]\s*/u,''));
+  await expect(page.locator('#entry-dialog').getByText(positive('coach').en,{exact:true})).toHaveCount(1);
+  await expect(page.locator('#entry-dialog').getByText(positive('coach').zh,{exact:true})).toHaveCount(1);
+  await page.screenshot({path:info.outputPath('owner-scoped-confirmed.png')});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   await info.attach('query-scoped-owner-evidence',{body:JSON.stringify({width,publicEntries:initial.length,attemptedTerm:'coach',
     selectedPOS:positive('coach').partOfSpeech,selectedMeaning:positive('coach').meaning,writes,
-    scope:'WIP fail-closed UI guard only; finite server selection/sense merge remains pending. Local synthetic owner cookie, no production account.'},null,2),contentType:'application/json'});
+    scope:'Finite selected reference and real backend resolver under local owner transport; no production account or new cache generation.'},null,2),contentType:'application/json'});
 });

@@ -12,7 +12,9 @@ const wranglerRequire=createRequire(apiRequire.resolve('wrangler/package.json'))
 const {build}=wranglerRequire('esbuild');
 const result=await build({
   absWorkingDir:repositoryRoot,
-  entryPoints:[join(repositoryRoot,'wordbook-api/src/dictionary-collection.ts')],
+  stdin:{contents:`export * from './wordbook-api/src/dictionary-collection.ts';
+    export * from './wordbook-api/src/dictionary-selection.ts';
+    export * from './wordbook-api/src/dictionary-selection-schema.ts';`,resolveDir:repositoryRoot,sourcefile:'production-dictionary-fixture-entry.mjs'},
   bundle:true,write:false,platform:'node',format:'esm',target:'node22',logLevel:'silent'
 });
 if(result.outputFiles.length!==1)throw Error('Expected one in-memory production dictionary resolver');
@@ -32,3 +34,8 @@ const assets={fetch:async input=>{
 }};
 export const findProductionCollectedEntry=production.findCollectedEntry;
 export const resolveProductionDictionaryCollection=term=>production.resolveDictionaryCollection(term,assets);
+export const resolveProductionScopedDictionarySelection=(term,selection)=>production.resolveScopedDictionarySelection(term,selection,assets);
+export const appendProductionScopedPublicSense=production.appendScopedPublicSense;
+export const hasProductionScopedPublicSense=production.hasScopedPublicSense;
+export const prepareProductionScopedPrivateSelection=production.prepareScopedPrivateSelection;
+export const productionPrivateSelectionSchema=production.PrivateDictionarySelectionRequestSchema;

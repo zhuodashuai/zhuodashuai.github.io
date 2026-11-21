@@ -1,4 +1,5 @@
 import { formatMeaningForDisplay } from "./wordbook-schema.js?v=82";
+import { scopedPublicMeaningText, scopedPublicMeaningViews, renderScopedPublicSenses } from "./query-scoped-collection.js";
 import { collectionContextForEntry, splitChineseMeaningPoints, visibleEntryTags } from "./collections.js?v=113";
 import { synonymGroupsForEntry } from "./synonym-groups.js?v=82";
 import { renderSynonymGroups } from "./synonym-view.js?v=82";
@@ -43,9 +44,14 @@ function tag(label, className = "") {
 }
 
 function renderMeaning(element, entry) {
-  const meaning = formatMeaningForDisplay(entry) || "中文释义尚待完善";
+  const meaning = scopedPublicMeaningText(entry, formatMeaningForDisplay(entry)) || "中文释义尚待完善";
+  if (element.ownerDocument) {
+    let pairs = element.ownerDocument.getElementById('dialog-scoped-senses');
+    if (!pairs) { pairs = element.ownerDocument.createElement('section'); pairs.id = 'dialog-scoped-senses'; pairs.className = 'detail-section detail-sense-list'; element.after(pairs); }
+    renderScopedPublicSenses(pairs, entry);
+  }
   const context = collectionContextForEntry(entry);
-  if (!context) {
+  if (!context || scopedPublicMeaningViews(entry).length > 0) {
     element.classList.remove("learning-points");
     setMultilineText(element, meaning);
     return;
@@ -109,7 +115,13 @@ export function additionalDetailSenses(entry) {
 
 function renderDetailExtra(refs, entry) {
   const fragment = document.createDocumentFragment();
-  const senses = additionalDetailSenses(entry);
+  const approved = scopedPublicMeaningViews(entry);
+  const senses = additionalDetailSenses(entry).map(sense => !approved.length ? sense : ({ ...sense,
+    meaningZh: (meaningKey(sense.meaningZh) === meaningKey(entry.meaning) && sense.partOfSpeech === entry.partOfSpeech)
+      || approved.some(row => row.partOfSpeech === sense.partOfSpeech && meaningKey(row.meaning) === meaningKey(sense.meaningZh)) ? '' : sense.meaningZh,
+    examples: (sense.examples || []).filter(pair => (detailTextKey(pair.en) !== detailTextKey(entry.exampleEn) || detailTextKey(pair.zh) !== detailTextKey(entry.exampleZh))
+      && !approved.some(row => row.exampleEn === pair.en && row.exampleZh === pair.zh))
+  }));
   if (senses.length) {
     const senseList = document.createElement("div");
     senseList.className = "detail-sense-list";
@@ -118,7 +130,7 @@ function renderDetailExtra(refs, entry) {
       article.className = "detail-sense";
       const heading = document.createElement("h4");
       heading.className = "sense-heading";
-      heading.append(tag(entry.senses.length === 1 ? "补充信息" : `义项 ${senseIndex + 1}`, "sense-number"));
+      heading.append(tag(approved.length && !sense.meaningZh ? "例句与用法" : entry.senses.length === 1 ? "补充信息" : `义项 ${senseIndex + 1}`, "sense-number"));
       if (sense.partOfSpeech) heading.append(tag(sense.partOfSpeech, "sense-part-of-speech"));
       article.append(heading);
       if (sense.meaningZh) article.append(detailField("中文释义", sense.meaningZh, { className: "sense-meaning-zh" }));
@@ -172,7 +184,7 @@ export function entryTextForCopy(entry) {
     entry.term,
     entry.phonetic,
     entry.partOfSpeech ? `词性：${entry.partOfSpeech}` : "",
-    formatMeaningForDisplay(entry),
+    scopedPublicMeaningText(entry, formatMeaningForDisplay(entry)),
     entry.definition,
     SYNONYM_FEATURE_ENABLED && entry.synonyms.length ? `同义词：${entry.synonyms.join("；")}` : "",
     entry.exampleEn,
@@ -318,13 +330,18 @@ export function createEntryDetailController({ root = document, getEntries = () =
     setText(refs.dialogTerm, entry.term);
     setText(refs.dialogPhonetic, [entry.phonetic, entry.partOfSpeech].filter(Boolean).join(" · "));
     renderMeaning(refs.dialogMeaning, entry);
+    const definitionHeading = refs.dialogDefinitionSection.querySelector?.('h3');
+    if (definitionHeading) definitionHeading.textContent = scopedPublicMeaningViews(entry).length ? '原有英文释义' : '英文释义';
     refs.dialogDefinitionSection.hidden = !entry.definition;
     setText(refs.dialogDefinition, entry.definition);
     refs.dialogExampleSection.hidden = !entry.exampleEn && !entry.exampleZh;
     setText(refs.dialogExampleEn, entry.exampleEn);
     setText(refs.dialogExampleZh, entry.exampleZh);
     void sourcePassages.show(entry);
-    void learningExamples.show(entry, { enabled });
+    const approvedExamples = scopedPublicMeaningViews(entry);
+    const finitePrimary = approvedExamples.length > 0 && (!meaningKey(entry.meaning) || approvedExamples.some(row =>
+      row.partOfSpeech === entry.partOfSpeech && meaningKey(row.meaning) === meaningKey(entry.meaning)));
+    void learningExamples.show(entry, { enabled: enabled && !finitePrimary });
     const collectionContext = collectionContextForEntry(entry);
     // The preserved attribution note describes the authored learning example,
     // not the independently verified PDF excerpt in the section above it.

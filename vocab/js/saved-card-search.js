@@ -1,4 +1,5 @@
 import { normalizePublicSearchQuery } from "./wordbook-schema.js?v=82";
+import { scopedPublicMeaningViews } from './query-scoped-collection.js';
 
 function list(value) {
   return Array.isArray(value) ? value : [];
@@ -16,6 +17,7 @@ function searchableFields(entry) {
     entry?.author,
     entry?.sourceTitle,
     entry?.sourceWork,
+    ...scopedPublicMeaningViews(entry).map(row => row.meaning),
     ...list(entry?.tags),
     ...list(entry?.collocations),
     ...list(entry?.forms),

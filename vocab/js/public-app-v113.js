@@ -5,6 +5,7 @@ import { ownerLibraryLink, ownerPublicEntries, reconcileOwnerPublicConfirmations
 import { mountLibraryLookup } from "./library-lookup-ui.js?v=125";
 import { contextualizeReadingEntry, formatMeaningForDisplay, normalizePublicSearchQuery, parsePublicSnapshot, rankExactEntryMatches } from "./wordbook-schema.js?v=82";
 import { createSavedCardQueryMatcher } from "./saved-card-search.js?v=124";
+import { scopedPublicMeaningText, scopedPublicMeaningViews, retainScopedPublicSenses } from "./query-scoped-collection.js";
 import { setupPwa } from "./pwa.js?v=77";
 import { collectionContextForEntry, filterEntriesByCollection, splitChineseMeaningPoints, visibleEntryTags } from "./collections.js?v=113";
 import { buildLearningCatalog, filterLearningEntries } from "./reading-card-policy.js";
@@ -166,11 +167,14 @@ function publicEntries() {
   return [...publicConfirmations.filter(item => !item.absorbed && !ids.has(item.entry.id)).map(item => item.entry),
     ...base.map(entry => merged.get(entry.id) || entry)];
 }
+function contextualizePublicCard(entry) {
+  return retainScopedPublicSenses(entry, contextualizeReadingEntry(entry, state.collectionId, state.chapterId));
+}
 const entryDetail = createEntryDetailController({
   getEntries: publicEntries,
   getReadingFrequency: (id) => readingFrequency.get(id),
-  contextualizeEntry: (entry) => contextualizeReadingEntry(entry, state.collectionId, state.chapterId),
-  onNavigate: (entry, invoker) => openEntry(contextualizeReadingEntry(entry, state.collectionId, state.chapterId), invoker)
+  contextualizeEntry: (entry) => contextualizePublicCard(entry),
+  onNavigate: (entry, invoker) => openEntry(contextualizePublicCard(entry), invoker)
 });
 const bookPassagesView = createBookPassagesView();
 let loadTask = null;
@@ -183,7 +187,7 @@ const chapterQuiz = setupChapterQuiz({
   respectCurrentScope: true,
   launchButton: document.getElementById("chapter-quiz-button"),
   dialog: document.getElementById("chapter-quiz-dialog"),
-  onOpenEntry: (entry, invoker) => openEntry(contextualizeReadingEntry(entry, state.collectionId, state.chapterId), invoker),
+  onOpenEntry: (entry, invoker) => openEntry(contextualizePublicCard(entry), invoker),
   getScope: () => {
     if (!state.snapshot || state.collectionId === "all" || state.chapterId === "all" || state.studyScopeEntries.length === 0) return null;
     const collection = buildLearningCatalog(state.snapshot.entries, { showRepeated: state.showRepeated }).find((item) => item.id === state.collectionId);
@@ -348,7 +352,7 @@ function renderCollectionNavigation(entries) {
 }
 
 function renderLearningPoints(element, entry) {
-  const meaning = formatMeaningForDisplay(entry) || "释义待完善";
+  const meaning = scopedPublicMeaningText(entry, formatMeaningForDisplay(entry)) || "释义待完善";
   const context = collectionContextForEntry(entry, state.collectionId, state.chapterId);
   if (!context) {
     element.classList.remove("learning-points");
@@ -472,7 +476,7 @@ function render() {
   const entries = publicEntries();
   renderCollectionNavigation(entries);
   const collectionEntries = filterLearningEntries(entries, state.collectionId, state.chapterId, { showRepeated: state.showRepeated })
-    .map((entry) => contextualizeReadingEntry(entry, state.collectionId, state.chapterId));
+    .map((entry) => contextualizePublicCard(entry));
   const recordedEntries = filterEntriesByCollection(entries, state.collectionId, state.chapterId);
   const hiddenRepeats = recordedEntries.length - collectionEntries.length;
   repeatControls.hidden = !entries.length || state.view === "passages";
@@ -537,7 +541,7 @@ function render() {
   refs.synonymCount.textContent = String(visibleGroups.length);
   renderSynonymGroups(refs.synonymPanel, visibleGroups, {
     isOutsideScope: (entry) => !scopeIds.has(entry.id),
-    onOpen: (entry, invoker) => openEntry(contextualizeReadingEntry(entry, state.collectionId, state.chapterId), invoker)
+    onOpen: (entry, invoker) => openEntry(contextualizePublicCard(entry), invoker)
   });
   // Only DOM construction is bounded. Search, ranking, counts, study and quiz
   // scopes above still use the complete source collection and filtered set.
@@ -898,7 +902,7 @@ libraryLookup = mountLibraryLookup({ document, window,
     render();
     void loadWordbook({ background: true, force: true });
   },
-  onOpenEntry: (entry, invoker) => openEntry(entry, invoker),
+  onOpenEntry: (entry, invoker) => openEntry(scopedPublicMeaningViews(entry).length ? contextualizePublicCard(entry) : entry, invoker),
   resolveEntry: id => publicEntries().find(entry => entry.id === id)
 });
 refs.searchDictionaryLink.addEventListener("click", event => {
