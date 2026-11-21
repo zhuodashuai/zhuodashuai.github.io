@@ -9,7 +9,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {buildChineseSearchRanking} from './build-chinese-search-ranking.mjs';
 import {normalizeChineseQueryCacheQuery, chineseQueryCacheBucket} from '../../vocab/js/chinese-query-cache-format.js';
 import {replayChineseQueryInputs, loadReviewedChineseQueryOrigin, compileChineseQueryReuse,
-  loadReviewedChineseQueryOrigin4497, compileChineseQueryReuse4497} from './build-chinese-query-cache-reuse.mjs';
+  loadReviewedChineseQueryOrigin4497, compileChineseQueryReuse4497, compileChineseQueryBucketReuse4497} from './build-chinese-query-cache-reuse.mjs';
 
 const ROOT=path.resolve(import.meta.dirname,'../..');
 export const ZERO_ENGINE_BINDING='0'.repeat(64);
@@ -234,11 +234,12 @@ export async function writeOrCheckChineseQueryArtifacts(root,compiled,{check=fal
   if(check)assert.equal(await readFile(releaseFile,'utf8'),text,'Stale Chinese query-cache release');else await writeFile(releaseFile,text);
 }
 
-export async function buildChineseQueryCache({root=ROOT,check=false,bootstrap=false,updateEngineBinding=false,reuse941=false,reuse4497=false,onProgress=()=>{}}={}){
+export async function buildChineseQueryCache({root=ROOT,check=false,bootstrap=false,updateEngineBinding=false,reuse941=false,reuse4497=false,reuse4497Buckets=false,onProgress=()=>{}}={}){
   assert(!(check&&(bootstrap||updateEngineBinding)),'Check mode never mutates or bootstraps');
   assert(typeof reuse4497==='boolean','4497 reuse requires an explicit boolean');
-  assert(!(reuse941&&reuse4497),'Choose one reviewed legacy reuse mode');
-  assert(!(bootstrap&&(reuse941||reuse4497)),'Bootstrap cannot authorize legacy reuse');
+  assert(typeof reuse4497Buckets==='boolean','4497 bucket reuse requires an explicit boolean');
+  assert([reuse941,reuse4497,reuse4497Buckets].filter(Boolean).length<=1,'Choose one reviewed legacy reuse mode');
+  assert(!(bootstrap&&(reuse941||reuse4497||reuse4497Buckets)),'Bootstrap cannot authorize legacy reuse');
   const manifestBytes=await readFile(path.join(root,'vocab/data/expanded-dictionary/manifest.json')),manifest=JSON.parse(manifestBytes),sourceManifestSha256=sha(manifestBytes);
   const selected=await selectionSource(root);assert.equal(selected.payload.source.sha256,manifest.sources.mit.sha256,'Core selection MIT root differs from the canonical source');
   // Rebuild in memory and compare the canonical sidecar before any compilation.
@@ -258,19 +259,19 @@ export async function buildChineseQueryCache({root=ROOT,check=false,bootstrap=fa
   const [{searchExpandedDictionary,searchRelatedChineseDictionary},{EVERYDAY_LOOKUP_ENTRIES,EVERYDAY_CHINESE_ALIASES},{registeredChineseQueryCatalogue}]=await Promise.all([load(ENGINE),load('vocab/js/everyday-lookup-data.js'),load('vocab/js/chinese-search.js')]);
   assert.equal(typeof searchRelatedChineseDictionary,'function','The original related-query export is required');
   const inputs=[...new Set([...EVERYDAY_LOOKUP_ENTRIES.flatMap(row=>row.chineseAliases),...EVERYDAY_CHINESE_ALIASES.flatMap(row=>row.aliases),...registeredChineseQueryCatalogue(),...selected.atoms].filter(value=>normalizeChineseQueryCacheQuery(value)!==null))].sort(compare);
-  if(reuse941||reuse4497){
+  if(reuse941||reuse4497||reuse4497Buckets){
     // The proof issuer independently reads the frozen graph/core/manifest and
     // actually runs both uncached production exports. A supplied digest is not
     // a substitute for the replay or its private, process-local authority.
     const proof=await replayChineseQueryInputs({root,inputs,onProgress});
-    const origin=await (reuse4497?loadReviewedChineseQueryOrigin4497:loadReviewedChineseQueryOrigin)({root});
-    const compiled=(reuse4497?compileChineseQueryReuse4497:compileChineseQueryReuse)({proof,origin});
+    const origin=await (reuse4497||reuse4497Buckets?loadReviewedChineseQueryOrigin4497:loadReviewedChineseQueryOrigin)({root});
+    const compiled=(reuse4497Buckets?compileChineseQueryBucketReuse4497:reuse4497?compileChineseQueryReuse4497:compileChineseQueryReuse)({proof,origin});
     const final=await fingerprintChineseQueryEngine({root,sourceManifestSha256,selectionSources:selected.selectionSources});
     assert.equal(final.engineBinding,binding.engineBinding);assert.equal(final.markerValue,binding.engineBinding);
     assert((await readFile(path.join(root,'vocab/data/expanded-dictionary/manifest.json'))).equals(manifestBytes));
     assert.equal(sha(await readFile(path.join(root,CORE))),selected.selectionSources[0].sha256);
     await writeOrCheckChineseQueryArtifacts(root,compiled,{check});
-    return {bootstrap:false,check,schemaVersion:2,engineBinding:binding.engineBinding,buildVersion:compiled.release.buildVersion,
+    return {bootstrap:false,check,schemaVersion:compiled.release.schemaVersion,engineBinding:binding.engineBinding,buildVersion:compiled.release.buildVersion,
       queryInputs:inputs.length,queries:compiled.release.members.length,bundles:compiled.bundles,files:compiled.files.size,
       gzipBytes:[...compiled.files.values()].reduce((sum,bytes)=>sum+bytes.length,0),excluded:compiled.excluded,
       reuse:compiled.reuse,authorization:compiled.release.authorization,selectionSources:selected.selectionSources,sourceFiles:binding.sourceFiles};
@@ -291,7 +292,7 @@ export async function buildChineseQueryCache({root=ROOT,check=false,bootstrap=fa
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const args=process.argv.slice(2);assert(args.every(arg=>['--check','--bootstrap','--update-engine-binding','--reuse-941','--reuse-4497'].includes(arg)),'Unknown query-cache builder argument');
-  const report=await buildChineseQueryCache({check:args.includes('--check'),bootstrap:args.includes('--bootstrap'),updateEngineBinding:args.includes('--update-engine-binding'),reuse941:args.includes('--reuse-941'),reuse4497:args.includes('--reuse-4497'),onProgress:progress=>console.log(JSON.stringify(progress))});
+  const args=process.argv.slice(2);assert(args.every(arg=>['--check','--bootstrap','--update-engine-binding','--reuse-941','--reuse-4497','--reuse-4497-buckets'].includes(arg)),'Unknown query-cache builder argument');
+  const report=await buildChineseQueryCache({check:args.includes('--check'),bootstrap:args.includes('--bootstrap'),updateEngineBinding:args.includes('--update-engine-binding'),reuse941:args.includes('--reuse-941'),reuse4497:args.includes('--reuse-4497'),reuse4497Buckets:args.includes('--reuse-4497-buckets'),onProgress:progress=>console.log(JSON.stringify(progress))});
   console.log(JSON.stringify(report));
 }

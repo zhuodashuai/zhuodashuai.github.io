@@ -390,3 +390,81 @@ export function inspectReviewedChineseQuery4497Buckets(options){
     currentSourceProof:clone(authorization),admittedQueries:members.length,eligibleBuckets:buckets.filter(bucket=>bucket.eligibleForPotentialWholeIndexReuse).length,
     canAuthorizeRuntimeIndexReuse:false,canWriteRelease:false,schema3ReviewedOrImplemented:false,buckets};
 }
+
+function currentLogicalCatalogue(verified,bucket){
+  const {context,packets,sourceCompiled}=verified;
+  const entries=sourceCompiled.release.members.filter(query=>chineseQueryCacheBucket(query)===bucket).map(query=>{
+    const packet=packets.get(query);assert(packet&&packet.query===query&&packet.metadata.total===packet.results.length);
+    return [query,packet.metadata.total,chineseQueryPacketDigest(packet)];
+  });
+  const value={kind:'complete-current-bucket-v1',dictionaryVersion:context.dictionaryVersion,sourceManifestSha256:context.sourceManifestSha256,
+    engineBinding:context.engineBinding,selectionSources:context.selectionSources,bucket,entries};
+  return {entries,sha256:sha(stable(value))};
+}
+
+/** Explicit schema3 is a separate output contract. Its current logical grant
+ * comes only from fresh private actual-source proof, while retained wire2
+ * indexes and wire1 packets keep their authenticated historical headers. */
+export function compileChineseQueryBucketReuse4497(options){
+  const {proof,origin}=nextOptions(options,['proof','origin']),verified=proofs.get(proof),legacy=nextOrigins.get(origin);
+  assert(verified&&legacy,'Actual source replay and reviewed4497 provenance are required');
+  const {context,packets,sourceCompiled,authorization}=verified,members=new Set(sourceCompiled.release.members);
+  const logical=Array.from({length:64},(_,bucket)=>currentLogicalCatalogue(verified,bucket));
+  const byFile=new Map(legacy.bundles.map(bundle=>[bundle.desc.file,bundle]));
+  const oldIndexes=new Map(),lockedFiles=new Set(),lockedGroups=[],lockedQueries=new Map();
+  for(const index of legacy.indexes){
+    const current=logical[index.bucket],oldRows=index.entries.map(entry=>[entry.query,entry.total,entry.packetSha256]);
+    // Physical file names are not compared with a hypothetical new partition.
+    // Every logical row and complete packet must still equal fresh source.
+    if(!isDeepStrictEqual(current.entries,oldRows)||!index.entries.every(entry=>isDeepStrictEqual(packets.get(entry.query),legacy.packets.get(entry.query))))continue;
+    oldIndexes.set(index.bucket,index);
+    for(const entry of index.entries){
+      if(lockedFiles.has(entry.file))continue;
+      const group=byFile.get(entry.file);assert(group&&group.bucket===index.bucket);
+      assert(group.packets.every(packet=>members.has(packet.query)&&isDeepStrictEqual(packet,packets.get(packet.query))));
+      lockedFiles.add(entry.file);lockedGroups.push(group);
+      for(const packet of group.packets){assert(!lockedQueries.has(packet.query));lockedQueries.set(packet.query,group);}
+    }
+  }
+  // An authenticated bundle belongs to exactly one bucket. Locking an old
+  // bucket therefore cannot be undone by candidate choice in changed buckets.
+  const changedCandidates=legacy.bundles.filter(bundle=>!oldIndexes.has(bundle.bucket));
+  const changed=selectDisjointWholeBundles(changedCandidates,members,packets),groups=[...lockedGroups,...changed.groups],reused=new Map(lockedQueries);
+  for(const [query,group]of changed.reused){assert(!reused.has(query));reused.set(query,group);}
+  const remaining=sourceCompiled.release.members.filter(query=>!reused.has(query)).map(query=>packets.get(query));
+  const delta=compileChineseQueryBundles({...context,packets:remaining});assert.equal(delta.excluded.length,0,'Repacking current admitted packets cannot lose coverage');
+  const catalogue=[];
+  for(const group of groups)for(const packet of group.packets)catalogue.push({query:packet.query,origin:group.originBuildVersion,sha256:group.desc.sha256,
+    bytes:group.desc.bytes,uncompressedBytes:group.desc.uncompressedBytes,total:packet.metadata.total,packetSha256:chineseQueryPacketDigest(packet)});
+  const deltaBundles=new Map();
+  for(const bytes of delta.files.values()){
+    const decoded=gunzipSync(bytes),payload=JSON.parse(decoded);if(!payload.packets)continue;
+    assert.equal(payload.schemaVersion,1);assert.equal(payload.dictionaryVersion,context.dictionaryVersion);assert.equal(payload.engineBinding,context.engineBinding);
+    const hash=sha(bytes);deltaBundles.set(hash,bytes);
+    for(const packet of payload.packets)catalogue.push({query:packet.query,origin:'current',sha256:hash,bytes:bytes.length,uncompressedBytes:decoded.length,
+      total:packet.metadata.total,packetSha256:chineseQueryPacketDigest(packet)});
+  }
+  catalogue.sort((a,b)=>compare(a.query,b.query));assert.deepEqual(catalogue.map(row=>row.query),sourceCompiled.release.members);
+  const indexPlan=Array.from({length:64},(_,bucket)=>{
+    const old=oldIndexes.get(bucket);return old?{...clone(old.desc),indexOrigin:NEXT_ORIGIN,packetCatalogueSha256:logical[bucket].sha256}
+      :{bucket,indexOrigin:'current',packetCatalogueSha256:logical[bucket].sha256};
+  });
+  const legacyOrigins=clone(legacy.origins),buildVersion=objectSHA({schemaVersion:3,...context,legacyOrigins,authorization,catalogue,indexPlan});
+  const files=new Map(),entries=Array.from({length:64},()=>[]);
+  for(const [hash,bytes]of deltaBundles)files.set(buildVersion+'/'+hash+'.bin',bytes);
+  for(const row of catalogue){const {origin:namespace,...entry}=row;entries[chineseQueryCacheBucket(row.query)].push({...entry,file:(namespace==='current'?buildVersion:namespace)+'/'+entry.sha256+'.bin'});}
+  const buckets=entries.map((items,bucket)=>{
+    assert.deepEqual(items.map(entry=>[entry.query,entry.total,entry.packetSha256]),logical[bucket].entries);
+    const old=oldIndexes.get(bucket);
+    if(old){assert.deepEqual(items,old.entries,'Locked old bucket retains its complete authenticated physical catalogue');return clone(indexPlan[bucket]);}
+    const compressed=deterministicQueryGzip({schemaVersion:2,dictionaryVersion:context.dictionaryVersion,engineBinding:context.engineBinding,bucket,entries:items});
+    assert(compressed.bytes.length<=1024*1024&&compressed.uncompressedBytes<=8*1024*1024);
+    const file=buildVersion+'/'+compressed.sha256+'.bin';files.set(file,compressed.bytes);
+    return {bucket,file,sha256:compressed.sha256,bytes:compressed.bytes.length,uncompressedBytes:compressed.uncompressedBytes,
+      indexOrigin:'current',packetCatalogueSha256:logical[bucket].sha256};
+  });
+  const release=clone({schemaVersion:3,...context,buildVersion,members:sourceCompiled.release.members,buckets,legacyOrigins,authorization});
+  return {release,files,excluded:clone(sourceCompiled.excluded),bundles:groups.length+deltaBundles.size,
+    reuse:{legacyBundles:groups.length,legacyQueries:reused.size,deltaBundles:deltaBundles.size,deltaQueries:delta.release.members.length,
+      reusedIndexBuckets:oldIndexes.size,freshIndexBuckets:64-oldIndexes.size}};
+}
