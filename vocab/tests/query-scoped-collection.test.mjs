@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createBlankEntry, contextualizeReadingEntry } from '../js/wordbook-schema.js?v=77';
 import { createDictionaryCollectionQueue } from '../js/dictionary-collection.js';
-import { QUERY_SCOPED_SENSE_BINDINGS } from '../js/query-scoped-senses-data.js';
-import { queryScopedSenseResult } from '../js/query-scoped-senses.js';
+import { QUERY_SCOPED_SENSE_BINDINGS } from '../js/query-scoped-senses-data.js?v=126';
+import { queryScopedSenseResult } from '../js/query-scoped-senses.js?v=126';
 import { contextualizePersonalEntry } from '../js/personal-selection.js';
 import { eligiblePersonalWords, personalStudyQueue } from '../js/personal-study.js';
 import {

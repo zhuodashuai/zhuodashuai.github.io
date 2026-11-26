@@ -93,8 +93,14 @@ test('schema3 changed full related DTO makes the old bucket fresh and evicts its
 });
 test('schema3 related-only drift and actual modified reader with stale frozen production marker cannot issue current source proof',async()=>{
   await fixture('wrong-related');await assert.rejects(replayChineseQueryInputs({root:fixtureRoot,inputs:[relatedQuery]}),/Original related API disagrees/u);
-  const currentBinding=await fingerprintChineseQueryEngine({root,sourceManifestSha256:actual.release.sourceManifestSha256,selectionSources:actual.release.selectionSources});assert.notEqual(currentBinding.engineBinding,currentBinding.markerValue);
-  await assert.rejects(replayChineseQueryInputs({root,inputs:[relatedQuery]}),/Replay requires the frozen current engine marker/u);
+  const readerFile=path.join(fixtureRoot,'vocab/js/chinese-query-cache.js'),originalReader=await readFile(readerFile);
+  try{
+    // Exercise a genuinely changed reader without depending on the production
+    // checkout permanently retaining an obsolete marker after a valid build.
+    await writeFile(readerFile,Buffer.concat([originalReader,Buffer.from('\nexport const QUERY_CACHE_STALE_MARKER_PROBE = true;\n')]));
+    const currentBinding=await fingerprintChineseQueryEngine({root:fixtureRoot,sourceManifestSha256:actual.release.sourceManifestSha256,selectionSources:actual.release.selectionSources});assert.notEqual(currentBinding.engineBinding,currentBinding.markerValue);
+    await assert.rejects(replayChineseQueryInputs({root:fixtureRoot,inputs:[relatedQuery]}),/Replay requires the frozen current engine marker/u);
+  }finally{await writeFile(readerFile,originalReader);}
 });
 test('explicit new bucket-reuse flag cannot combine existing modes, bootstrap or nonboolean options, before source I/O',async()=>{
   for(const options of[{reuse4497Buckets:true,reuse941:true},{reuse4497Buckets:true,reuse4497:true},{reuse4497Buckets:true,bootstrap:true},{reuse4497Buckets:'true'}])await assert.rejects(buildChineseQueryCache({root:path.join(temporary,'does-not-exist'),...options}),error=>error.code!=='ENOENT');
