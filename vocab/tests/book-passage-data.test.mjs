@@ -42,16 +42,18 @@ test("every linked excerpt belongs to a real current word and chapter, with no d
 });
 
 test("featured reading stays small and chapter-specific rather than generating more vocabulary", () => {
-  assert.equal(data.passages.filter(passage => passage.featured).length, 25);
+  assert.equal(data.passages.filter(passage => passage.featured).length, 26);
   const forsyteReading = selectBookPassages(data, { bookId: "the-forsyte-saga", chapterId: "chapter-1" });
   assert.equal(forsyteReading.length, 2);
   assert.ok(forsyteReading.some(passage => /At Home/u.test(passage.note) && passage.links.length === 0), "the chapter title stays a reading note rather than a basic vocabulary card");
   for (let chapter = 1; chapter <= 23; chapter += 1) {
     const selected = selectBookPassages(data, { bookId: "never-let-me-go", chapterId: `chapter-${chapter}` });
-    assert.equal(selected.length, 1);
-    assert.ok(selected[0].translation && selected[0].note);
-    assert.ok(selected[0].text.length < 600);
-    assert.equal(selected[0].source.printedPage, "", "do not pretend PDF pages equal another edition's paper pages");
+    assert.equal(selected.length, chapter === 23 ? 2 : 1);
+    for (const passage of selected) {
+      assert.ok(passage.translation && passage.note);
+      assert.ok(passage.text.length < 600);
+      assert.equal(passage.source.printedPage, "", "do not pretend PDF pages equal another edition's paper pages");
+    }
   }
   assert.doesNotMatch(dataText, /G:\\|G:\/mingw|\.pdf"|original_bytes|reflowText|SESSION_SECRET/u);
 });
