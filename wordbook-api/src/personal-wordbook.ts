@@ -202,7 +202,9 @@ export class PersonalWordbook implements DurableObject {
     await this.applyWriteRate();
     const prepared = body.prepared as PreparedSelection;
     if (!prepared || typeof prepared !== "object" || Array.isArray(prepared)) throw new ApiError(400, "invalid_selection", "选择资料格式不正确。");
-    memberFields(prepared as unknown as Record<string, unknown>, ["request", "cards"]);
+    memberFields(prepared as unknown as Record<string, unknown>, ["request", "cards"], ["preserveExistingFields"]);
+    if (Object.hasOwn(prepared, "preserveExistingFields") && prepared.preserveExistingFields !== true) throw new ApiError(400, "invalid_selection", "选择资料的保留模式不正确。");
+    const preserveExistingFields = prepared.preserveExistingFields === true;
     const request = selectionRequest(prepared.request as unknown as Record<string, unknown>);
     if (!Array.isArray(prepared.cards) || prepared.cards.length !== request.entryIds.length) throw new ApiError(400, "invalid_selection", "选择资料数量不匹配。");
     const cards = prepared.cards.map(card => {
@@ -212,7 +214,8 @@ export class PersonalWordbook implements DurableObject {
       if (contexts.some(context => context.term !== term || !request.entryIds.includes(context.entryId))) throw new ApiError(400, "invalid_selection", "选择来源与词条不一致。");
       return { term, normalized: normalizeEnglish(term), contexts };
     });
-    const fingerprint = await sha256Hex(JSON.stringify({ action: "selection", entryIds: [...request.entryIds].sort(), collectionId: request.collectionId, chapterId: request.chapterId }));
+    const fingerprint = await sha256Hex(JSON.stringify({ action: "selection", entryIds: [...request.entryIds].sort(), collectionId: request.collectionId, chapterId: request.chapterId,
+      ...(preserveExistingFields ? { preserveExistingFields: true } : {}) }));
     const mutationKey = `mutation:${request.mutationId}`;
     const response = await this.ctx.storage.transaction(async transaction => {
       if (await transaction.get("deleted")) throw new ApiError(410, "account_deleted", "这个个人词库已删除。");
@@ -250,7 +253,8 @@ export class PersonalWordbook implements DurableObject {
         let entry = previous;
         if (!previous || fresh.length) {
           const manuallyMeaningful = previous && !previous.sourceContexts?.length && Boolean(previous.meaning.trim());
-          entry = { id: previous?.id || `member-${crypto.randomUUID()}`, revision: (previous?.revision || 0) + 1,
+          entry = previous && preserveExistingFields ? { ...previous, revision: previous.revision + 1, updatedAt: now, sourceContexts: contexts } : {
+            id: previous?.id || `member-${crypto.randomUUID()}`, revision: (previous?.revision || 0) + 1,
             term: previous?.term || card.term, normalized: card.normalized,
             partOfSpeech: previous?.partOfSpeech ?? card.contexts[0].partOfSpeech,
             meaning: previous && (previous.sourceContexts?.length || previous.meaning.trim()) ? previous.meaning : card.contexts[0].meaning,

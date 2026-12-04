@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "kind": "exact-historical4497-source-kernel",
+  "sourceCommit": "cdaf5d4727fa0595c2a1c4549e7d45b29d124f03",
+  "sourceTree": "0c0fc494da4df27183f45c42b4ea02e76df4bac9",
+  "engineBinding": "906404e880562a13d1889876bc21951ef287aa8d0e7a4ec48713fe11f3e61a0d",
+  "buildVersion": "4497ffbbad7fe1bf8e739fd871a77b7408540db6aded8cad58a49961197f3259",
+  "dictionaryVersion": "cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644",
+  "releaseFile": {
+    "file": "release.js",
+    "bytes": 451597,
+    "sha256": "092706de267239d91d87275f747c69c6994447262e4ec5bde6db92fa65d8027b"
+  },
+  "sourceFiles": {
+    "vocab/js/chinese-query-cache-format.js": "f1782d0ad0ac808552c637f55b83c7fb2c43c37a79c5e60df4f9d39724bbe510",
+    "vocab/js/chinese-query-cache.js": "a7295f52b5a3295eb1c02dddfb9098389905d10a5d98bb67839428135dd2727b",
+    "vocab/js/chinese-ranking-release.js": "59b7ced66bb15b37f7b71d68a217a091041a25ffe7d3fc7bc662f26a16cf1d04",
+    "vocab/js/chinese-ranking.js": "abde8c3d84ac8ab3d184eced3650c9fec7e0baa8e89a67c62b10a86a62844ac9",
+    "vocab/js/chinese-related-common.js": "39fe6598ccdc1196e775d5042ed3d9eb21939398b52540352fbe053576d8e349",
+    "vocab/js/chinese-search.js": "383b4b20092174a04b4ab5994d57822775c75a1cf76e679d232f25f2ac9d0caf",
+    "vocab/js/core-dictionary.js": "38f42a482336a4c9a82287b3bf7f5db83c060a4fa393d55a9a11e72aa2574dfa",
+    "vocab/js/core-pos-corrections.js": "ac165af37a638475b23f51ed275e13063682f79045ae61f70ed0c8cfc5fabbaf",
+    "vocab/js/dictionary-form-evidence.js": "27935d89e9f4e9e78b9772dd6a4558c40009e9cd3d8fb9f857788b3cd10c3988",
+    "vocab/js/dictionary-literal-heads-data.js": "bdc23caf383ee641e1f4f17404917c351bd20c87cd275d70a0b4556f671ce9de",
+    "vocab/js/english-laundry-phrase-evidence.js": "5f30825a70af112eb7ed577d2303b9d7c1eb57338e37d4469590a065931f4be6",
+    "vocab/js/english-surface-variants.js": "c3f44a5e758446fe4ca3122fae628a4e1fce75d0de238b3cca35531f356f3e26",
+    "vocab/js/everyday-lookup-data.js": "f5167a14401d3660cbb000378cf174961df479310b2bf34c6328d113c45f53c1",
+    "vocab/js/everyday-lookup.js": "608dec83574a79dbca96b9ab5b728d16afc97e1497754435b8609b758e53552b",
+    "vocab/js/expanded-dictionary.js": "dd44f6ad60a5adcd1099471abdf4a7abd0630a10fd1c85d3642aa366a69787eb",
+    "vocab/js/member-dictionary-manifest.js": "22c01b844b3de52078cddea140756418a7670efea6773182cb029220cabdb822",
+    "vocab/js/personal-dictionary.js": "b256436b5dccda0a2de96462f99be07b6d28908c2218b590e7b9261d6e39fe4e",
+    "vocab/js/reading-source.js": "316ab295a9c92dcc54c6b339ed7b72635be1a33f013fd7bcb84ac62ab73abf2e",
+    "vocab/js/reviewed-canonical-forms.js": "4cdbb8cb11419f761776168841d3743dc7bb164477f3414227d1043ed65f711f",
+    "vocab/js/reviewed-senses-data.js": "440c505c2efeca56be122086d9434fb377ecdd9ea4630cbe64411b24248a72a9",
+    "vocab/js/search-experience-data.js": "34bf5d8ea7d53ae05f9779cf46319e943e7138356fa587fe78f0e3696827f5aa",
+    "vocab/js/selected-common-sense-data.js": "f00620e156420b6adac27a1f3879880fe2ff070d5a3001850c49171647a886a4",
+    "vocab/js/selected-common-sense.js": "3ec6756e7efe4460f4715b3632517ab7ec3eb48f16b9b3869344895abecd52bb",
+    "vocab/js/wordbook-schema.js": "11172017df00c63c4d3faaf871f36f17dd6c5e7da3bffc7d3581ed94139e8d16"
+  },
+  "sourceManifest": {
+    "file": "context/source-manifest.json",
+    "originalFile": "vocab/data/expanded-dictionary/manifest.json",
+    "bytes": 55060,
+    "sha256": "2ef468b0443d76996e31fb910a904a3e05cb677d695715cfc325ad46c8a8bf3f",
+    "gitBlob": "a778e3255eaabad88e4eabc48ffa165b8924d9b6"
+  },
+  "selectionSources": [
+    {
+      "file": "vocab/data/ecdict-core.json",
+      "sha256": "eb430465c024ce3fd6c1ace668eb437135ed8b52ecffcacf8be05b49e070f5f6",
+      "bytes": 1963099,
+      "entries": 7502,
+      "license": "MIT"
+    }
+  ],
+  "selectionSourceRawGitCheck": {
+    "file": "vocab/data/ecdict-core.json",
+    "bytes": 1963099,
+    "sha256": "eb430465c024ce3fd6c1ace668eb437135ed8b52ecffcacf8be05b49e070f5f6",
+    "gitBlob": "ed5d4c5f3c035b11f7aafa6b058984bf23e385ad",
+    "retainedAsContextNotSecondRuntimeCorpus": true
+  },
+  "files": [
+    {
+      "file": "vocab/js/chinese-query-cache-format.js",
+      "bytes": 934,
+      "sha256": "f1782d0ad0ac808552c637f55b83c7fb2c43c37a79c5e60df4f9d39724bbe510",
+      "gitBlob": "7ed022034b95a3701a347df57cb7c9186cdc0923"
+    },
+    {
+      "file": "vocab/js/chinese-query-cache-release.js",
+      "bytes": 451597,
+      "sha256": "092706de267239d91d87275f747c69c6994447262e4ec5bde6db92fa65d8027b",
+      "gitBlob": "3341efca3800d087f3fe8768a20e0e9631c1b7a3"
+    },
+    {
+      "file": "vocab/js/chinese-query-cache.js",
+      "bytes": 21608,
+      "sha256": "a7295f52b5a3295eb1c02dddfb9098389905d10a5d98bb67839428135dd2727b",
+      "gitBlob": "41d73bd04a7ae8f6b9b6ec3fe81c2a4b647b8f9e"
+    },
+    {
+      "file": "vocab/js/chinese-ranking-release.js",
+      "bytes": 632,
+      "sha256": "59b7ced66bb15b37f7b71d68a217a091041a25ffe7d3fc7bc662f26a16cf1d04",
+      "gitBlob": "7f940d421e29e6f715ebbcfeb6e485d100eda4f0"
+    },
+    {
+      "file": "vocab/js/chinese-ranking.js",
+      "bytes": 17208,
+      "sha256": "abde8c3d84ac8ab3d184eced3650c9fec7e0baa8e89a67c62b10a86a62844ac9",
+      "gitBlob": "28c032da156a8472c1f4a14ece5bbe0550c8646e"
+    },
+    {
+      "file": "vocab/js/chinese-related-common.js",
+      "bytes": 1141750,
+      "sha256": "39fe6598ccdc1196e775d5042ed3d9eb21939398b52540352fbe053576d8e349",
+      "gitBlob": "34598cfa9f1bd1ed272c6242aca55ccd310c28cc"
+    },
+    {
+      "file": "vocab/js/chinese-search.js",
+      "bytes": 27716,
+      "sha256": "383b4b20092174a04b4ab5994d57822775c75a1cf76e679d232f25f2ac9d0caf",
+      "gitBlob": "bfc91e629a2346cfdb0ec22fc538bb6ef18674e0"
+    },
+    {
+      "file": "vocab/js/core-dictionary.js",
+      "bytes": 5824,
+      "sha256": "38f42a482336a4c9a82287b3bf7f5db83c060a4fa393d55a9a11e72aa2574dfa",
+      "gitBlob": "244064cd1dc7b4058da1cb8c8a7d55937b6850a8"
+    },
+    {
+      "file": "vocab/js/core-pos-corrections.js",
+      "bytes": 46090,
+      "sha256": "ac165af37a638475b23f51ed275e13063682f79045ae61f70ed0c8cfc5fabbaf",
+      "gitBlob": "3aa02ecca85e7b53dfcba1b17d701f2c05b74ac0"
+    },
+    {
+      "file": "vocab/js/dictionary-form-evidence.js",
+      "bytes": 2187,
+      "sha256": "27935d89e9f4e9e78b9772dd6a4558c40009e9cd3d8fb9f857788b3cd10c3988",
+      "gitBlob": "18e3e4b2b5a8a378bfee315e40c5731ebe338172"
+    },
+    {
+      "file": "vocab/js/dictionary-literal-heads-data.js",
+      "bytes": 156,
+      "sha256": "bdc23caf383ee641e1f4f17404917c351bd20c87cd275d70a0b4556f671ce9de",
+      "gitBlob": "c0dbaf64d03afd9a7a18b71e3c2605bd63c78cad"
+    },
+    {
+      "file": "vocab/js/english-laundry-phrase-evidence.js",
+      "bytes": 3654,
+      "sha256": "5f30825a70af112eb7ed577d2303b9d7c1eb57338e37d4469590a065931f4be6",
+      "gitBlob": "276c76cc97949a33d689d813a9733e2405899971"
+    },
+    {
+      "file": "vocab/js/english-surface-variants.js",
+      "bytes": 3767,
+      "sha256": "c3f44a5e758446fe4ca3122fae628a4e1fce75d0de238b3cca35531f356f3e26",
+      "gitBlob": "f63b6d57aaad4fb4156779dbee275d75bd5f789e"
+    },
+    {
+      "file": "vocab/js/everyday-lookup-data.js",
+      "bytes": 509828,
+      "sha256": "f5167a14401d3660cbb000378cf174961df479310b2bf34c6328d113c45f53c1",
+      "gitBlob": "477fb1a268fafee5bfdb1a65852752941297751d"
+    },
+    {
+      "file": "vocab/js/everyday-lookup.js",
+      "bytes": 24414,
+      "sha256": "608dec83574a79dbca96b9ab5b728d16afc97e1497754435b8609b758e53552b",
+      "gitBlob": "6ccc0e2a7c12fe149c8ac4806f1ba3c813ab1f32"
+    },
+    {
+      "file": "vocab/js/expanded-dictionary.js",
+      "bytes": 64448,
+      "sha256": "afd0c24e0b49c87f832d1b50da22dc1c6e9aafa6482ddca17d48374ec0128743",
+      "gitBlob": "06f9b08c4924744f5f8be979bb1d05497fc99042"
+    },
+    {
+      "file": "vocab/js/member-dictionary-manifest.js",
+      "bytes": 471,
+      "sha256": "22c01b844b3de52078cddea140756418a7670efea6773182cb029220cabdb822",
+      "gitBlob": "aff4f3f67ba24d042784e945f09867f8ebe18879"
+    },
+    {
+      "file": "vocab/js/personal-dictionary.js",
+      "bytes": 19635,
+      "sha256": "b256436b5dccda0a2de96462f99be07b6d28908c2218b590e7b9261d6e39fe4e",
+      "gitBlob": "2724f12c61924086e7f6fd4cc6a3acc2779830fe"
+    },
+    {
+      "file": "vocab/js/reading-source.js",
+      "bytes": 552,
+      "sha256": "316ab295a9c92dcc54c6b339ed7b72635be1a33f013fd7bcb84ac62ab73abf2e",
+      "gitBlob": "5abeff00989eea9d87ab34919480f4768093001b"
+    },
+    {
+      "file": "vocab/js/reviewed-canonical-forms.js",
+      "bytes": 4789,
+      "sha256": "4cdbb8cb11419f761776168841d3743dc7bb164477f3414227d1043ed65f711f",
+      "gitBlob": "86e487750291c429e03f63c0b66c82c3ed836316"
+    },
+    {
+      "file": "vocab/js/reviewed-senses-data.js",
+      "bytes": 239782,
+      "sha256": "440c505c2efeca56be122086d9434fb377ecdd9ea4630cbe64411b24248a72a9",
+      "gitBlob": "a480c543fe7e083ecb560ba8854b8bf5f8274961"
+    },
+    {
+      "file": "vocab/js/search-experience-data.js",
+      "bytes": 36421,
+      "sha256": "34bf5d8ea7d53ae05f9779cf46319e943e7138356fa587fe78f0e3696827f5aa",
+      "gitBlob": "a9ac726e1a07a50af4f008a8ae9c9c0a50e3b5aa"
+    },
+    {
+      "file": "vocab/js/selected-common-sense-data.js",
+      "bytes": 9027,
+      "sha256": "f00620e156420b6adac27a1f3879880fe2ff070d5a3001850c49171647a886a4",
+      "gitBlob": "d0ca222688c43ede468b4ab4faa60a37bca59cad"
+    },
+    {
+      "file": "vocab/js/selected-common-sense.js",
+      "bytes": 4406,
+      "sha256": "3ec6756e7efe4460f4715b3632517ab7ec3eb48f16b9b3869344895abecd52bb",
+      "gitBlob": "52cce101c831e637586b9f6a90d365a1b8334eef"
+    },
+    {
+      "file": "vocab/js/wordbook-schema.js",
+      "bytes": 56893,
+      "sha256": "11172017df00c63c4d3faaf871f36f17dd6c5e7da3bffc7d3581ed94139e8d16",
+      "gitBlob": "c05de4a3d00b39ceb3ebe5f69941e12482cf4176"
+    }
+  ],
+  "rawFilesAggregateSha256": "a3e1f1a0356cde43f961b8e1eca944942f12fb985350fe0e31d7303d5544f758",
+  "scope": "Exact existing candidate source bytes, not reconstructed old semantics and not fresh current replay authority. Compiler never executes this old kernel. Future root review/publication remains separate."
+}

@@ -2,6 +2,7 @@ import { z } from "zod";
 import { ApiError } from "./security";
 import { classifyInput, hasPlausibleChineseMeaning, normalizeEnglish, PublicEntrySchema, validateEnglishInput, type PublicEntry, type PublicSnapshot } from "./schema";
 import { EVERYDAY_LOOKUP_ENTRIES, type EverydayLookupEntry } from "../../vocab/js/everyday-lookup-data.js";
+import { DictionarySenseSelectionSchema } from "./dictionary-selection-schema";
 
 const ROOT = "/data/expanded-dictionary/";
 const HASH = /^[a-f0-9]{64}$/;
@@ -10,7 +11,8 @@ type Assets = Pick<Fetcher, "fetch">;
 
 export const DictionaryCollectionRequestSchema = z.object({
   term: z.string().trim().min(1).max(200),
-  mutationId: z.string().trim().min(12).max(180).regex(/^[A-Za-z0-9._:-]+$/)
+  mutationId: z.string().trim().min(12).max(180).regex(/^[A-Za-z0-9._:-]+$/),
+  selection: DictionarySenseSelectionSchema.optional()
 }).strict();
 
 function unavailable(): ApiError {
@@ -64,7 +66,7 @@ function object(value: unknown): Record<string, any> {
   return value as Record<string, any>;
 }
 
-async function assetBytes(assets: Assets, path: string, maximum: number): Promise<Uint8Array<ArrayBuffer>> {
+export async function dictionaryAssetBytes(assets: Assets, path: string, maximum: number): Promise<Uint8Array<ArrayBuffer>> {
   const controller = new AbortController();
   let reader: ReadableStreamDefaultReader<Uint8Array> | null = null;
   let timer: ReturnType<typeof setTimeout>;
@@ -111,14 +113,14 @@ export async function resolveDictionaryCollection(term: string, assets: Assets):
   const everyday = everydayHead(term);
   if (everyday) return everydayEntry(everyday);
   const exact = spelling(term), key = exact.toLocaleLowerCase("en-US"), bucket = bucketFor(key);
-  const manifest = json(await assetBytes(assets, `${ROOT}manifest.json`, 300_000));
+  const manifest = json(await dictionaryAssetBytes(assets, `${ROOT}manifest.json`, 300_000));
   const english = object(manifest.english);
   if (manifest.schemaVersion !== 2 || !HASH.test(manifest.version) || english.buckets !== 128 || !Array.isArray(english.shards)) throw unavailable();
   const descriptor = object(english.shards[bucket]);
   const expectedFile = `${manifest.version}/en-${String(bucket).padStart(3, "0")}.json`;
   if (descriptor.bucket !== bucket || descriptor.file !== expectedFile || !HASH.test(descriptor.sha256)
     || !Number.isSafeInteger(descriptor.bytes) || descriptor.bytes < 1 || descriptor.bytes > MAX_SHARD_BYTES) throw unavailable();
-  const bytes = await assetBytes(assets, `${ROOT}${expectedFile}`, MAX_SHARD_BYTES);
+  const bytes = await dictionaryAssetBytes(assets, `${ROOT}${expectedFile}`, MAX_SHARD_BYTES);
   const digest = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map(value => value.toString(16).padStart(2, "0")).join("");
   if (bytes.byteLength !== descriptor.bytes || digest !== descriptor.sha256) throw unavailable();
   const shard = json(bytes);

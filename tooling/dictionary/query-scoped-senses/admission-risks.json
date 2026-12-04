@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-11-21T01:24:36.998419+00:00",
+  "status": "RISKS_TO_RESOLVE_BEFORE_ADMISSION",
+  "globalConstraints": [
+    "This preparation does not create private parser authority, a new canonical identity or a production sense ID.",
+    "Do not add these aliases to EVERYDAY_CHINESE_ALIASES: no current packaged target exists. Use the existing separately reviewed selected/additive-sense path.",
+    "Retain all11complete raw source tuples and all18unique saved-context identities (22source-tuple occurrences), including6empty-POS legacy contexts. Never fill their POS silently.",
+    "A full raw record/hash preserves source provenance; it does not independently approve all old lexical meanings.",
+    "Do not attach new examples to an old broader source tuple as if its original publisher supplied the selected meaning.",
+    "Default English head ranking, old alternative display and every saved-context path need explicit independent implementation review.",
+    "New6examples are locally distinct from each other and their six existing default pairs only; full103998-plus immutable corpus collision audit is pending."
+  ],
+  "termRisks": [
+    {
+      "term": "leftover",
+      "risk": "The old example is an adjective rice example; selected food noun usually uses plural leftovers. Keep old adjective/default pair on its exact prior contexts. Do not turn all residual goods/objects into food.",
+      "excludeQueries": [
+        "剩货",
+        "残余的",
+        "所有残留物"
+      ]
+    },
+    {
+      "term": "tighten",
+      "risk": "The proposed action is screw/lid fastening. Old transitive/intransitive physical senses remain intact; not every tighten action implies rotation.",
+      "excludeQueries": [
+        "勒紧预算",
+        "加强管制",
+        "绷紧身体",
+        "拧松"
+      ]
+    },
+    {
+      "term": "get lost",
+      "risk": "Primary source composite verb/interjection and empty-POS MIT alternative remain raw. New verbal navigation sense must not authorize the dismissive interjection or misplaced items.",
+      "excludeQueries": [
+        "滚开",
+        "走开",
+        "丢失行李",
+        "沉浸其中"
+      ]
+    },
+    {
+      "term": "stand in for",
+      "risk": "Temporary work coverage is narrower than all substitution. The separate hyphenated stand-in noun and film/body-double meanings are not this alias target.",
+      "excludeQueries": [
+        "永久取代",
+        "辞退",
+        "替身演员",
+        "代理的所有义项"
+      ]
+    },
+    {
+      "term": "break even",
+      "risk": "Keep old racing/even-start wording as unadjudicated raw history, not a newly verified alternative for the financial selected row. The empty-POS tuple remains empty.",
+      "excludeQueries": [
+        "并列起跑",
+        "国际收支平衡表",
+        "盈亏平衡点",
+        "盈利",
+        "亏损"
+      ]
+    },
+    {
+      "term": "coach",
+      "risk": "Modern bus meaning is absent from both old raw core/MIT tuples; it is genuinely additive. Preserve old teacher/racket example and other original body/context. Do not automatically replace the entire English head with only the new bus noun.",
+      "excludeQueries": [
+        "体育教练",
+        "四轮马车",
+        "火车车厢",
+        "经济舱",
+        "所有市内公交车"
+      ]
+    }
+  ],
+  "testsRequiredAfterIndependentAdmission": [
+    "Positive Chinese query must select only the intended POS/sense/source/example context.",
+    "Complete canonical IDs, literal owners and supported older forms remain unchanged.",
+    "Every18unique old saved context retains the exact captured old pair/DTO and unrelated private fields; both attributed source tuples remain complete where contexts coincide.",
+    "New positive cases do not automatically grant equivalence for excluded senses; preserved original entries may legitimately still answer their own distinct senses.",
+    "Cached/uncached complete DTO stream parity, full morphology/false-positive regression, mobile and offline views after actual release rebuild."
+  ],
+  "contextCountClarification": {
+    "wholeRawSourceTuples": 11,
+    "sourceTupleContextOccurrences": 22,
+    "uniqueHeadPOSMeaningContexts": 18,
+    "emptyLegacyPOSContexts": 6,
+    "reason": "Tighten and coach each have identical core/MIT display contexts. Keep both complete source tuples, but deduplicate only exact saved context identities in a future context catalogue."
+  }
+}

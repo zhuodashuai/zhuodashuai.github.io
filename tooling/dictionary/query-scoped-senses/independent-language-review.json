@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "status": "LANGUAGE_APPROVED_SOURCE_AND_CONTEXT_EVIDENCE_CHECKED_FULL_ADMISSION_PENDING",
+  "at": "2026-11-21T01:30:12.935Z",
+  "reviewer": "AI/ci_receipts_finish_now_independent_language_reviewer",
+  "independentOfAuthor": true,
+  "sourceAuthor": "AI/scoped_six_positive_sense_draft_author",
+  "sourceDraft": {
+    "file": "positive-senses-draft.json",
+    "bytes": 17562,
+    "sha256": "625a81fca9c0950b31f841382343be6fcfd0cff16fb9a5c802a053e9658de515",
+    "objectSha256": "bac8a89350832ea977bea7a6fa01b76b6a2ea8c39fe40e64bf3efd96b8a17a2d"
+  },
+  "supportingArtifactPins": [
+    {
+      "file": "primary-reference-ledger.json",
+      "bytes": 5943,
+      "sha256": "18ff6044681d0087b6a05bda28203f4aeb5c979fd96ad774899e9a4ea8c0928a"
+    },
+    {
+      "file": "admission-risks.json",
+      "bytes": 4596,
+      "sha256": "72768484920e0da41ec1c37396b8b4bb002543d6bef36d8f32bb9a0113876f30"
+    },
+    {
+      "file": "current-six-source-and-contexts.json",
+      "bytes": 50677,
+      "sha256": "805c2c7cb54995493713461545ce05f98066afd8e152f3f3d37f7c5ab4a2e490"
+    }
+  ],
+  "independentEvidence": {
+    "file": "independent-language-evidence-check.json",
+    "bytes": 7233,
+    "sha256": "4070ec5d1b7fbff9742c18426eda6052ad9e74f43d341f0b39463e96e72f0b2f"
+  },
+  "scope": "Only six proposed positive Chinese/English senses, 13 exact aliases and six bilingual example pairs were judged. This review is not compiler/runtime authority and does not approve whole old source bodies as equivalent to these selected senses.",
+  "approvedTerms": [
+    "leftover",
+    "tighten",
+    "get lost",
+    "stand in for",
+    "break even",
+    "coach"
+  ],
+  "approvedPositiveRows": [
+    {
+      "term": "leftover",
+      "canonicalId": 903578,
+      "canonicalSourceSha256": "848add88fda5a3dfcd4480f343c5aefde2df3836ff75fbf31102c45a8956ba97",
+      "positiveRowSha256": "dfdb7d19a0bf35170652fba8b811071da707106ce28bdcb5d521d9e42a45be62",
+      "partOfSpeech": "noun",
+      "grammarScope": "food noun, normally plural leftovers",
+      "chineseAliases": [
+        "剩菜",
+        "剩饭"
+      ],
+      "definitionPOSAndAliasJudgment": "APPROVED_FOR_THIS_EXPLICIT_SCOPED_POSITIVE_SENSE_ONLY",
+      "exampleJudgment": "LINGUISTICALLY_APPROVED_BOTH_LANGUAGES_FULL_CORPUS_ORIGINALITY_DEDUP_PENDING",
+      "englishExampleSha256": "715acde089ae8b8422b47c276fd601f6d2f681c73ad76c3b4055e296e70af686",
+      "chineseExampleSha256": "059d0bc62cd493fef86e9a834bc5b3b2b1b55332a45d5a04c3c290a50ccf8582",
+      "rationale": "The food noun is explicitly qualified as normally plural. The drafted sentence uses leftovers naturally as the object of packed; the Chinese accurately expresses meal leftovers. The old adjective/rice example is a separate context.",
+      "independentlyReadReference": {
+        "url": "https://dictionary.cambridge.org/dictionary/english/leftovers",
+        "additionalURL": "https://dictionary.cambridge.org/dictionary/english/leftover",
+        "indexedURL": "https://dictionary.cambridge.org/dictionary/english/leftovers",
+        "access": "official_publisher_indexed_full_text_read",
+        "directOpenResult": "403 Forbidden in this independent review",
+        "supportedScopeParaphrase": "Publisher indexed content distinguishes the food plural noun from the before-noun adjective.",
+        "quotedPublisherWords": 0
+      }
+    },
+    {
+      "term": "tighten",
+      "canonicalId": 489080,
+      "canonicalSourceSha256": "7637d93cb1f42379a25c1a3a4eaac3f3af669ff410df1db340107a6a98786d4a",
+      "positiveRowSha256": "2ece7c78117d9d27cb98895353eff8217856ce30f76933e7455c7cdd9afd24cc",
+      "partOfSpeech": "verb",
+      "grammarScope": "transitive verb, selected physical screw/lid fastening use",
+      "chineseAliases": [
+        "拧紧",
+        "旋紧"
+      ],
+      "definitionPOSAndAliasJudgment": "APPROVED_FOR_THIS_EXPLICIT_SCOPED_POSITIVE_SENSE_ONLY",
+      "exampleJudgment": "LINGUISTICALLY_APPROVED_BOTH_LANGUAGES_FULL_CORPUS_ORIGINALITY_DEDUP_PENDING",
+      "englishExampleSha256": "00eddb305a94f7800f28c4c91e52d87d20b0c8f0a368ad541e59c98618f1b9b8",
+      "chineseExampleSha256": "f3d278697f1c88a2bc1821e713c6c84f3f22d6a9ab0371a7d7d4c329f5199e4f",
+      "rationale": "The row deliberately selects physical turning and fastening, not every use of tighten. The cupboard-handle screw sentence and translation agree. Budget, controls and body tension are outside this selection.",
+      "independentlyReadReference": {
+        "url": "https://www.oxfordlearnersdictionaries.com/definition/english/tighten",
+        "additionalURL": null,
+        "indexedURL": "https://www.oxfordlearnersdictionaries.com/definition/english/tighten",
+        "access": "official_publisher_indexed_full_text_read",
+        "directOpenResult": "403 Forbidden in this independent review",
+        "supportedScopeParaphrase": "Publisher indexed physical sense explicitly includes screws and lids; control and tension senses remain distinct.",
+        "quotedPublisherWords": 0
+      }
+    },
+    {
+      "term": "get lost",
+      "canonicalId": 9533579,
+      "canonicalSourceSha256": "6c7b796940ab8720f3e8592063531ccbcde6ff08797a6c3120342d56b0c9cfd5",
+      "positiveRowSha256": "a027eb07d529a2954cfc1c24b9fc994ed4f531b9f6f32df1653ff83bafe93c42",
+      "partOfSpeech": "verb",
+      "grammarScope": "verbal collocation, selected human navigation use",
+      "chineseAliases": [
+        "找不到路",
+        "迷路"
+      ],
+      "definitionPOSAndAliasJudgment": "APPROVED_FOR_THIS_EXPLICIT_SCOPED_POSITIVE_SENSE_ONLY",
+      "exampleJudgment": "LINGUISTICALLY_APPROVED_BOTH_LANGUAGES_FULL_CORPUS_ORIGINALITY_DEDUP_PENDING",
+      "englishExampleSha256": "8a0a97776b3362e485c5de63decc451f77ad0a1ed090b8658ba43ded21953218",
+      "chineseExampleSha256": "5b0cc3228ab065633bcb768c217dab24ee48d4511338f1f2db35250269303bbf",
+      "rationale": "The human-navigation definition and got lost example are accurate. They do not approve rude commands, misplaced objects, unclear ideas or absorbed attention. The coarse POS verb remains compatible with this verbal-collocation scope.",
+      "independentlyReadReference": {
+        "url": "https://dictionary.cambridge.org/dictionary/english/get-lost",
+        "additionalURL": null,
+        "indexedURL": "https://dictionary.cambridge.org/dictionary/english/get-lost?topic=losing-and-loss",
+        "access": "official_publisher_indexed_full_text_read",
+        "directOpenResult": "403 Forbidden in this independent review",
+        "supportedScopeParaphrase": "Publisher indexed page separates human place/route uncertainty from object misplacement, unclear ideas and the dismissive imperative. Only human navigation supports this approval.",
+        "quotedPublisherWords": 0
+      }
+    },
+    {
+      "term": "stand in for",
+      "canonicalId": 10317029,
+      "canonicalSourceSha256": "416e74bbf78fb4f1d0ae01e9a9ffa48281af477cbb463e7887ca1f636a784356",
+      "positiveRowSha256": "a3258d6ae9dd41be05bc26c1f72c1ca0ae3a82dfd6d2fdb9d1e78277e967278e",
+      "partOfSpeech": "verb",
+      "grammarScope": "phrasal verb with for-person complement, selected temporary work-duty use",
+      "chineseAliases": [
+        "临时顶班",
+        "临时代班"
+      ],
+      "definitionPOSAndAliasJudgment": "APPROVED_FOR_THIS_EXPLICIT_SCOPED_POSITIVE_SENSE_ONLY",
+      "exampleJudgment": "LINGUISTICALLY_APPROVED_BOTH_LANGUAGES_FULL_CORPUS_ORIGINALITY_DEDUP_PENDING",
+      "englishExampleSha256": "2a3c6a2644b436b2f0cc5176f4c7aca6cc743f72211df99a85a165179a4917ff",
+      "chineseExampleSha256": "e91c9d88e97271c58e3b5397dca4de9dd76d60d02e542d3e7e6c5c2a9c78ac8d",
+      "rationale": "Morning-shift coverage is a natural stand in for construction. Both aliases fit this intentionally narrower temporary work-duty sense; permanent replacement, the stand-in noun and actor/body-double meanings are not approved.",
+      "independentlyReadReference": {
+        "url": "https://dictionary.cambridge.org/dictionary/english/stand-in",
+        "additionalURL": null,
+        "indexedURL": "https://dictionary.cambridge.org/us/dictionary/english/stand-in?topic=replacing-and-exchanging",
+        "access": "official_publisher_indexed_full_text_read",
+        "directOpenResult": "403 Forbidden in this independent review",
+        "supportedScopeParaphrase": "Publisher indexed verb and Business English sections support temporarily performing another unavailable person’s duties and distinguish the hyphenated noun.",
+        "quotedPublisherWords": 0
+      }
+    },
+    {
+      "term": "break even",
+      "canonicalId": 10866148,
+      "canonicalSourceSha256": "2c6be01356320513292d1626edfddbaa8b62c6b47ecfa4b45c492e30aa787e03",
+      "positiveRowSha256": "8d35da29294457e197265b9aee382123e79f8b48d58515edaafd4dea181c6351",
+      "partOfSpeech": "verb",
+      "grammarScope": "verbal financial idiom",
+      "chineseAliases": [
+        "收支平衡",
+        "收支相抵",
+        "不赚不赔"
+      ],
+      "definitionPOSAndAliasJudgment": "APPROVED_FOR_THIS_EXPLICIT_SCOPED_POSITIVE_SENSE_ONLY",
+      "exampleJudgment": "LINGUISTICALLY_APPROVED_BOTH_LANGUAGES_FULL_CORPUS_ORIGINALITY_DEDUP_PENDING",
+      "englishExampleSha256": "98d0a3ada6a716583d8a085484ef05fbf49e378584fdb7c29cf90b6069305ee0",
+      "chineseExampleSha256": "87f938045054ad5ddbc6945a6f1399e5461bbf802985922fd89d206ab49af8c8",
+      "rationale": "The financial definition correctly requires neither profit nor loss. Equal income and costs of $600 make the bilingual example internally consistent. Racing, the break-even-point noun and balance-of-payments equivalence are outside this approval.",
+      "independentlyReadReference": {
+        "url": "https://dictionary.cambridge.org/us/dictionary/english/break-even",
+        "additionalURL": null,
+        "indexedURL": "https://dictionary.cambridge.org/dictionary/english/break-even?topic=profits-losses",
+        "access": "official_publisher_indexed_full_text_read",
+        "directOpenResult": "403 Forbidden in this independent review",
+        "supportedScopeParaphrase": "Publisher indexed idiom and American Dictionary sections support covering expenses without profit or loss.",
+        "quotedPublisherWords": 0
+      }
+    },
+    {
+      "term": "coach",
+      "canonicalId": 132049,
+      "canonicalSourceSha256": "2f997d7378ad4c40140ddc470d716d00b85eb4a2784d77d78955e20949819085",
+      "positiveRowSha256": "4c2117791cc5d26f9429a2d21a2fc1a1fd9802e31aba73413b6ddd5793818e49",
+      "partOfSpeech": "noun",
+      "grammarScope": "countable noun, chiefly British passenger-bus sense",
+      "chineseAliases": [
+        "长途汽车",
+        "长途客车"
+      ],
+      "definitionPOSAndAliasJudgment": "APPROVED_FOR_THIS_EXPLICIT_SCOPED_POSITIVE_SENSE_ONLY",
+      "exampleJudgment": "LINGUISTICALLY_APPROVED_BOTH_LANGUAGES_FULL_CORPUS_ORIGINALITY_DEDUP_PENDING",
+      "englishExampleSha256": "61b24f9e3ba09344619d8ac4c9af05e7d7fcc34b0fb73c95562c7bb38161d193",
+      "chineseExampleSha256": "bfd7c344c8912258a961b09528cc7063513cd4d77047c7bb4131a84830a24c58",
+      "rationale": "The selected long-distance or group passenger vehicle sense is correct. The motorway-service-area sentence and Chinese use it naturally. It is additive to the pinned old body; the teacher/racket example and other existing senses remain distinct.",
+      "independentlyReadReference": {
+        "url": "https://dictionary.cambridge.org/dictionary/essential-british-english/coach",
+        "additionalURL": null,
+        "indexedURL": "https://dictionary.cambridge.org/dictionary/essential-british-english/coach",
+        "access": "official_publisher_indexed_full_text_read",
+        "directOpenResult": "403 Forbidden in this independent review",
+        "supportedScopeParaphrase": "Publisher indexed Essential British entry marks a UK bus sense for longer group journeys, distinct from the teacher and verb senses.",
+        "quotedPublisherWords": 0
+      }
+    }
+  ],
+  "blockingLanguageIssues": [],
+  "referenceHygieneNotes": [
+    "Direct403 failures are retained, not presented as direct page reads or missing lexical entries. Support was independently read from official publisher indexed content.",
+    "The get-lost page contains several senses; a topic query may highlight another theme. Only the explicit human place/route section supports this approval. Clean page and independently read indexed variant are recorded separately.",
+    "The verb POS values for get lost, stand in for and break even are coarse application fields; grammarScope retains collocation, phrasal-verb and verbal-idiom distinctions."
+  ],
+  "localExampleComparison": {
+    "executed": true,
+    "withinDraftEnglishAndChineseDistinct": true,
+    "distinctFromSixOldDefaultPairs": true,
+    "scope": "Exact individual English and Chinese strings among these six pairs and six captured old defaults only."
+  },
+  "pendingBeforeAdmission": [
+    {
+      "item": "Full immutable/generated/packaged example corpus duplicate audit",
+      "status": "NOT_EXECUTED",
+      "blockingForFullAdmission": true
+    },
+    {
+      "item": "Compiler/schema and positive-sense identity authorization",
+      "status": "NOT_REVIEWED_OR_APPROVED",
+      "blockingForFullAdmission": true
+    },
+    {
+      "item": "Old-context retention after implementation, including six empty-POS contexts",
+      "status": "PENDING_IMPLEMENTATION; baseline evidence was independently replayed, not future behavior",
+      "blockingForFullAdmission": true
+    },
+    {
+      "item": "Default English ranking and exact selected POS/sense/source/example binding",
+      "status": "PENDING_IMPLEMENTATION_AND_INDEPENDENT_RUNTIME_REVIEW",
+      "blockingForFullAdmission": true
+    },
+    {
+      "item": "Cached/uncached full DTO parity, mobile/offline and release checks",
+      "status": "NOT_EXECUTED_FOR_THE_PROPOSED_ADMISSION",
+      "blockingForFullAdmission": true
+    }
+  ],
+  "preservationConstraints": [
+    "No new canonical numeric IDs or English form ownership approved; numeric head IDs are not invented sense IDs.",
+    "Retain all 11 attributed raw source tuples and all 18 unique saved contexts. Six empty-POS legacy contexts remain empty without a separate explicit repair.",
+    "New positive examples must not masquerade as old dictionary-provided examples or silently replace distinct coach teacher or leftover adjective contexts.",
+    "Negative scope lists prohibit new cross-sense equivalence; appropriate older meanings or other heads may still answer their own queries."
+  ],
+  "fullImmutableCorpusCollisionAuditExecuted": false,
+  "compilerPolicyApproval": false,
+  "runtimeAdmissionApproval": false,
+  "productWrites": 0,
+  "published": false,
+  "criticalRuntimeBoundary": {
+    "status": "NOT_AUTHORIZED_BY_LANGUAGE_APPROVAL",
+    "constraints": [
+      "These six positive rows are query-scoped or additive sense proposals, not head-wide replacements.",
+      "In particular, coach as a passenger-bus noun must not globally replace the valid coach-teacher English default, and leftover as a food noun must not globally replace the valid adjective/default context.",
+      "Each new Chinese alias must bind only to its approved specific positive POS/sense/source/example; older valid senses and attributed source/POS tuples remain intact.",
+      "This language approval does not approve English literal default reranking, exclusion of any complete canonical source tuple, or filling empty legacy POS.",
+      "Separate independent ingestion review and complete runtime DTO experiments are required before any implementation can be approved."
+    ]
+  }
+}

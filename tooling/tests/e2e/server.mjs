@@ -9,7 +9,8 @@ import { collectionMemberships } from "../../../vocab/js/collections.js";
 import { readingChapterTitle } from "../../../vocab/js/reading-source.js";
 import { scheduleReview } from "../../../vocab/js/review.js";
 import { clearFixtureFolders, folderFixtureFields, folderFixtureMutationAvailable, handleFolderFixture, removeFixtureEntryFromFolders } from "./personal-folders-fixture.mjs";
-import { findProductionCollectedEntry, resolveProductionDictionaryCollection } from "./production-dictionary-fixture.mjs";
+import { findProductionCollectedEntry, resolveProductionDictionaryCollection, resolveProductionScopedDictionarySelection,
+  appendProductionScopedPublicSense, hasProductionScopedPublicSense, prepareProductionScopedPrivateSelection, productionPrivateSelectionSchema } from "./production-dictionary-fixture.mjs";
 
 const root = resolve("vocab");
 const baseline = parsePublicSnapshot(JSON.parse(await readFile(join(root, "data/owner-wordbook.json"), "utf8")));
@@ -257,6 +258,38 @@ function memberFixtureSelection(request, response, state, account, payload) {
   return mutation.save(200, { revision: account.revision, added, reused, contextAdded, entries: affected });
 }
 
+// Browser transport fixture only: meanings and exact contexts are produced by
+// the real backend finite resolver/preparer against actual canonical assets.
+// Real DO authorization, atomicity and limits have separate backend tests.
+async function memberFixtureScopedSelection(request, response, account, payload) {
+  const parsed = productionPrivateSelectionSchema.safeParse(payload);
+  if (!parsed.success) return memberError(response, 400, 'invalid_dictionary_selection', '所选义项格式不正确。');
+  let selected, prepared;
+  try { selected = await resolveProductionScopedDictionarySelection(parsed.data.term, parsed.data.selection);
+    prepared = prepareProductionScopedPrivateSelection(selected, parsed.data.mutationId); }
+  catch (failure) { return memberError(response, failure.status || 503, failure.code || 'dictionary_collection_unavailable', failure.message); }
+  if (memberFixtureSession(request)?.account.id !== account.id) return memberError(response, 401, 'member_authentication_required', '登录已失效。');
+  const expected = prepared.cards[0].contexts[0];
+  const hasContext = entry => entry && (entry.sourceContexts || []).some(context => Object.entries(expected).every(([key, value]) => context[key] === value));
+  const prior = account.mutations.get(payload.mutationId);
+  if (prior?.operation === 'dictionary-selection' && prior.fingerprint === JSON.stringify(payload)) {
+    const entry = account.entries.find(row => row.normalized === normalizeEnglish(selected.term));
+    if (!hasContext(entry)) return memberError(response, 409, 'collected_sense_removed', '这个义项已被移除，没有重新添加。');
+    return memberJson(response, 200, { revision: account.revision, added: 0, reused: 0, contextAdded: 0, entries: [structuredClone(entry)], selection: selected.selection });
+  }
+  const mutation = memberFixtureMutation(request, response, account, 'dictionary-selection', payload);
+  if (mutation.stopped) return;
+  const previous = account.entries.find(row => row.normalized === normalizeEnglish(selected.term));
+  if (hasContext(previous)) return mutation.save(200, { revision: account.revision, added: 0, reused: 1, contextAdded: 0, entries: [structuredClone(previous)], selection: selected.selection });
+  if ((previous?.sourceContexts?.length || 0) >= 50 || !previous && account.entries.length >= 1000) return memberError(response, 413, 'selection_context_limit', '词条来源已达到上限。');
+  const now = new Date().toISOString();
+  const entry = previous ? { ...previous, revision: previous.revision + 1, updatedAt: now, sourceContexts: [...(previous.sourceContexts || []), expected] }
+    : { id: `member-${crypto.randomUUID()}`, revision: 1, term: selected.term, normalized: normalizeEnglish(selected.term),
+      partOfSpeech: expected.partOfSpeech, meaning: expected.meaning, note: '', createdAt: now, updatedAt: now, sourceContexts: [expected], meaningEdited: false };
+  account.entries = [...account.entries.filter(row => row.id !== entry.id), entry]; account.revision++;
+  return mutation.save(200, { revision: account.revision, added: previous ? 0 : 1, reused: previous ? 1 : 0, contextAdded: 1, entries: [structuredClone(entry)], selection: selected.selection });
+}
+
 async function memberApi(request, response, url) {
   const path = url.pathname.slice("/api/v1/member/".length);
   const state = runState(request);
@@ -277,6 +310,7 @@ async function memberApi(request, response, url) {
       : path === "password/reset" ? ["username", "recoveryCode", "newPassword"]
       : path === "account" ? ["password", "confirmation"]
       : path === "selections" ? ["entryIds", "collectionId", "chapterId", "mutationId"]
+      : path === "dictionary-selections" ? ["term", "selection", "mutationId"]
       : /^reviews\//u.test(path) ? ["rating", "revision", "mutationId"]
       : path === "entries" ? ["term", "mutationId"]
       : /^entries\//u.test(path) ? request.method === "DELETE" ? ["revision", "mutationId"] : ["revision", "term", "mutationId"] : folderFixtureFields(path, request.method) || [];
@@ -353,11 +387,12 @@ async function memberApi(request, response, url) {
       : { revision: account.revision, entries: structuredClone(account.entries), limit: 1000 });
   }
   if (await handleFolderFixture({ request, response, path, payload, account, json: memberJson, error: memberError })) return;
-  if (["selections", "entries"].includes(path) || /^(?:entries|reviews)\//u.test(path)) {
+  if (["selections", "dictionary-selections", "entries"].includes(path) || /^(?:entries|reviews)\//u.test(path)) {
     try { await folderFixtureMutationAvailable(account, payload?.mutationId); }
     catch (failure) { return memberError(response, failure.status, failure.code, failure.message, failure.details); }
   }
   if (path === "selections" && request.method === "POST") return memberFixtureSelection(request, response, state, account, payload);
+  if (path === "dictionary-selections" && request.method === "POST") return memberFixtureScopedSelection(request, response, account, payload);
   const reviewMatch = path.match(/^reviews\/([^/]+)$/u);
   if (reviewMatch && request.method === "POST") {
     const id = decodeURIComponent(reviewMatch[1]);
@@ -591,9 +626,22 @@ async function api(request, response, url) {
   if (url.pathname === "/api/v1/owner/dictionary-collection" && request.method === "POST") {
     const payload = await body(request);
     if (!assertWrite(request, response, payload)) return;
-    if (Object.keys(payload).some(key => !["term", "mutationId"].includes(key)) || typeof payload.term !== "string"
+    if (Object.keys(payload).some(key => !["term", "mutationId", "selection"].includes(key)) || typeof payload.term !== "string"
       || typeof payload.mutationId !== "string" || payload.mutationId.length < 12) return error(response, 400, "invalid_dictionary_collection", "收录请求不完整。");
-    const state = runState(request), existing = findProductionCollectedEntry(state.snapshot, payload.term);
+    const state = runState(request);
+    if (payload.selection !== undefined) {
+      let selected;
+      try { selected = await resolveProductionScopedDictionarySelection(payload.term, payload.selection); }
+      catch (failure) { return error(response, failure.status || 503, failure.code || 'dictionary_collection_unavailable', failure.message); }
+      const existing = state.snapshot.entries.find(row => row.normalized === normalizeEnglish(selected.term));
+      if (existing && hasProductionScopedPublicSense(existing, selected)) return json(response, 200, { entry: existing, added: false, senseAdded: false, selection: selected.selection, sha: state.sha });
+      const entry = appendProductionScopedPublicSense(existing, selected);
+      state.snapshot.entries = [...state.snapshot.entries.filter(row => row.id !== entry.id), entry]; state.snapshot.exportedAt = entry.updatedAt;
+      state.snapshot.lastMutationId = payload.mutationId; state.snapshot.revisionId = `fixture-${payload.mutationId}`;
+      state.sha = createHash('sha1').update(JSON.stringify(state.snapshot)).digest('hex');
+      return json(response, 200, { entry, added: !existing, senseAdded: true, selection: selected.selection, sha: state.sha });
+    }
+    const existing = findProductionCollectedEntry(state.snapshot, payload.term);
     if (existing) return json(response, 200, { entry: existing, added: false, sha: state.sha });
     let entry;
     try { entry = await resolveProductionDictionaryCollection(payload.term); }

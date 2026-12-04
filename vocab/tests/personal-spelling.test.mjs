@@ -1,3 +1,4 @@
+import {readPublished125Asset} from '../../tooling/tests/helpers/published125-raw.mjs';
 import {restoreSearchRelease125ModuleIfCurrent} from '../../tooling/tests/helpers/search-release-125-modules.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -116,10 +117,18 @@ test('the actual authenticated shipped catalogue suggests happy for heppy, using
   assert(candidates.some(candidate=>candidate.term==='happy'));assert(requests.length>0);assert(candidates.length<=5);
 });
 
-test('personal app copies keep their sole existing examples import difference and the optional reader stays lazy',async()=>{
-  const app=restoreSearchRelease125ModuleIfCurrent('js/personal-app-v108.js',await readFile(new URL('../js/personal-app-v108.js',import.meta.url),'utf8')),bare=restoreSearchRelease125ModuleIfCurrent('js/personal-app.js',await readFile(new URL('../js/personal-app.js',import.meta.url),'utf8'));
+test('published125 personal app copies retain their exact historical copy and lazy-reader proof',async()=>{
+  const app=restoreSearchRelease125ModuleIfCurrent('js/personal-app-v108.js',await readPublished125Asset('js/personal-app-v108.js')),bare=restoreSearchRelease125ModuleIfCurrent('js/personal-app.js',await readPublished125Asset('js/personal-app.js'));
   assert.equal(app.replace('"./dictionary-examples-ui-v108.js?v=118"','"./dictionary-examples-ui.js?v=96"'),bare);
   assert.match(app,/await import\("\.\/dictionary-suggestions\.js\?v=118"\)/u);
   assert(!/^import[^\n]*dictionary-suggestions/mu.test(app));
   assert.match(app,/button\.setAttribute\("aria-label", `查询 \$\{candidate\.term\}`\)/u);
+});
+
+test('actual126 personal app copies keep their sole examples import difference and lazy optional reader',async()=>{
+ const app=await readFile(new URL('../js/personal-app-v108.js',import.meta.url),'utf8'),bare=await readFile(new URL('../js/personal-app.js',import.meta.url),'utf8');
+ assert.equal(app.replace('"./dictionary-examples-ui-v108.js?v=126"','"./dictionary-examples-ui.js?v=96"'),bare);
+ assert.match(app,/await import\("\.\/dictionary-suggestions\.js\?v=125"\)/u);
+ assert(!/^import[^\n]*dictionary-suggestions/mu.test(app));
+ assert.match(app,/button\.setAttribute\("aria-label", `查询 \$\{candidate\.term\}`\)/u);
 });

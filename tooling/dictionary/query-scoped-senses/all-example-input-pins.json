@@ -1,0 +1,2180 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "file": "tooling/scripts/search-content-admission.mjs",
+      "bytes": 8435,
+      "sha256": "16e0ca5880b620605fbede6dde8e6ef4ec25cfa7e8b7f00dfe17053e3fe82a32"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-0.json",
+      "bytes": 112858,
+      "sha256": "372c30fab93910b79f6e35f1f093dcccc5e06318906d6f9f7d1b8a981629373c"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-1.json",
+      "bytes": 119382,
+      "sha256": "3d70c3b62e1a67303449515218932dde00f39020f5848f937c9447e8f4499f56"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-10.json",
+      "bytes": 122796,
+      "sha256": "b77a9a919f7dd264c99ab0669fefcdb0f71bedadc460fb541e70c071d602515d"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-100.json",
+      "bytes": 116978,
+      "sha256": "6b11209cb58548a591bee9eb3a25aee929642dd65b2407fbc9e995aea044cfcc"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-101.json",
+      "bytes": 119683,
+      "sha256": "e8824d327eaef84531c388da0af65f8c2959475555b6cb5f6032a259507bddd9"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-102.json",
+      "bytes": 127042,
+      "sha256": "1590c2ee1af6fdcdd7bfb5d6db55fc3e700467a19acafa11b3ee4d30913c12d8"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-103.json",
+      "bytes": 109541,
+      "sha256": "93b8eaecaf34a861f6168f69039b2968f8b3976441372fe67d28935c6df97ac2"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-104.json",
+      "bytes": 121635,
+      "sha256": "e1a84519b52d2597a05f1a7f198ab191a5d6ed03908c5d931bee9181b37b27bd"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-105.json",
+      "bytes": 124629,
+      "sha256": "7b450da43dad117e2db37b53cf6b7e65135a53f1b38807d77ef6b76c0ab89ab4"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-106.json",
+      "bytes": 129868,
+      "sha256": "d3d5502baa9e2041d39279cbe419d359754f1b811bad8703bf97e77dea79c6b0"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-107.json",
+      "bytes": 118583,
+      "sha256": "9876171c90f8abef861f6bda2bf4474901a7f215bb29c32d00bcbdd2941be812"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-108.json",
+      "bytes": 118085,
+      "sha256": "bdc5a4467c1d051e80966b419f92a2ce805d88b1eb92cfbb29dbb10d2d7cb61c"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-109.json",
+      "bytes": 124911,
+      "sha256": "5a782ed79d9f189c26e2dfa7b46c379d4b8025e9bb82d5dcb0bce21ef6eb90ae"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-11.json",
+      "bytes": 105010,
+      "sha256": "e3b2f88ba42f7b75af223bb013552e374fa659ca54e863152304d30b50ed5293"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-110.json",
+      "bytes": 111790,
+      "sha256": "e6021d36435f3704ea877d6fdf66b9804ef379b748d7592a7dd49f2bda277994"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-111.json",
+      "bytes": 121527,
+      "sha256": "7a88294c9ba5ecc9b5c570f5a4cddb44311cbf2741535114ef156cdc2468afc5"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-112.json",
+      "bytes": 132273,
+      "sha256": "9e2cb495000c46ad6c61d7f722a5a24bbd49dbf2bb4f220146d8e225ac3dd4b8"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-113.json",
+      "bytes": 122075,
+      "sha256": "486162dfec7b2559c1fb74667bf98bed8c518b51d6bf2350ff6a9253133d5bd5"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-114.json",
+      "bytes": 117651,
+      "sha256": "21a10c998aca1d506bd4c7087cdc938477879362c1c5e574b5a2630c838cae83"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-115.json",
+      "bytes": 119695,
+      "sha256": "12a02f1b6a3d9b53a4c9674721ff64a801e138a09b604551e6a8a5fae2a59ee8"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-116.json",
+      "bytes": 118522,
+      "sha256": "7fd4623b0f50c2cfcccbcc650db150a20899311cc383dbffe53579a99e1a239d"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-117.json",
+      "bytes": 120071,
+      "sha256": "08fd08596d98d9318e33592463322e57885ff45e76047921eeb390166c45a654"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-118.json",
+      "bytes": 107986,
+      "sha256": "3f73a9d59ca5c95d7a784e6ce85d555900c5b6bed857d740c81e0af50b81411e"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-119.json",
+      "bytes": 131196,
+      "sha256": "b9c9cca5b54bdc6df26e7fc72d311719c4d0baea0692b2d90784ec2ab5bcca93"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-12.json",
+      "bytes": 119955,
+      "sha256": "9653d635605765d28aa46608229ec70a8e90323fd84b4820859d90d8aa4a74a3"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-120.json",
+      "bytes": 125272,
+      "sha256": "2272e44e8ea305d92a4c9b2e9a552aa61abbdb5350a0f07f513b4a206dc491c8"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-121.json",
+      "bytes": 110893,
+      "sha256": "6722a5aed0a862094f7960861e76ae4cadc16960c5908cd8256397c98066fa5e"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-122.json",
+      "bytes": 123021,
+      "sha256": "a768f4b1175c841e5c6798b7608b94cb6eb06e11b50bc84c56cc19fc8afe41e6"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-123.json",
+      "bytes": 118247,
+      "sha256": "e8f7375ddef794904eb49ec6de9f1a107079353a1943ef27288742881eac5221"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-124.json",
+      "bytes": 121828,
+      "sha256": "d6f07bc6a95adecaea88eb7699722a6c81c20c0237e7f4f6955a6ea75cab51c0"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-125.json",
+      "bytes": 109672,
+      "sha256": "d4b319816d380ebcb38d4d65bca43322f325bf56dc3c823d247bb1a5ab47e1b1"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-126.json",
+      "bytes": 121939,
+      "sha256": "e5f0b258196d91eb4ce84d68aba3b59482ffe1c8f01f636fa02ee20039ea030b"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-127.json",
+      "bytes": 121471,
+      "sha256": "7f12bc2d7c9041f487a2bc64fe251cd2465fddffb3fa479b08bc0c55c8d03481"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-128.json",
+      "bytes": 136787,
+      "sha256": "41627245cb52e929e7d8c27c89ea80be450f156e9bce7eb9c53a568e00dab6bd"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-129.json",
+      "bytes": 124458,
+      "sha256": "48048178fc552678b08edc447509a1cd3cd1b01756dc1f5163e57e2ca269a714"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-13.json",
+      "bytes": 123280,
+      "sha256": "90e7f07b8c0d4b5d80386c4c9a9210a9e2625e4b5c4a0b92c65fa1d70e74305d"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-130.json",
+      "bytes": 117163,
+      "sha256": "aa195b77ede1447d68f4ccf1c087ce8059cc4b98fb1ee3399ff922099125f61e"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-131.json",
+      "bytes": 119758,
+      "sha256": "0ee8ccf8edccbfe9e466600f0579cdaf38db7713647b6816994e9c77dffc977f"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-132.json",
+      "bytes": 129504,
+      "sha256": "49cb0befc22ac5a3612a877c82fa4aa16009282682f96cf53b9a2d52c3130490"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-133.json",
+      "bytes": 127623,
+      "sha256": "2a4f215e85b0cf545433faa60305b0af1836bf21199259ac0bd7a6e74f21aa47"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-134.json",
+      "bytes": 125491,
+      "sha256": "a18696755e78cfa7ba20fe941fbd82ce1e8c4feaad41b174c8b4fc03a373d542"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-135.json",
+      "bytes": 118618,
+      "sha256": "5f3f80f5d2d31dbc99820ee3e7fbcd3ee9601884a95faa38db024905cd4f355a"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-136.json",
+      "bytes": 112645,
+      "sha256": "438ea0633c95eb2be0c67e7734c0541405501ac9909e10e182eded7b2bc199e6"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-137.json",
+      "bytes": 123387,
+      "sha256": "c0e021610cae621dc9e8745a35e5bc7899f4f3259d63e84307830aacba3f1476"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-138.json",
+      "bytes": 120212,
+      "sha256": "eb0ae3ce8f40fd89aa56941166ee1a4246261bd697789b6ad26542825116e99e"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-139.json",
+      "bytes": 117359,
+      "sha256": "c52ca18ee9004a1f56210631f02e00060fc0e99f7e92220c10fae1917e694c41"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-14.json",
+      "bytes": 124762,
+      "sha256": "005106dfb52673d722e325a32a1db8d110d557d8d900b83fef0fded24f7c305f"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-140.json",
+      "bytes": 130380,
+      "sha256": "6461d2d77f39846da5938770e2c31122fdf827d11295a9b76d0524d0270bf303"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-141.json",
+      "bytes": 130978,
+      "sha256": "cc6e7879fad2436300e14dfce398ed4ff69828f4f710ff796214ed5de06a9cd0"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-142.json",
+      "bytes": 118680,
+      "sha256": "20b76cbf07e86edfb968ff3fb6bc06c084e13f2f800cdcababb8c15e1753a172"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-143.json",
+      "bytes": 125208,
+      "sha256": "f281ea856b55b23ffc417c533c0f155c0d4692e388d62afa1013a71238869979"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-144.json",
+      "bytes": 129005,
+      "sha256": "a2548fc546aad2151fa06a0db0726dd9e753a52655d60bc7fa0e77304e9a3f1d"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-145.json",
+      "bytes": 121844,
+      "sha256": "0b0df3f2b5c055d68f5bb251451970c91aa7e599127bd8abfa567866e7bb5e95"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-146.json",
+      "bytes": 117209,
+      "sha256": "a63328d5ee96c5e18e44d9fb8e5464a4cd685317b95662dc6bdefa500048e5bb"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-147.json",
+      "bytes": 118611,
+      "sha256": "0e6e1d3f519f4ed4a06d53b877d569175b348270a781a58870f8b6fbfe23a6c5"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-148.json",
+      "bytes": 128512,
+      "sha256": "b5ea7b7da05157d3dc61692154ca32ad5ec45685bd152843219459fdc8b9cce5"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-149.json",
+      "bytes": 130306,
+      "sha256": "c8bcbbbf91a883ddbc15e6908b162b5552cb64f1c8390d8a164c062e8c66c3e6"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-15.json",
+      "bytes": 121970,
+      "sha256": "58d89582e603a9614d9745b43d08e25da45f93ec4f957b1690c1716ed55a43f4"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-150.json",
+      "bytes": 112796,
+      "sha256": "b175180cfead02869125510ee1ec868b3ee58a57d097a2e092b789c6f1ca1dc6"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-151.json",
+      "bytes": 127811,
+      "sha256": "c16b5e51eb228952903a7c091edc29299b26035a6cdec90830852f1ab4bc64d5"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-152.json",
+      "bytes": 120131,
+      "sha256": "6eea01f568cb6716f4ba70edfbba2b6db15b7db93589663e36e517a6fed6026f"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-153.json",
+      "bytes": 122670,
+      "sha256": "3b7725d0258912af3eb8f8ff70197ae400e6b0d51e13fe5447f18ed321df5aaa"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-154.json",
+      "bytes": 123540,
+      "sha256": "9820247ae33bbc4559bc93b23288b1b7696cc45443006195e53d4c5a95474365"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-155.json",
+      "bytes": 113625,
+      "sha256": "d8ce79d83f6f9cba44eea9c66d12a6973984fc1054a8f6b4d318b1568e2d2738"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-156.json",
+      "bytes": 115668,
+      "sha256": "7f9497f5e0edb28529880094f15a57c004ba2e81d15e52d5726c1ee1bc35894f"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-157.json",
+      "bytes": 115865,
+      "sha256": "24c678b7a61c12490b6226ffbd7f3392a44f150783c16b3dcd66a0cf6cf4dd02"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-158.json",
+      "bytes": 117719,
+      "sha256": "b5bcbd7b450fb9217da700c50bbf34c575ac1f90347f9ec674aae45e9d10c28f"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-159.json",
+      "bytes": 111633,
+      "sha256": "028899f25cfd561dfff35ad8276c4fda58d497f46ab3f10d064db2aac1c90556"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-16.json",
+      "bytes": 119690,
+      "sha256": "c810d65eec637279f53d760a9efc0ccdd0aff41875c764409cce4aea37ca4a25"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-160.json",
+      "bytes": 121442,
+      "sha256": "3b02cd90a6eb45fbd2c4da1801db1f7536cefe5bdc05e909edd184fe9bc61166"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-161.json",
+      "bytes": 129976,
+      "sha256": "a7edc53e5d97c429ed619442fa20ad697a4706c72cf0d3d352e6c00b1ca14f18"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-162.json",
+      "bytes": 112713,
+      "sha256": "cb006b09e480e703ee96a8922e07d75cdc817c87ef269c7b90cfd597428803d0"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-163.json",
+      "bytes": 120570,
+      "sha256": "d7f7a7131692a9b798e67b00036c31ee21e4710c29871c4bed4adc8652477a33"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-164.json",
+      "bytes": 119187,
+      "sha256": "cb01bb882275f763062d871451bcdcd7ae96e9ad3ed8105b6cfb7375ecc0edeb"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-165.json",
+      "bytes": 119214,
+      "sha256": "a4ccf1a12a2a370c38fb98922ba9ac869db83686f51f563fa36609ccacca9f96"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-166.json",
+      "bytes": 121573,
+      "sha256": "7449893407d5f1976ea8063986bf140e59e96003c7ce2540e8ec1dc94e162cb8"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-167.json",
+      "bytes": 124239,
+      "sha256": "726b74d88f54c72dc71b626355a3e9c2b5a638134b89fb9636533511326e4aee"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-168.json",
+      "bytes": 121156,
+      "sha256": "674a2300e16c634d69e46b8354188d9904532e7e9d54e0809adad2772f6f67e8"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-169.json",
+      "bytes": 118390,
+      "sha256": "f36ff0eb0b730d424636ff1f742e7f1989b4f539fb0635327dc63d76a9ba6e74"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-17.json",
+      "bytes": 131641,
+      "sha256": "a728c9059906f72b6582501020b5301b600967c6ca78ea85042f76d5e6fec8a5"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-170.json",
+      "bytes": 121948,
+      "sha256": "9a13a9467228fbf476a67a1997880d6590ba090d7f8d346fcd869046e034a5f1"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-171.json",
+      "bytes": 123065,
+      "sha256": "96b7dcecd7f9ceb7f320d4bd3eeb578c98d38c03c6d5db436e995b7bee98fc5a"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-172.json",
+      "bytes": 110460,
+      "sha256": "f002d80af3a84f6ca8b374f0cf45228425a3a0ac992e120a4fce2f937ef033da"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-173.json",
+      "bytes": 107774,
+      "sha256": "434a22ddd720c0276f85cc3115bd60b4ba016123fe37defd098001462d9050e1"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-174.json",
+      "bytes": 120294,
+      "sha256": "c8c4399a82c56a288f8c2c4e1a3ee78aa467811a7486ecd09686ccc9c82cbe47"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-175.json",
+      "bytes": 122006,
+      "sha256": "887487d112d89c18c0ba80fe2699e4da7be7d131de10074be9256e2b8885dbf2"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-176.json",
+      "bytes": 123126,
+      "sha256": "fb48fa426fe46bfaae41cebdeffc4243b09675ea96994c9d714e265447836e76"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-177.json",
+      "bytes": 121848,
+      "sha256": "c7fdb8c5416258a27e21f5ed2c3fd700eef53f4331d8f4035e472751b0d5ab9f"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-178.json",
+      "bytes": 121803,
+      "sha256": "da3508c69fcbe3e852f34445f750acefc4a73c88e5c15b43a5be3915fdac0d0b"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-179.json",
+      "bytes": 121943,
+      "sha256": "804373bc16e388c9b3ebb064d3b63aa9e6c7c62e8ae64911a04fbc00126e3152"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-18.json",
+      "bytes": 119749,
+      "sha256": "d94b7c343af67e25d68258e91537e8598e5b97c4065e643018ef94e623a84a30"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-180.json",
+      "bytes": 129215,
+      "sha256": "c409f0a108fd1b382919737602b5a8bb0cc5e70e1ab35d3d247cd46b0197ccba"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-181.json",
+      "bytes": 125454,
+      "sha256": "5f5b9f64a5a660dcd91c8e365592bb859002460e1cc1349c6dcfccbe6716db24"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-182.json",
+      "bytes": 119225,
+      "sha256": "f2bd4c2a7fb911accdb4d669a9e3f89587fca0c7853f9e8d69c9c7808472e6d5"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-183.json",
+      "bytes": 128638,
+      "sha256": "ce70518692e5cacd30082f2ba4c2b05df2b0a483dfb995b7ba2d4f633575d2c3"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-184.json",
+      "bytes": 130171,
+      "sha256": "e22552db4b9044884f940b4d161b1f2119aee8f47abf8609b8914a632f281850"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-185.json",
+      "bytes": 115002,
+      "sha256": "3a92f864df93e763ef7c342128289696887faef3c053a7d5d255dc5b4054a199"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-186.json",
+      "bytes": 120665,
+      "sha256": "c206fcb24647e1cca71bff3757a044ece007d7ec6305506004e77a02ae30816d"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-187.json",
+      "bytes": 113152,
+      "sha256": "ba52eac2c31f767b4f482e50721883d1f5ffa5b26657653763957277b2148ed6"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-188.json",
+      "bytes": 132027,
+      "sha256": "8dd8ca3c9c27f6422ba3e975890a22d4e242b8af07240233178432b110f6ca81"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-189.json",
+      "bytes": 120336,
+      "sha256": "e20a5289328ab8291c8b4869c08d07f835f3e01bc14fc17c073d1769d904fd79"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-19.json",
+      "bytes": 121037,
+      "sha256": "21e4a87ff7cfc471facb9b7d4ad2e60a4ba337b3baa6a20bb772d64f9501a3ab"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-190.json",
+      "bytes": 147839,
+      "sha256": "104e7778bf9c7f8167903bdc32ffe1341b9724a22481fb76a707eaf7015d56a7"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-191.json",
+      "bytes": 119495,
+      "sha256": "699c913d743e9826ef9fb80f8149abe10e48c711b63d1f86569f9ba792f90666"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-192.json",
+      "bytes": 128981,
+      "sha256": "6a982d9c001a8f0ba329025b89b13a917f13c7b2245a5f557299dc060652e853"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-193.json",
+      "bytes": 116517,
+      "sha256": "8ce19dee191443cb2ba9bef06f9307f75bf8d76b3d1ae52ef150a41a4ec05131"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-194.json",
+      "bytes": 121928,
+      "sha256": "8c4cc6a31567f447e531783d9afe23cef7ffe24dc0b9584e86614f97e4ea7cef"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-195.json",
+      "bytes": 120971,
+      "sha256": "a827f00bc6ed620fe3d149a1ef20a117950134772ae2c99392235349e62e6cfe"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-196.json",
+      "bytes": 106575,
+      "sha256": "2cdf68b9c9f95d71a7c627c30691cdacc7a1ef5b534330465de0656c4d936ff2"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-197.json",
+      "bytes": 127248,
+      "sha256": "406e1eab71d9ecc513f0114c80994ff9a975b56fca6ea22e3dc1390dbe3603c4"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-198.json",
+      "bytes": 116292,
+      "sha256": "ae28ba9d7206cba0026c8ff6ed0954f3f6a5fc2a9b02f020fb1f95026b4b0761"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-199.json",
+      "bytes": 120715,
+      "sha256": "2a8ad71dbe6c8fcd514f8982022e8d8553699906a76aa1138ec87050a9dd7db6"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-2.json",
+      "bytes": 118387,
+      "sha256": "da409fe0e4126cade097c96b2c61b4f50b767b015b0ea679d736cb13268e8066"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-20.json",
+      "bytes": 129466,
+      "sha256": "3f1044e867a128d9c86559212d870a655436488bb245a3547d2c2ac8e9118761"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-200.json",
+      "bytes": 123484,
+      "sha256": "567508f5c41e0665109810b272191b0bae87a626b428b000e8aa1fea5e870edb"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-201.json",
+      "bytes": 129704,
+      "sha256": "3efcbf2963aa5860b711e4e1add86013e0853d824ee13478fab59d77de80c572"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-202.json",
+      "bytes": 128263,
+      "sha256": "6f1c2354729e8a2eca44ba9beea66368499aecb210bdd5ddbbfe6e61d9a94878"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-203.json",
+      "bytes": 122401,
+      "sha256": "e8e9cfe96a5390d0667bbd7f1cab2aae4d1c923925aeef03edc5cca37a816f80"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-204.json",
+      "bytes": 122323,
+      "sha256": "fbb202637dab7ecc0378d10063e840f5c81af2ce38b8b7afd3c7db5e9ea9e76f"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-205.json",
+      "bytes": 121199,
+      "sha256": "416dde3e0d3ae69c4877429f3afb361e675e07c049d77ecbe179fe5b76e1d0b3"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-206.json",
+      "bytes": 112638,
+      "sha256": "40108df2e884df258e3d9c1b319d2d65e832da81c10e17391366f09ad9178ae0"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-207.json",
+      "bytes": 121471,
+      "sha256": "2b134390fa3d420e9e624b7ace4b6c5e63ddb45bd1b31882b6d7f79ddfa092ec"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-208.json",
+      "bytes": 116270,
+      "sha256": "8aecd7e8d9cfe64f5d6221c78a6959b9e4b6b12099b619cb544c54d726ef41f6"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-209.json",
+      "bytes": 131950,
+      "sha256": "ecd064771658b1fe12f7667bd814492843c97cb63633a10fa713467e3c4585cb"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-21.json",
+      "bytes": 125478,
+      "sha256": "63dd42caba8228f0fcc2fbabfad40a628b10077df71c1c680106970f7dd187eb"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-210.json",
+      "bytes": 109796,
+      "sha256": "5c4d8a7560200748d0ab2d7c913b5e78af5f665d15bc987fe297af9807f7afdd"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-211.json",
+      "bytes": 125832,
+      "sha256": "b438a64fe9986c6912643fa6b7880be645ae359299b067c2f536f39d47a34e70"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-212.json",
+      "bytes": 134558,
+      "sha256": "ef585ec18f4186613a1332cc3cc7d745adc7eee8f7e073fac3d0b22f23f29df4"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-213.json",
+      "bytes": 128188,
+      "sha256": "4c8e67284336fb01680fffcfae666e90cc5dd4f2c43b48bee90d4c3fb7f25e65"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-214.json",
+      "bytes": 117070,
+      "sha256": "125ee6b5786c00c8fc7679c620447b20b24d845787872aa1c78b96437e1f0b1d"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-215.json",
+      "bytes": 128693,
+      "sha256": "6e03a8deadfa8e7d906fcb829728ea05829ad5d26e61790ad63bb8d293f33b76"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-216.json",
+      "bytes": 127253,
+      "sha256": "f4d986f18fa0bf66713133be8bf4203404c6acc21681e4a8fed754c840581028"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-217.json",
+      "bytes": 122230,
+      "sha256": "4836b5ee6e04cca94650c1556656c7ca8bef7d25a030095422e30549c65be0d5"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-218.json",
+      "bytes": 131840,
+      "sha256": "891dc48a09522ee33e102cf613002d09c0417674c97a2ff2eda25f255459c403"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-219.json",
+      "bytes": 121727,
+      "sha256": "a0664b765430d7cdaefed4abb85d3cabef49f2443558125da460d90173ffaf42"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-22.json",
+      "bytes": 120103,
+      "sha256": "63c24094fa4d1e4e0921d7217bd09fe89210fe4f2440270b1daca2352e78aca0"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-220.json",
+      "bytes": 129634,
+      "sha256": "1598761d65ec563ca78ae787a7afec42bc8ec73e8bb4ff62e918c9834e9f8d45"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-221.json",
+      "bytes": 105283,
+      "sha256": "f1e2b2b8c182ed3c5fc35a57d2cda372884721f2d8c1388ea4cbe217152b33bb"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-222.json",
+      "bytes": 112719,
+      "sha256": "58a4dcdcaaaa16e0372a942340d6019cf19c0b438c278b236de41ffc3be0b156"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-223.json",
+      "bytes": 126322,
+      "sha256": "8f99380b17fe3dd6f6dd80cde0d7a47d0d40d46258b0a01e3e1a1a367ba6e9f3"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-224.json",
+      "bytes": 126953,
+      "sha256": "6a8378a9b219a06bf173deeadef7ed46bbb41e29f10b50c6cce8177b80eb18a7"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-225.json",
+      "bytes": 121093,
+      "sha256": "54a94e3b5a386c72347fb3a323b1f1b8671dffcba1ae3703d0f5f99a93065532"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-226.json",
+      "bytes": 116162,
+      "sha256": "ab7a929b79589ac177c59e7e34da1970f774f360fd5bbc8760e0cddec5f68cab"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-227.json",
+      "bytes": 127840,
+      "sha256": "cbd3e4a4cc1f3f65bf4d061a75b1c9c978eb30413e793f3004b82615cdee9740"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-228.json",
+      "bytes": 110713,
+      "sha256": "260ca218d81711771f6b5484fea7f14cb1c6b6a41ffb5c301a317abbac5f8309"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-229.json",
+      "bytes": 123226,
+      "sha256": "8d2534f7150416155ba8acee9fd1a4bf8b0cb5865bb82d1ca9e9f49fc0606ed9"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-23.json",
+      "bytes": 123457,
+      "sha256": "3a64998c6d3420181207dc6f209fa1581d4eb748e3017f4d5ff0dcb309a105f8"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-230.json",
+      "bytes": 134103,
+      "sha256": "57aa676b4da5759f38dad4390f13e7084bbd9f160aec9412905b31bef957f44f"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-231.json",
+      "bytes": 115886,
+      "sha256": "cf434a1a35422afae3d5684b89b223c919e66f1dca2ad34ff42e276f919cb453"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-232.json",
+      "bytes": 114225,
+      "sha256": "cd19c63366ef15ed756e820703e760e7567f7fb7fee108534db891b2114dc794"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-233.json",
+      "bytes": 123656,
+      "sha256": "889ec2465d41ec51f2772fb950ddb79a77361c575267663fbc1540fee042c13e"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-234.json",
+      "bytes": 126890,
+      "sha256": "cfb9a1b5733e0a49bce47fcc1fa3e1ecb5e01011745111ee9b8fba76531649e3"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-235.json",
+      "bytes": 109292,
+      "sha256": "5542d47cb5ed64fbd9eedd03147b0330d58af97c97c39eeca679454c8d1f818c"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-236.json",
+      "bytes": 127977,
+      "sha256": "51d8241cafba6fc50ab434568bb4f468d0387d92b5660052f4594920874cbbdb"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-237.json",
+      "bytes": 126115,
+      "sha256": "a7c47dc735f6eddeea20383b0afc4465c3f0e3740f58d9f9971cc52958faa64b"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-238.json",
+      "bytes": 119636,
+      "sha256": "72930a8d9066c27ee0da62440c1399a125b7356c20d04e9288d1254dcfc24dd2"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-239.json",
+      "bytes": 113610,
+      "sha256": "359b6363268e1e3fb2a139ad3ee81e646fb07a79d35bd68a1bf42e9f52ce2ce2"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-24.json",
+      "bytes": 125271,
+      "sha256": "ac5e43f2a4bab77923292e92983f6703fa1bac1534393be3f3f88256a14c26fb"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-240.json",
+      "bytes": 119508,
+      "sha256": "3857191bad13806b7b10da75cc8cc0af6da66a058632425ba66bb1278302f473"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-241.json",
+      "bytes": 114765,
+      "sha256": "4378fcbb51c57cec918088089247e9660703d1f2f2357946ee2e405bf431e946"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-242.json",
+      "bytes": 119168,
+      "sha256": "d929c13aca9b0f28b2890c1b913c99409947d89ad6c340376e6b4df4cac7d966"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-243.json",
+      "bytes": 127519,
+      "sha256": "ed987beb471433d9653d0b61f07946521729a0d64019282cac7d47d17f22b2f0"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-244.json",
+      "bytes": 127044,
+      "sha256": "f240e188797a7c03438f74eb6aaccfa485b447fe591535d2937fdea6a6f53039"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-245.json",
+      "bytes": 121319,
+      "sha256": "d9e1a2bf5d7d6e9465d1b449a58bec9ae56dd2f3f95431d135bdf451b3a87f15"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-246.json",
+      "bytes": 119049,
+      "sha256": "4a1184f43f2d0b9f07c6f12ce49b1c54d05eea37ea55b39a8061ebb3da5a0d10"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-247.json",
+      "bytes": 127229,
+      "sha256": "b1738d6c6d479f6d4307406de8303ea078bc64d0472b07dc2c425426effdfa90"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-248.json",
+      "bytes": 112296,
+      "sha256": "a2008f7e595c29207106bd5ab0f0826ac7b67b9f8674c9787f7def487906bd40"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-249.json",
+      "bytes": 124392,
+      "sha256": "b27c3d186bed53933f796e0769a9efcee2bc9679af036e01ec02937870d1a6a1"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-25.json",
+      "bytes": 129586,
+      "sha256": "fa72285820755a2cb1ed9b824dd8c44e48f80d0fd84cd04434ccb494026f8ca5"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-250.json",
+      "bytes": 136442,
+      "sha256": "88038c32ea3ce308129c5bfe52a26545d02b5769df420ac0fb0003302e3eb577"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-251.json",
+      "bytes": 132219,
+      "sha256": "98471b4d81c9665ebc60f2aa066a6dfffb08bb3d81d0501e978297c6f7196f91"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-252.json",
+      "bytes": 127469,
+      "sha256": "8c849c0484c86a494c93284faa7a17933134c92f22193797d59051525192ecce"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-253.json",
+      "bytes": 116170,
+      "sha256": "337927b74eac8a47692a71d0cd6cd140306a69683d16a944af7b0db3f214e445"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-254.json",
+      "bytes": 111483,
+      "sha256": "436d1d13cb2255e4cc04e7dcedccd0dc057b03f4a72b74a09161665c1983dd5c"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-255.json",
+      "bytes": 126669,
+      "sha256": "19ceb3bbe0ce6d4f940193646cb5ae824eddef3753a131ad52fe26078ff268e0"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-26.json",
+      "bytes": 125021,
+      "sha256": "f3be1dcccdffeda42ae784bea5da232f0e71c569cdad234029d2f0c81680f0ba"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-27.json",
+      "bytes": 120356,
+      "sha256": "a6e9dfa50a4335d1a16b3e0ec1eaab8367ed0c3e7758b59003cd20e65541bcd4"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-28.json",
+      "bytes": 122623,
+      "sha256": "efcc4198865ae3620d69a806eeef6bfc56d43a71fbfb101f562c90a356f74f14"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-29.json",
+      "bytes": 116317,
+      "sha256": "686a776a692cf0ad7f8e9809b2e3f19da6eb43ae592048ab316828339b83061a"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-3.json",
+      "bytes": 117679,
+      "sha256": "584fcd2a972fad648b3bd274fad9087eb7b9525fe21154cb8193f183fbbb353b"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-30.json",
+      "bytes": 119959,
+      "sha256": "f1f59a111b5552526bfc7f80563b7eb0b1bc1dac88007400dbbf3d698008e0b5"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-31.json",
+      "bytes": 121789,
+      "sha256": "f14169708a53b30af01320c8ee57c0be5266c70ef022fd0680622f8978180e0e"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-32.json",
+      "bytes": 123070,
+      "sha256": "595745d5432ef141522937c6c6045e49a356775e8f68027acd359ab25bf8b362"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-33.json",
+      "bytes": 139809,
+      "sha256": "12fddc75e83e1d2581ca9cf25f2dbd4dfeb2c6067195e2f4b07e7c62c0e3a48b"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-34.json",
+      "bytes": 126320,
+      "sha256": "9b6cf9ae5478a2c02b00b5863fb48f968d1c4072c46af9de2eacf111c9d1010a"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-35.json",
+      "bytes": 128475,
+      "sha256": "1a32de8031e2bed3fdc998d1437e62e08edf6832cf49c435c7ee0b7d58de64b1"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-36.json",
+      "bytes": 130214,
+      "sha256": "27062e4b26a0e150f269154b62413e7caa3ae082422ecb4ebadcf6dcc6d39b24"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-37.json",
+      "bytes": 112642,
+      "sha256": "30819903625824dc9c7c27fee57b3e6bd5790e916b9b29c9af20b0cf1026bdda"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-38.json",
+      "bytes": 116339,
+      "sha256": "909d1e5802e180681a90758e17a73c564ea9c48c1f9a8d9f2280a10f21b2f65b"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-39.json",
+      "bytes": 127736,
+      "sha256": "13944833775b9c35f907fc79ee812258c793928830a89f0522bc1565e20099ab"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-4.json",
+      "bytes": 124288,
+      "sha256": "bfb621f130f79050d232c09fbcc79e4fd0099f70e3b95b2f29e50f8dd8cabd5f"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-40.json",
+      "bytes": 116433,
+      "sha256": "5d778714cf8dc4892329ddcc65cf1a922f4461c1f5e52c7d419c6b76a5dbed5f"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-41.json",
+      "bytes": 122302,
+      "sha256": "cbb8d1c3a8724179ffbc3dd6e506093a19e9d81a21d1fa5f762c920ff803e05e"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-42.json",
+      "bytes": 127397,
+      "sha256": "c61e69893d7339571a02249384c6b99256cc44d7be128f9331cfd5c3f8dbf54e"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-43.json",
+      "bytes": 130660,
+      "sha256": "6250bc85020db7489bbe15251e9db3ef00b408cee2e5f32423ea1676f37ca4ee"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-44.json",
+      "bytes": 121863,
+      "sha256": "562df5c0b7fce2140b42369bf56c1c460df33b6fb3286ce75b32fb9a71092d31"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-45.json",
+      "bytes": 109377,
+      "sha256": "2e72b6c0cc7d3a99381c574e50863d894c12d39832eddbfc858441dc2e8c22c5"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-46.json",
+      "bytes": 120641,
+      "sha256": "a831d0136d44fd939cb2be241db2819fe779d1971fe8cae5d1c457012488025f"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-47.json",
+      "bytes": 131362,
+      "sha256": "5c7596b5d3b6b1baa3796385e3dd4f1d096dbe1ef95b4113b756abee4daeb93f"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-48.json",
+      "bytes": 132587,
+      "sha256": "ff5d82b4cc6fd39ecc46bdc837b2a9c514670d873c34cdb9d3f38aa0b4f69224"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-49.json",
+      "bytes": 117451,
+      "sha256": "bf2b637bac629e50c4f8396fa3b20b541c5862161b790922da4b965fafe1d371"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-5.json",
+      "bytes": 123992,
+      "sha256": "d5f2e3a060cd502a6a85dff587a3cad4d3fa19fe2caa7944d020643ea0f87f76"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-50.json",
+      "bytes": 127535,
+      "sha256": "af2abe26557b6133dd26574979e327734bfe133fc03b5bb5b6d365136e23f3b8"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-51.json",
+      "bytes": 122935,
+      "sha256": "07fc27d11b853f18c216c089b96398a45fc9720fdc3d05aecf8197efb2760949"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-52.json",
+      "bytes": 116103,
+      "sha256": "be59a6f3d884a4ad405020dc89ffdd4a03c849af91d29cc2bc8882129ccaff61"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-53.json",
+      "bytes": 110092,
+      "sha256": "3d086a5bfcf1a4b138d7cf9d20af4a0ca1566d5e4ab09f364d1a4e6ea71f16c7"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-54.json",
+      "bytes": 114440,
+      "sha256": "363b25bf7dfa899ef566f0489454f1d3a17f4a4a7193481613b1fefc238ca9b3"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-55.json",
+      "bytes": 111751,
+      "sha256": "529bb03bc2e3d0074aa5455e5e2ec22489111237714262f09adceb4356c302db"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-56.json",
+      "bytes": 108700,
+      "sha256": "bd3ddd03e0839f53097eb2d97ba0bf656faae271d0c86dba9f969c88311085bb"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-57.json",
+      "bytes": 107079,
+      "sha256": "ffdd2b4bfd7db840cf40618528730ac91d142493f3ae9fdfaf04ac64626f1648"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-58.json",
+      "bytes": 122968,
+      "sha256": "b550aa67ba127fa1c3d80d5b9cf560e90744b957b014f70a6801db00f73dc028"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-59.json",
+      "bytes": 126054,
+      "sha256": "2ebeadac22703b8fc4a532e4738f56530443f8f029b7d9081a427661ce917de3"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-6.json",
+      "bytes": 129057,
+      "sha256": "3990a24813d897c1ba065092e124b7112ee8e6dbf8ca6872dfc2b8ec114a0e5e"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-60.json",
+      "bytes": 118686,
+      "sha256": "5673cdb0cedfd8c18b9ba3736276a9c128a80da555a10f85bcf834d4c0b125fc"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-61.json",
+      "bytes": 119780,
+      "sha256": "cc2c799f6b918d072ebdbf1b9e2a9d80726707d6ea7695c803a50b5db912f7e9"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-62.json",
+      "bytes": 125853,
+      "sha256": "96fd3b8cec8277c9ce35f3f061c437e42c97a351de5e6264ece030506973f537"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-63.json",
+      "bytes": 119521,
+      "sha256": "721cc03e8e254bbae2ba0187e8e15e8018efdff7a37ed0734fa9639d998b6cd8"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-64.json",
+      "bytes": 115611,
+      "sha256": "ea557e3bb9c0752bfaf789a0fc8cd491a0b6cf97c8ccdefdbb782a42810617c5"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-65.json",
+      "bytes": 122404,
+      "sha256": "bf129b8b20b054f5a22f8d85a4b3a8f3c9a77cc9de5587c88a9d660aa79cb680"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-66.json",
+      "bytes": 124479,
+      "sha256": "8aea1e443db9e863ab6331e93f2c5e0291dcb76fbf150c7717ddec48297a97bf"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-67.json",
+      "bytes": 135757,
+      "sha256": "0352fc90af5f0a0a56735a7ec47a64521a78901a1d3b03c6314825f920755a10"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-68.json",
+      "bytes": 119806,
+      "sha256": "290c6d2595f2639d897e72fd06f41f45690efeaabf9b0fa4e966287267abf4d7"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-69.json",
+      "bytes": 114439,
+      "sha256": "d2d3f439d014ab613459688e6cea5b54a2c70c29491afc20ba40e4dd3558bba9"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-7.json",
+      "bytes": 114515,
+      "sha256": "79e5cd6d76da5c6959fbc593dba074333ae60e6715815a484be3bb180c40ec25"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-70.json",
+      "bytes": 115671,
+      "sha256": "2394ecad6b055669bbfd4a4bef6c0a89182c7a33d80ae18a0a13fb87d2edcc7a"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-71.json",
+      "bytes": 134744,
+      "sha256": "81efe363a78512b43dfe779238bf9ab895e1915f166b5f91a798cc14083eac2a"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-72.json",
+      "bytes": 118828,
+      "sha256": "3c66064823dc2665f30795ae34d4dd09a36c36c3925db0b1b8e315d317474524"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-73.json",
+      "bytes": 122325,
+      "sha256": "c865acfbde9484e7620edf3574124c0c0c2f3a4b1366113aedf2fdf97fd785bd"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-74.json",
+      "bytes": 133196,
+      "sha256": "8896aa0985395985eb99cd4592ec260a6b2452936d6e43158ad66e22487e4885"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-75.json",
+      "bytes": 119144,
+      "sha256": "7e909c75f95251b236d8af9f75b24ca0b4955e71a6d75a703c144f859df4cc80"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-76.json",
+      "bytes": 121620,
+      "sha256": "7442aaab3b35e7dc030f73ba3cf98bc0ce8e21f30b051268bec0e68f098d20dd"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-77.json",
+      "bytes": 110575,
+      "sha256": "46a51a8aec507ed893034a8cdb89ae0cd3ca30e5a7b7e3636f5435eec0941369"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-78.json",
+      "bytes": 104721,
+      "sha256": "d1733527353f929d833366b28ce1035f9f8459461ee2fe6084e2e07b9c30ccd0"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-79.json",
+      "bytes": 119588,
+      "sha256": "ef8c87fd7c79ce70c671ad1d64bce64cbc7053c35e6561033cd29097784ad044"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-8.json",
+      "bytes": 121106,
+      "sha256": "dc1b7889fdccb383a7e8e3862894756334e646e53be31d81937ede0a464a6079"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-80.json",
+      "bytes": 109063,
+      "sha256": "d57e08ba1364e7477cad1de4d55295dd275f5df3b222a67e0c3e0508c2190f96"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-81.json",
+      "bytes": 121704,
+      "sha256": "0ccc1c86f588986b1faef680b5ed56ac6aa6a0cee1408e68eb15c66eec8c0863"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-82.json",
+      "bytes": 123517,
+      "sha256": "0959754eb6cbcea53ed6fbe1fea258589f384c80ec5d1905fbf36dbe8f5c956e"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-83.json",
+      "bytes": 120156,
+      "sha256": "23fee7f94ceec6f818df8af3c426912cc2f8179775d2a58323e8a549ab91a998"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-84.json",
+      "bytes": 121657,
+      "sha256": "4f3eb2746763ca252821cead38a1bc87381485cde8694f6e2a3e398dbabdfec9"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-85.json",
+      "bytes": 135849,
+      "sha256": "7c1b33ce2c16ff35921892ccd71f648d3e66dcff07d64853677e10b7861e236f"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-86.json",
+      "bytes": 127636,
+      "sha256": "e2b51ffbfe00a9aecf1151ab8fa0df1789e70bb9793dca696eeebf98ea6d0140"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-87.json",
+      "bytes": 116476,
+      "sha256": "362d302c73c744ce4b0881a3f11ef8b7d2ca894f7942a788106b6e1d065f65a0"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-88.json",
+      "bytes": 122918,
+      "sha256": "aedcf538da2a4ca528997e6be14f633d0ce02f61a14badca087d6d0178e07c24"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-89.json",
+      "bytes": 128225,
+      "sha256": "32d649ddec65accb29be9f0da6254e892060d5deebccf788ba8332281b5d788e"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-9.json",
+      "bytes": 127300,
+      "sha256": "eeee4078a22e0db44caba790dc010bc64fd6172350fd81d7159f8d231443aaa7"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-90.json",
+      "bytes": 124586,
+      "sha256": "d9dc92cb3d19e1bb1f2d281c9845f884603f4d0d6315ff236ce2ddeb02c3bc03"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-91.json",
+      "bytes": 124812,
+      "sha256": "b71b3a8c091680797caa084c423dde0a833184845b4aab427027a56c7ab272a2"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-92.json",
+      "bytes": 118294,
+      "sha256": "00fe27b01ee68a97cd90e5c0b3ee3adcfc5efce96d705faffd2424eaf1cb759a"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-93.json",
+      "bytes": 122243,
+      "sha256": "16a5b5dc1f324bbea4cd391194aac3c63068594f913da9642f4dac81df22370f"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-94.json",
+      "bytes": 120606,
+      "sha256": "64b0fb7ca6c6969691a34d0b9ba2093cede826578106db0f59add2f97a8e77d7"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-95.json",
+      "bytes": 118021,
+      "sha256": "8b9d0f0b939e721973a07b7c483e3184b6c16c7c764a25ca0e436b2b8131cceb"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-96.json",
+      "bytes": 120611,
+      "sha256": "25469d7507de842db93842130e367e5e9cd05890575515f4f25e185d27f2bc88"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-97.json",
+      "bytes": 122600,
+      "sha256": "58bd13169d6912e3d8bbebc6248df80c232503531fcfc334d27acc8880a73477"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-98.json",
+      "bytes": 120138,
+      "sha256": "50e331057b3b4018a7900e06d30e03d68cf9bd49a197ee63a9ba6c6e15eb808e"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-99.json",
+      "bytes": 115041,
+      "sha256": "9f61ec94379b4ad4b73b7a4d4756e60f7f7e272bf724f9e3e2680c7a4df1b37b"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/catalogue-v4/ac68127f2946c4803173e177718fad8082cc6f2a005b44da5b2f8fcbe4a24927.bin",
+      "bytes": 86538,
+      "sha256": "ac68127f2946c4803173e177718fad8082cc6f2a005b44da5b2f8fcbe4a24927"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/01cb4b02572fcbd6992138ae5726a298d5e8fb37044780a419f5f8d043f0858a.bin",
+      "bytes": 50828,
+      "sha256": "01cb4b02572fcbd6992138ae5726a298d5e8fb37044780a419f5f8d043f0858a"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/0382e8ad790ab52022835f8050cf370c85618f0772d86d6daf0188ae750934fe.bin",
+      "bytes": 96723,
+      "sha256": "0382e8ad790ab52022835f8050cf370c85618f0772d86d6daf0188ae750934fe"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/075b4f846886b77cf862a6487e06283d9978dbcb6394a3937125b4ffb0e5c76f.bin",
+      "bytes": 78126,
+      "sha256": "075b4f846886b77cf862a6487e06283d9978dbcb6394a3937125b4ffb0e5c76f"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/08b514b4e2e8f8a4c31d1f2e88ba037d3aca5edd6703e4ba260ffb4ce6a8ae92.bin",
+      "bytes": 99183,
+      "sha256": "08b514b4e2e8f8a4c31d1f2e88ba037d3aca5edd6703e4ba260ffb4ce6a8ae92"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/0c195c2012f77cb1bee969eaaffde49e54ff6d502c1a2a475e18a9cb296ee8c8.bin",
+      "bytes": 91113,
+      "sha256": "0c195c2012f77cb1bee969eaaffde49e54ff6d502c1a2a475e18a9cb296ee8c8"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/1458e784b413b373681e36c9cfe956aab127ce98de1238d4e7442685d1f907a4.bin",
+      "bytes": 99407,
+      "sha256": "1458e784b413b373681e36c9cfe956aab127ce98de1238d4e7442685d1f907a4"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/1d566e8e0290469926f257fd0cefeeb22757a829f65500d116f7382bafd52e38.bin",
+      "bytes": 75746,
+      "sha256": "1d566e8e0290469926f257fd0cefeeb22757a829f65500d116f7382bafd52e38"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/21baf91ab120f68feddcdf221c81e28773139c4f170e32eae28932e6a9c5f5e4.bin",
+      "bytes": 81368,
+      "sha256": "21baf91ab120f68feddcdf221c81e28773139c4f170e32eae28932e6a9c5f5e4"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/22be7ee2eb8f367eb74281c83a20c621791f5f0a3da3141833ed898b8b40d291.bin",
+      "bytes": 74640,
+      "sha256": "22be7ee2eb8f367eb74281c83a20c621791f5f0a3da3141833ed898b8b40d291"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/2789bc00498927d6a7fb32af62eb4f2f31c73570e7e86e046a06041c4083ab4d.bin",
+      "bytes": 79298,
+      "sha256": "2789bc00498927d6a7fb32af62eb4f2f31c73570e7e86e046a06041c4083ab4d"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/2842f637b0156e538d00bdd3eb9b373e7d53c0e4ea1080894bda75fb8c311618.bin",
+      "bytes": 72699,
+      "sha256": "2842f637b0156e538d00bdd3eb9b373e7d53c0e4ea1080894bda75fb8c311618"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/296f4cd2c3198aeadf3ee9361f3f07dec0b53105396bedfe3a5c7dffbfa952f2.bin",
+      "bytes": 64306,
+      "sha256": "296f4cd2c3198aeadf3ee9361f3f07dec0b53105396bedfe3a5c7dffbfa952f2"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/410310ac6ca62537efa25f71903cebac48743ae18b4b9f56da5fcc6e785e327b.bin",
+      "bytes": 81199,
+      "sha256": "410310ac6ca62537efa25f71903cebac48743ae18b4b9f56da5fcc6e785e327b"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/4337219e1cab8d3f0d8359ee7fbb90b069d85b788ad627e1c713f73d1700872a.bin",
+      "bytes": 73555,
+      "sha256": "4337219e1cab8d3f0d8359ee7fbb90b069d85b788ad627e1c713f73d1700872a"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/50c9b5511c34a57aa805427e5e7a1b6952587ecd0263cbe31a6a8906f24bed41.bin",
+      "bytes": 100681,
+      "sha256": "50c9b5511c34a57aa805427e5e7a1b6952587ecd0263cbe31a6a8906f24bed41"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/53c085d28fd0b28baa8317c2791d5401a5ec0d32bac4e37235970004d600db14.bin",
+      "bytes": 72300,
+      "sha256": "53c085d28fd0b28baa8317c2791d5401a5ec0d32bac4e37235970004d600db14"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/5740fe826733b4c420768bd7e6396bb9bfa5343a8832adbf34c754106c4c1d43.bin",
+      "bytes": 92035,
+      "sha256": "5740fe826733b4c420768bd7e6396bb9bfa5343a8832adbf34c754106c4c1d43"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/57d9f0a41d6abe1c50ad284615c43931766b30a66eb1fa823fa08ee5a3c28c25.bin",
+      "bytes": 98383,
+      "sha256": "57d9f0a41d6abe1c50ad284615c43931766b30a66eb1fa823fa08ee5a3c28c25"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/5cadd95d94724b53f9a499fa5157282f951b8e7cdd528b851417bbee0df58067.bin",
+      "bytes": 94069,
+      "sha256": "5cadd95d94724b53f9a499fa5157282f951b8e7cdd528b851417bbee0df58067"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/683d9ddf8fa2c48ad9e46b4c727cdf4168d672a5bfb089cb8da69fe0ddfcb39c.bin",
+      "bytes": 48712,
+      "sha256": "683d9ddf8fa2c48ad9e46b4c727cdf4168d672a5bfb089cb8da69fe0ddfcb39c"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/720b48414bca1f5f777b5cbccb5c67f7856eaba299a987d0acb7a4e8c900b0f8.bin",
+      "bytes": 85624,
+      "sha256": "720b48414bca1f5f777b5cbccb5c67f7856eaba299a987d0acb7a4e8c900b0f8"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/7c8042f633ec98a6cf4db5e18b525630c2a993165b39b9c3e39b654afc5659f1.bin",
+      "bytes": 11584,
+      "sha256": "7c8042f633ec98a6cf4db5e18b525630c2a993165b39b9c3e39b654afc5659f1"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/898d85ee39db221f9f2c7d17248835563b1bad0d9f908d678dbb0980a98b16bd.bin",
+      "bytes": 68323,
+      "sha256": "898d85ee39db221f9f2c7d17248835563b1bad0d9f908d678dbb0980a98b16bd"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/92d6a8edd2591b5ad6df063e16f85b0e8fb61c651bab1ee84012803387307254.bin",
+      "bytes": 81225,
+      "sha256": "92d6a8edd2591b5ad6df063e16f85b0e8fb61c651bab1ee84012803387307254"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/a0018fbd49b7f4f3338c58e35ef5e21031b9c7b102e25bc1c53a4323750f9d0b.bin",
+      "bytes": 94343,
+      "sha256": "a0018fbd49b7f4f3338c58e35ef5e21031b9c7b102e25bc1c53a4323750f9d0b"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/aba7d211591a2ec41b2a2261102bde993635de6ad5871f94b945255bbbccf29a.bin",
+      "bytes": 87982,
+      "sha256": "aba7d211591a2ec41b2a2261102bde993635de6ad5871f94b945255bbbccf29a"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/b2c694c0be95d0b38bf56bab172b95d4b4be2743952226673c2b2a6b604fc8bf.bin",
+      "bytes": 69158,
+      "sha256": "b2c694c0be95d0b38bf56bab172b95d4b4be2743952226673c2b2a6b604fc8bf"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/b5ca93117b9a16bb379cbcf74557e2f917c8ac5225da66988a95bf0d42ed6b14.bin",
+      "bytes": 77615,
+      "sha256": "b5ca93117b9a16bb379cbcf74557e2f917c8ac5225da66988a95bf0d42ed6b14"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/d1f54e5ed6f84931d3e38e310bf70e70d3d268a0ee797b76e2f5513540e43235.bin",
+      "bytes": 73270,
+      "sha256": "d1f54e5ed6f84931d3e38e310bf70e70d3d268a0ee797b76e2f5513540e43235"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/d38d480204a5474f4c81152984d3578223a18312d95f54bf2e05e617efacfefb.bin",
+      "bytes": 69919,
+      "sha256": "d38d480204a5474f4c81152984d3578223a18312d95f54bf2e05e617efacfefb"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/e2334edc4247ba8c10c2b4d1ccb208b93826a27b303e06ab57c78878867715e7.bin",
+      "bytes": 75938,
+      "sha256": "e2334edc4247ba8c10c2b4d1ccb208b93826a27b303e06ab57c78878867715e7"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/f35fbe7341f24e4fe0c329ec5b7f9217ce3da35bea25de8c076de11f8c70ed54.bin",
+      "bytes": 89681,
+      "sha256": "f35fbe7341f24e4fe0c329ec5b7f9217ce3da35bea25de8c076de11f8c70ed54"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/f6312809c591e97cfd6aa25aa231d02a54b0515aa1241a515868c5f6a7639a0d.bin",
+      "bytes": 80453,
+      "sha256": "f6312809c591e97cfd6aa25aa231d02a54b0515aa1241a515868c5f6a7639a0d"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/fc7331f0767258dd2b215a9d79b1b6918ff3023cb5366e17a969bc12189a80cf.bin",
+      "bytes": 72910,
+      "sha256": "fc7331f0767258dd2b215a9d79b1b6918ff3023cb5366e17a969bc12189a80cf"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/delta-v4/fc7f83a4e6a19757fbf7c56cb0987b834abf997155622fdfea2bf313330fc410.bin",
+      "bytes": 48595,
+      "sha256": "fc7f83a4e6a19757fbf7c56cb0987b834abf997155622fdfea2bf313330fc410"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/manifest-v2.json",
+      "bytes": 57577,
+      "sha256": "23846f67b86c43bcd3b5b2e8b36fcf93ef19c63f2ac28ce982e989b3a13557e9"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-000.json",
+      "bytes": 360777,
+      "sha256": "dcb309e0a34e82e993ee6543826edc5c62b36d012c7cd76e3613f7af59de7b34"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-001.json",
+      "bytes": 347805,
+      "sha256": "177679f9247f8fc6af5cbee94d6f11a326e940401c700fdbe1226d744cb40aad"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-002.json",
+      "bytes": 351714,
+      "sha256": "3e9e8125a98457f9ff2b45f29f14c410f2da0fc6270af4daa4f91964a105b0eb"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-003.json",
+      "bytes": 353677,
+      "sha256": "88197d41949d9453d0bbf1d969360ea3c37dce56cb3b7966ad7854086c00d725"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-004.json",
+      "bytes": 356851,
+      "sha256": "480cf67858563ec46c70d5328d4dcbe2a44cbe7ca839215b06c9a23e5294cf8b"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-005.json",
+      "bytes": 352625,
+      "sha256": "a7f2e5a9805eb11256ed80da3d21a03547ba5a48c2fcaeccfc2b145233fad06c"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-006.json",
+      "bytes": 370978,
+      "sha256": "665976ea43b1c4e5cead40c73c2e26ca43d7ec2dfc4200ea936710d37e3f4200"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-007.json",
+      "bytes": 343735,
+      "sha256": "66ae1ee9d1eb70c9f6561e98360de81345a3ca34a98bf059c224918e88231c08"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-008.json",
+      "bytes": 331157,
+      "sha256": "982863842d26174f589cf8ca6250c355f6495c68ed1f254655d71e5ac1ea16cf"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-009.json",
+      "bytes": 372534,
+      "sha256": "307af3121b0d6795fa8f7ca8860712d41f3dbdd023bb2acbf28cbe408448e14f"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-010.json",
+      "bytes": 355085,
+      "sha256": "16a4bf992d021020e9366fc975ba3f0a53f0ff33daaba93a3f95667b51f6f90b"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-011.json",
+      "bytes": 339100,
+      "sha256": "f58bae3c54e168c498d5c011fe5233f27b0666782e18379ee15e992b70625ab7"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-012.json",
+      "bytes": 368510,
+      "sha256": "060977a0655b845b51d9c477a44e20cd105860cc36b774921171cb48cda2f8fd"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-013.json",
+      "bytes": 354099,
+      "sha256": "448053a098622bcd2e9907d8a5043f0127aee51621347391ffc652f0d6ce8ade"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-014.json",
+      "bytes": 373884,
+      "sha256": "82ed85c07e548f304940feef7ebce89f5746ab5baaa149ab89c0adc75170df9d"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-015.json",
+      "bytes": 357981,
+      "sha256": "2970ea4a6d75e31f7ffc89cbf50ccd50d49219937a745b3cda1dfcb12c2c1925"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-016.json",
+      "bytes": 362731,
+      "sha256": "94d4161fd191f58d2c4a404b1680d6184221be27766223c73aa2f800c80145f2"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-017.json",
+      "bytes": 368110,
+      "sha256": "a31c701cc4f3cbd8e78bbaf6c6b077422f81ca88418788f1936840e7aa0fb003"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-018.json",
+      "bytes": 362206,
+      "sha256": "b88ff913245cabb26796dccf43c29b40fb5412ce25e002130b3b70ad9c5a5f20"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-019.json",
+      "bytes": 344144,
+      "sha256": "4320e5a90e9b08042339a9b76f834751e3896f905f2c4654c82b474bbac13821"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-020.json",
+      "bytes": 347288,
+      "sha256": "2e5e84004c5d7c5117b9b80ccb36e53fe41363b126afbd4714762728c1e3b500"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-021.json",
+      "bytes": 362262,
+      "sha256": "b666f9335d31de81887c164375829f41988e810d3fcc4927f7dd94a4b069c204"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-022.json",
+      "bytes": 350635,
+      "sha256": "f8422a89bdf6d68ada70b2a93f3f89d23391b76421c0fb8f0b5324b8234991ea"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-023.json",
+      "bytes": 359286,
+      "sha256": "e64f8d3abce4269f5f98789f71bafce0515fc329d3fe6ff299438800d07be0e6"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-024.json",
+      "bytes": 356055,
+      "sha256": "a7ae84279b74b62ca12b8f44a685ae165d2d9eb3696f6641c512f26fdca2755d"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-025.json",
+      "bytes": 352849,
+      "sha256": "c0ade0ff5d22d979f1e7e23773654e31f63e8ba6346062f8007b42c83e22a76a"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-026.json",
+      "bytes": 349628,
+      "sha256": "0269715df90b716436ca39e44f3fe93afcaf499752b5cd82ca25652a28887440"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-027.json",
+      "bytes": 354831,
+      "sha256": "cd586441cffb0e0ab72389f3d33939d70d3b918b8d862868aa61dd2b703cc383"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-028.json",
+      "bytes": 352787,
+      "sha256": "6c28aa2354b1f24ba64b509e8d7cb7bd526e328b2c669a2846b0cf4db29aae1a"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-029.json",
+      "bytes": 337850,
+      "sha256": "85e7134ca4e5950df67791f62c7680006e9a4510f1634703cbb2d5bc6a6bb6e5"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-030.json",
+      "bytes": 335411,
+      "sha256": "7e1709ec92afede0e007e58bc90fbd52b9d59259ffa371db71f6dfca9941adcb"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-031.json",
+      "bytes": 339517,
+      "sha256": "a9b5d61cf1cd1f39969aef32de472a7c8134879c64dc7bee737c43c57adbec57"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-032.json",
+      "bytes": 351419,
+      "sha256": "9983ebc6fd953454157d99368bf12c760b8207725be3042b64bf1c67ce76b4b7"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-033.json",
+      "bytes": 384725,
+      "sha256": "1a129213826e99a12b291e1e8239817bd0fb1771d15b57f5f17c3779b3ce21ab"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-034.json",
+      "bytes": 354536,
+      "sha256": "727a5df6129a258d6c13a3d52247d518fe3ce0c14428d1a137b296d11476859f"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-035.json",
+      "bytes": 355969,
+      "sha256": "0b889f032c1bb35774968aaffb4201ff53579c341ea12be89f831656856c7411"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-036.json",
+      "bytes": 368174,
+      "sha256": "c067ad28cb0d86645be05535b0d0db9ecef3214ef4bcbba72b880170acbb10eb"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-037.json",
+      "bytes": 343091,
+      "sha256": "9ceae971c2af8013d3a0dc8500fb3dbcaca0af3f51a39264129eae8ed72ca35f"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-038.json",
+      "bytes": 339520,
+      "sha256": "6c2535164250bda903f86d3bf1a74762e190593124288a7c90960bc8015a5079"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-039.json",
+      "bytes": 352378,
+      "sha256": "c864d9d857d94ba5a8237f7eb3c6d986ddfaeb6d3251e7935be78b9810c0b6cd"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-040.json",
+      "bytes": 350251,
+      "sha256": "c439422a0b51ec209eeffebe4951532a022977ea6ec4549741e1dc39c950877a"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-041.json",
+      "bytes": 353646,
+      "sha256": "93563255ea3986dd832a765c40155aa355b6bb66648bbbd450602efe3429696a"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-042.json",
+      "bytes": 368005,
+      "sha256": "f908cb01f453e20e3788e3bff5105c04c76c67835d8dbdaa1fd7a4c2347a9389"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-043.json",
+      "bytes": 378479,
+      "sha256": "d06cf1c92839a43ea657afa87952ff76ef3b13096c863184bd20bd8ca6164b02"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-044.json",
+      "bytes": 338983,
+      "sha256": "a4139c56c353826aa8004783755977253006d60319fc8d0bad07bfe5cf18c691"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-045.json",
+      "bytes": 340919,
+      "sha256": "d7fa07654deac76985a36f9a1c70cb4cb8c304ec6cb3d0b237e2c62202effe75"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-046.json",
+      "bytes": 343817,
+      "sha256": "cea289ca8e0b72539bca6be4180da84b22e712d7b17f963819f62907228bdd79"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-047.json",
+      "bytes": 369247,
+      "sha256": "e8d1a92d5d6aa86272fe559298219c4e9d067908c32460a30991c7531bc2fd83"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-048.json",
+      "bytes": 360761,
+      "sha256": "747d6af97f12c526a37781416df6d841c6ca249fe8f87a59ea0bd07cd794831f"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-049.json",
+      "bytes": 345599,
+      "sha256": "4e1559e5ed8258d25e8b6150e78f21f8a4358b0c39cfe441a20747ab1adb3f51"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-050.json",
+      "bytes": 355193,
+      "sha256": "d7fbe927276d9b55d1575ecb0479c35d1dde211f0402f4e75dc95b0ee5277059"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-051.json",
+      "bytes": 374368,
+      "sha256": "f692653d19367b97dd2bfdede7ecb38c0c3ba8bbc34b127b483a83d54dd2ea2b"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-052.json",
+      "bytes": 374354,
+      "sha256": "e08c50b62df76815d17d1af5cb914a31a8d96322e534a09da17fae2378a5ab5f"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-053.json",
+      "bytes": 340251,
+      "sha256": "ddb5182041462121cf1846bfac3c349802b19f66614ce84b7ff4be1b805cfd6b"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-054.json",
+      "bytes": 347713,
+      "sha256": "5baef9206ebfe3f026535194a5300212b4854b1e7f055b46ddbd5244b2291f85"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-055.json",
+      "bytes": 358901,
+      "sha256": "ae1d08c87758470565821fc4295c3deb2f635dbf8023c8b60dd262e9192b251b"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-056.json",
+      "bytes": 356104,
+      "sha256": "2a67c4c85e580368a2d29f508048973b126f843117b9b97b75f4918aeaaa1994"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-057.json",
+      "bytes": 344981,
+      "sha256": "6c3d61563a324188a4f9b7b23ca5cab82a5c2c3ed3ec8f2ffa8cc33e054b51f3"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-058.json",
+      "bytes": 367326,
+      "sha256": "c419167d253654183f6393bd2468613880fed73725b9b37870b1208c02419704"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-059.json",
+      "bytes": 359818,
+      "sha256": "5aefc3601c83be641ed2702809a3d242356bedce5d1b98a7591f61954dd1e8cc"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-060.json",
+      "bytes": 334432,
+      "sha256": "ce31a0124b98f977073ddaa839251892b4612297834dfa2d0c0bad67c3c71725"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-061.json",
+      "bytes": 355338,
+      "sha256": "d34d407c79070442a54b16f4283817b69f86fb190e8330e63229577fc2ba9b7e"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-062.json",
+      "bytes": 366039,
+      "sha256": "538aaf51da0429a4e0bcec8a9fe53b9d11d48246b4a69683d960034daadd388f"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-063.json",
+      "bytes": 372738,
+      "sha256": "ec89cfb4059c0079fd0426b8fccc4f7efbe37b5cc146c165ea1e42d8f02521aa"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-064.json",
+      "bytes": 347931,
+      "sha256": "a3deaeb4ccdfbb0cb4633726003d8ed2db885692a1a4020d619fe75f1e2d2dca"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-065.json",
+      "bytes": 341908,
+      "sha256": "697acb1efbcf57eca01f46d827baaf79fd5ff00a86c8a71c9b4f7ae47a8f2622"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-066.json",
+      "bytes": 348692,
+      "sha256": "2facb8e44b72be6a9b2c2d50cd8e202e9026640f92f227597a88b871865b9d51"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-067.json",
+      "bytes": 351356,
+      "sha256": "c0046121c7d80e194fb73a310715c9510827e2e39d767e553c6048aa0ef6ab0c"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-068.json",
+      "bytes": 337154,
+      "sha256": "c9ccfc9be9a5aee8bd2a6f2442d553a0c1cde2e8ef37eef1064202c279bbfebe"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-069.json",
+      "bytes": 344450,
+      "sha256": "d0d276180ef91393dbae6d8e81c730e05c148707123dcaa040b2f129a5edaadf"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-070.json",
+      "bytes": 359763,
+      "sha256": "10b8db5110cff81a7f8dec71afffdfa5c461a7e588df1d97fd171aa6987530b9"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-071.json",
+      "bytes": 354687,
+      "sha256": "c9bc2976b1f145fd373458f0cadf0badd741ae5289cb53005f062df9e5e567ec"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-072.json",
+      "bytes": 352807,
+      "sha256": "a543d4ce47a08c0b9c2d5bca9e440490336100e7f4831cb189be7d2620ae47a9"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-073.json",
+      "bytes": 369055,
+      "sha256": "b99798d4e1bd6e5c77709fee172d25eb1b99f8b7f6aed45ef234c1ce692b84c5"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-074.json",
+      "bytes": 369044,
+      "sha256": "30432991e4edc25c172d06c7259f805ed260212b39d8bffcd6e7acb970b4bf2e"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-075.json",
+      "bytes": 344552,
+      "sha256": "33739f8650f4bd6adad5c8f6b9ae29da1700472d6ded1ff9a05fdd41f19101e8"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-076.json",
+      "bytes": 363784,
+      "sha256": "f2ff28233991d5939a24f14e79217dc714d1fe079489aeaa0043939f6e3e84f2"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-077.json",
+      "bytes": 349541,
+      "sha256": "03704ab2c2921033190210758eff1ae1ce3591545a655532f6d265c4728e9048"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-078.json",
+      "bytes": 354210,
+      "sha256": "44fd7f7d08ee99d4866f53bf32b122a1ddf029700b98767d34f09c50b467995c"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-079.json",
+      "bytes": 349468,
+      "sha256": "147d094f33f859c3dc565b9c34acd658469fe743a20088514e95a52cd4673f32"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-080.json",
+      "bytes": 347143,
+      "sha256": "19d3d2134a30d69afa70163ced8ab4e6fb0e9f06af349ddeb7263e98bc8d5cff"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-081.json",
+      "bytes": 358628,
+      "sha256": "ff3ef7346ad200c0e5f98e7fcc7cedf7a1b5c429553383387ae4e49eb97a7461"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-082.json",
+      "bytes": 343387,
+      "sha256": "c3cfda1483d751d858936d2c67e688926d9951a3c300648834e2f5829750af5f"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-083.json",
+      "bytes": 346841,
+      "sha256": "08acff8f736751cd4cd271ed2bf9336f1f6c34212493b5dc3a4a377cbe21b73a"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-084.json",
+      "bytes": 364662,
+      "sha256": "b414fd52e5148fea4e8fdef1ad27edfcc3c491ec0fa1d0ac1fa08ad35a199e50"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-085.json",
+      "bytes": 369454,
+      "sha256": "0c8baa6abbb55cc92fd08e2e0a3c85fa15b407cf1e79295ac94e58f46028a1f7"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-086.json",
+      "bytes": 364021,
+      "sha256": "b5ab828d35b9022f13261f62e439cf8615ea301d75048f57a2e7668af81944a0"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-087.json",
+      "bytes": 359609,
+      "sha256": "ca49641b698494920aae9480a71fed0546be34cff1620dfaae8fafff38f03c38"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-088.json",
+      "bytes": 336688,
+      "sha256": "6fe55c4866045b52d2eff66d4e34b8cfe198b773c38b5fbf4b3fa38fe3285c3e"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-089.json",
+      "bytes": 357319,
+      "sha256": "d7392f845c91487a4cf5923ba23904a5bb771116a45a9f51d1f204786cdecf81"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-090.json",
+      "bytes": 365198,
+      "sha256": "66843f175f3b2d2d778ad66c032b24064f557564b8c3f1234726ec415b66c6d4"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-091.json",
+      "bytes": 356603,
+      "sha256": "a5c28de09aaaeef1dbb0d696de8d8d03010d11526b6996e862e43f2c64a5c1ea"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-092.json",
+      "bytes": 370527,
+      "sha256": "f66e109f08b19ca5ac6ac6b901b517085b164af78580386588f4fdbc7dc63ce4"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-093.json",
+      "bytes": 333893,
+      "sha256": "c0c23072f31fc9910c0784fd364776720be445387cc273235e2a551761e557fb"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-094.json",
+      "bytes": 334154,
+      "sha256": "856b9bb8ade1d29336b455bf4cf49f4c299193a73211bbc2c696925c55297efc"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-095.json",
+      "bytes": 342582,
+      "sha256": "a7f0dece7cdeb2fb897500b99f7491eb6b995b3c6176dd0c56e2c81e9cf4c233"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-096.json",
+      "bytes": 361025,
+      "sha256": "8a3b8c3f95fef763108fc2b2f79375621416a65ca93d3a798ff952f55157f81a"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-097.json",
+      "bytes": 341040,
+      "sha256": "ad4f9bc87a2871c37521176a3e99a270c53dd075539870e1a7fd20adb2e85a42"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-098.json",
+      "bytes": 329318,
+      "sha256": "e00ae66c58ed3b529f1b4b2485295aedb9d5deae52f4373ebbf2b0ff2eb40080"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-099.json",
+      "bytes": 360573,
+      "sha256": "033252bad0a717e7f10668093924a609342e43e4e0f59795e0906124d419809b"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-100.json",
+      "bytes": 337733,
+      "sha256": "c8cc838a552a26ff5f38c40f073534c2fd368ee647db3a73e4fb7f3f42ae0a1d"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-101.json",
+      "bytes": 365640,
+      "sha256": "9212d6ad9515b7f19cd2e6be3922343a810599a5ca80e1df9499b0a411465253"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-102.json",
+      "bytes": 374153,
+      "sha256": "c04570eb841251578b13ce2ca56a15b83fddc58c908b387214382b87a38f9cbb"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-103.json",
+      "bytes": 323811,
+      "sha256": "7fa482bfc0cf67f96a27e7c51335f3708250416679a266191fb546a757dc60e8"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-104.json",
+      "bytes": 350389,
+      "sha256": "5ddebfce628bdb35bd1f590c555ece3a3c3ec7875ce8d82cd8d86206281ea30c"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-105.json",
+      "bytes": 356985,
+      "sha256": "a7beeb4afc99aa0bcef8ad0063b869fd000d8e314e9f858964c8c681049cccc9"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-106.json",
+      "bytes": 358390,
+      "sha256": "da329a1838c68318db8bbe99ec6f5029e0c31baf71beef0b748a0bf330886f98"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-107.json",
+      "bytes": 338139,
+      "sha256": "a20e6799e9f780d037fdd2623813c8683972e350856ebd884323e0ae948380b6"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-108.json",
+      "bytes": 354751,
+      "sha256": "5809585b798275c026c5a165dd3a40f27cb9d01664dedad2f7c61d57c598ca51"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-109.json",
+      "bytes": 358959,
+      "sha256": "6d178daad8f857ba99ec8fc9e245c0f0f98e0d687f1ce63494f74f1d274dd555"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-110.json",
+      "bytes": 341138,
+      "sha256": "b036dbc0182c8d16a8840ba2e6e6205c1d5990b62426acd2b18305a2b07b795b"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-111.json",
+      "bytes": 340108,
+      "sha256": "83a2c55190c497b61482d3aa3fb5385480cf500757e7b365051afc84e8bf658c"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-112.json",
+      "bytes": 353828,
+      "sha256": "e9df6edd797e07ba0bcb7c18362305d180a8d615a529f8854de860777206936e"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-113.json",
+      "bytes": 359082,
+      "sha256": "5fe8407735584129a67649c48a74a5942db873b1a7f92f328f714f7750543798"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-114.json",
+      "bytes": 343016,
+      "sha256": "325420e26684c495b0852700c52d000b50290bd91aebfded6831db55e43cea3f"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-115.json",
+      "bytes": 349455,
+      "sha256": "b4c37f256728598d2100bfc91e53867bcfb55c522c93150071586ed04554ccaf"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-116.json",
+      "bytes": 344072,
+      "sha256": "2f57fbabd08b053b18caaeea4553b4e51a95494a9551bdf1f1fa8265e975c08e"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-117.json",
+      "bytes": 340649,
+      "sha256": "43541a953185056040e5525d18479b431dfdfbc86bdc510b5493f8fa7329f889"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-118.json",
+      "bytes": 348922,
+      "sha256": "8adbeed48a56d349f5e6c0f4bfffb61ebab427455dfccd80f6bc015ed2cbf12f"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-119.json",
+      "bytes": 358179,
+      "sha256": "e0d52ab59eb370fa034c0d747c42cbcec7237e9cef19c5cf57adf81676dcd4ef"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-120.json",
+      "bytes": 346800,
+      "sha256": "084c5d230b04db861f325cc2d3af4f7a2c6b4456f582ff04cbfca37d5b726a6a"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-121.json",
+      "bytes": 342998,
+      "sha256": "f1431e85a84f20b3e713078029e1e463d1d2172731e7dd9e84ddd1b9678a9ab5"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-122.json",
+      "bytes": 348349,
+      "sha256": "727a08f12dcb2928a330505786cb1b22d6eb396ce98066a533a4269c55689e7d"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-123.json",
+      "bytes": 371284,
+      "sha256": "3e4401537541db5be5a5d7b357687b4348d85c5a9d03f9691c423d8f58e70063"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-124.json",
+      "bytes": 345666,
+      "sha256": "82f022b9a3874f37603811f47a097a9141de9b5304163c2e531b378206d4acb6"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-125.json",
+      "bytes": 338443,
+      "sha256": "4a8866fab026c351552ebf0c4f7480936d50e4aa19cae7137c293ce8f85de914"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-126.json",
+      "bytes": 341976,
+      "sha256": "c02a24a51b382a08124e8f6586808bc53504278436b90187a47f138d05d96d2a"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-127.json",
+      "bytes": 350406,
+      "sha256": "3f38ef23ca6ba933f37b59c9cab6f870dfe3b1f83ca158f7cb4066617e4f978c"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/manifest.json",
+      "bytes": 55060,
+      "sha256": "2ef468b0443d76996e31fb910a904a3e05cb677d695715cfc325ad46c8a8bf3f"
+    },
+    {
+      "file": "vocab/js/canonical-example-components-data.js",
+      "bytes": 31146,
+      "sha256": "4b3cb4b67ae7cbbd924a6c8974ad2ebe700ac92e6a2c8bbe9f20df109403ac31"
+    },
+    {
+      "file": "vocab/js/canonical-example-repairs-data.js",
+      "bytes": 188597,
+      "sha256": "9407df7dfc2266fcf456ac32ad601f3d1413b805be85c1b97747471b05705b3d"
+    },
+    {
+      "file": "vocab/js/chinese-related-common.js",
+      "bytes": 1141750,
+      "sha256": "39fe6598ccdc1196e775d5042ed3d9eb21939398b52540352fbe053576d8e349"
+    },
+    {
+      "file": "vocab/js/dictionary-example-corrections-data.js",
+      "bytes": 51617,
+      "sha256": "7260b2ec64f0dc8a720a077869752ca69248566dc489bbb879a4805f088e2177"
+    },
+    {
+      "file": "vocab/js/dictionary-examples-additive-codec.js",
+      "bytes": 9937,
+      "sha256": "0fbf5e97a06e9b351a83ad93020188001c2be00f27b0033726979686aaf72e71"
+    },
+    {
+      "file": "vocab/js/dictionary-examples-release-v4.js",
+      "bytes": 1331,
+      "sha256": "1cfd29c288e4be0b872bffe0612d9eb01c0db23008acae68b028b038e3c23361"
+    },
+    {
+      "file": "vocab/js/dictionary-examples.js",
+      "bytes": 14234,
+      "sha256": "c6e3c22c0915780e61dcd5f842da3e9e6df61e763b574c230914e5759fdd37c6"
+    },
+    {
+      "file": "vocab/js/everyday-lookup-data.js",
+      "bytes": 509828,
+      "sha256": "f5167a14401d3660cbb000378cf174961df479310b2bf34c6328d113c45f53c1"
+    },
+    {
+      "file": "vocab/js/reviewed-senses-data.js",
+      "bytes": 239782,
+      "sha256": "440c505c2efeca56be122086d9434fb377ecdd9ea4630cbe64411b24248a72a9"
+    },
+    {
+      "file": "vocab/js/search-experience-data.js",
+      "bytes": 36421,
+      "sha256": "34bf5d8ea7d53ae05f9779cf46319e943e7138356fa587fe78f0e3696827f5aa"
+    },
+    {
+      "file": "vocab/js/selected-common-sense-data.js",
+      "bytes": 9027,
+      "sha256": "f00620e156420b6adac27a1f3879880fe2ff070d5a3001850c49171647a886a4"
+    },
+    {
+      "file": "vocab/js/selected-legacy-examples-data.js",
+      "bytes": 70401,
+      "sha256": "4ce7df26fec115d3d5b0c80549dadc3b7680cad14b2debe9e2682a988d25b503"
+    }
+  ]
+}

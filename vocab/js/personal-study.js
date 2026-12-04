@@ -1,4 +1,5 @@
 import { buildDueQueue, buildStudySummary } from "./study.js?v=77";
+import { scopedPrivateMeaningViews } from './query-scoped-collection.js?v=126';
 
 const RATINGS = new Set(["again", "hard", "good", "easy"]);
 const FIELDS = ["schemaVersion", "entryId", "level", "dueAt", "reviewCount", "lapseCount", "lastRating", "history", "updatedAt", "revision"];
@@ -30,7 +31,7 @@ export function validatePersonalLearning(value) {
   return { revision: value.revision, reviews };
 }
 
-export function eligiblePersonalWords(entries) { return entries.filter((entry) => /\p{Script=Han}/u.test(entry.meaning || "")); }
+export function eligiblePersonalWords(entries) { return entries.filter((entry) => /\p{Script=Han}/u.test(entry.meaning || "") || scopedPrivateMeaningViews(entry).length > 0); }
 
 export function personalStudySummary(entries, reviews, now = new Date()) {
   const eligible = eligiblePersonalWords(entries);

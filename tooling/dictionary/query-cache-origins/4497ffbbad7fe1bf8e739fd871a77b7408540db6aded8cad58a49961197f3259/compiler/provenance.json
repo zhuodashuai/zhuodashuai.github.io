@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "kind": "exact-941-compiler-baseline-for-regression-only",
+  "sourceCommit": "cdaf5d4727fa0595c2a1c4549e7d45b29d124f03",
+  "sourceFile": "tooling/scripts/build-chinese-query-cache-reuse.mjs",
+  "bytes": 15290,
+  "sha256": "e31ede4299325786a38f4649f183970aaa161f4c9e4e11e20520fc671dbb1bfa",
+  "gitBlob": "3c26f8b5b2503de74ce583b470bd8de31a7798d5",
+  "scope": "Existing941 compiler semantics for finite regression comparison only; never an origin or current replay capability."
+}

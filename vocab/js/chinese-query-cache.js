@@ -1,4 +1,4 @@
-import { CHINESE_QUERY_CACHE_RELEASE } from './chinese-query-cache-release.js?v=125';
+import { CHINESE_QUERY_CACHE_RELEASE } from './chinese-query-cache-release.js?v=126';
 import { normalizeChineseQueryCacheQuery, chineseQueryCacheBucket } from './chinese-query-cache-format.js?v=118';
 
 // Build-authenticated complete public results, not another translation source.
@@ -9,6 +9,18 @@ const isHash = value => typeof value === 'string' && HASH.test(value);
 const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u;
 const TRANSPORT_MS = 2500, MEMORY_BYTES = 32 * 1024 * 1024;
 const MAX_COMPRESSED = 256 * 1024, MAX_UNCOMPRESSED = 4 * 1024 * 1024;
+const INDEX_ORIGIN_4497 = '4497ffbbad7fe1bf8e739fd871a77b7408540db6aded8cad58a49961197f3259';
+// Schema3 permits only the two independently authenticated historical packet
+// contexts. Old schema1/2 validation keeps its original separate contract.
+const SCHEMA3_SELECTION = [{ file: 'vocab/data/ecdict-core.json', sha256: 'eb430465c024ce3fd6c1ace668eb437135ed8b52ecffcacf8be05b49e070f5f6', bytes: 1963099, entries: 7502, license: 'MIT' }];
+const SCHEMA3_FIXED_ORIGINS = freeze([
+  { buildVersion: '941690147b97bfd319bda06acf260e0d2c68968f96d44e67d68c43926ef7e8b4', dictionaryVersion: 'cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644',
+    sourceManifestSha256: '2ef468b0443d76996e31fb910a904a3e05cb677d695715cfc325ad46c8a8bf3f', engineBinding: '81a773934d49ddc17a157e06e208026fc5760ea8389ab5b6ca897c542a5da28e',
+    releaseFileSha256: 'ac57572f62c413787165ba041a69e14ee517e19db854adea45cbe10ab64c80ef', selectionSources: SCHEMA3_SELECTION },
+  { buildVersion: INDEX_ORIGIN_4497, dictionaryVersion: 'cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644',
+    sourceManifestSha256: '2ef468b0443d76996e31fb910a904a3e05cb677d695715cfc325ad46c8a8bf3f', engineBinding: '906404e880562a13d1889876bc21951ef287aa8d0e7a4ec48713fe11f3e61a0d',
+    releaseFileSha256: '092706de267239d91d87275f747c69c6994447262e4ec5bde6db92fa65d8027b', selectionSources: SCHEMA3_SELECTION }
+]);
 let clients = new WeakMap(), generation = 0;
 const controllers = new Set();
 const invalid = () => Object.assign(new Error('中文查询缓存校验失败。'), { code: 'invalid_dictionary_data' });
@@ -54,14 +66,14 @@ function selectionSources(value) {
 function release() {
   if (releaseState) return releaseState;
   const value = CHINESE_QUERY_CACHE_RELEASE;
-  const v2 = value.schemaVersion === 2;
+  const v2 = value.schemaVersion === 2, v3 = value.schemaVersion === 3, withOrigins = v2 || v3;
   shape(value, ['schemaVersion', 'dictionaryVersion', 'sourceManifestSha256', 'engineBinding', 'buildVersion', 'members', 'buckets', 'selectionSources',
-    ...(v2 ? ['legacyOrigins', 'authorization'] : [])]);
-  if (![1, 2].includes(value.schemaVersion) || ![value.dictionaryVersion, value.sourceManifestSha256, value.engineBinding, value.buildVersion].every(isHash)) throw invalid();
+    ...(withOrigins ? ['legacyOrigins', 'authorization'] : [])]);
+  if (![1, 2, 3].includes(value.schemaVersion) || ![value.dictionaryVersion, value.sourceManifestSha256, value.engineBinding, value.buildVersion].every(isHash)) throw invalid();
   list(value.members, 50_000); list(value.buckets, 64);
   if (value.buckets.length !== 64) throw invalid();
   selectionSources(value.selectionSources);
-  if (v2) {
+  if (withOrigins) {
     list(value.legacyOrigins, 4); if (!value.legacyOrigins.length) throw invalid();
     const origins = new Set([value.buildVersion]);
     for (const origin of value.legacyOrigins) {
@@ -70,6 +82,7 @@ function release() {
         || origins.has(origin.buildVersion)) throw invalid();
       origins.add(origin.buildVersion); selectionSources(origin.selectionSources);
     }
+    if (v3 && stableJSON(value.legacyOrigins) !== stableJSON(SCHEMA3_FIXED_ORIGINS)) throw invalid();
     const proof = value.authorization;
     shape(proof, ['kind', 'currentSourceCompileBuildVersion', 'currentSourceCompileEngineBinding', 'currentSourceCompileReleaseSha256', 'fullSourceAndRelatedCheckLogSha256']);
     if (proof.kind !== 'complete-source-and-related-replay' || proof.currentSourceCompileEngineBinding !== value.engineBinding
@@ -79,21 +92,24 @@ function release() {
   const members = new Set(); let previousMember;
   for (const query of value.members) {
     if (typeof query !== 'string' || normalizeChineseQueryCacheQuery(query) !== query || members.has(query)
-      || v2 && previousMember !== undefined && previousMember >= query) throw invalid();
+      || withOrigins && previousMember !== undefined && previousMember >= query) throw invalid();
     members.add(query); previousMember = query;
   }
   value.buckets.forEach((entry, index) => {
-    descriptor(entry, value.buildVersion, true);
+    descriptor(entry, value.buildVersion, true, value);
     if (entry.bucket !== index) throw invalid();
   });
   releaseState = { value, members }; return releaseState;
 }
 function descriptor(value, buildVersion, bucket = false, trusted) {
-  shape(value, bucket ? ['bucket', 'file', 'sha256', 'bytes', 'uncompressedBytes']
-    : ['query', 'file', 'sha256', 'bytes', 'uncompressedBytes', 'total', ...(trusted?.schemaVersion === 2 ? ['packetSha256'] : [])]);
-  const namespaces = bucket || trusted?.schemaVersion !== 2 ? [buildVersion] : [buildVersion, ...trusted.legacyOrigins.map(origin => origin.buildVersion)];
+  const v3 = trusted?.schemaVersion === 3, withDigest = trusted?.schemaVersion === 2 || v3;
+  shape(value, bucket ? ['bucket', 'file', 'sha256', 'bytes', 'uncompressedBytes', ...(v3 ? ['indexOrigin', 'packetCatalogueSha256'] : [])]
+    : ['query', 'file', 'sha256', 'bytes', 'uncompressedBytes', 'total', ...(withDigest ? ['packetSha256'] : [])]);
+  if (bucket && v3 && (!['current', INDEX_ORIGIN_4497].includes(value.indexOrigin) || !isHash(value.packetCatalogueSha256))) throw invalid();
+  const namespaces = bucket ? [v3 && value.indexOrigin !== 'current' ? INDEX_ORIGIN_4497 : buildVersion]
+    : !withDigest ? [buildVersion] : [buildVersion, ...trusted.legacyOrigins.map(origin => origin.buildVersion)];
   if (!isHash(value.sha256) || !namespaces.some(namespace => value.file === `${namespace}/${value.sha256}.bin`)
-    || !bucket && trusted?.schemaVersion === 2 && !isHash(value.packetSha256)) throw invalid();
+    || !bucket && withDigest && !isHash(value.packetSha256)) throw invalid();
   integer(value.bytes, bucket ? 1024 * 1024 : MAX_COMPRESSED, 1);
   integer(value.uncompressedBytes, bucket ? 8 * 1024 * 1024 : MAX_UNCOMPRESSED, 1);
   if (bucket) integer(value.bucket, 63); else integer(value.total, 200_000);
@@ -102,9 +118,20 @@ function binding(payload, trusted, schemaVersion = 1) {
   if (payload.schemaVersion !== schemaVersion || payload.dictionaryVersion !== trusted.dictionaryVersion
     || payload.engineBinding !== trusted.engineBinding) throw invalid();
 }
-function parseBucket(payload, trusted, bucket, members) {
+function indexOrigin(trusted, desc) {
+  if (trusted.schemaVersion !== 3 || desc.indexOrigin === 'current') return trusted;
+  if (desc.indexOrigin !== INDEX_ORIGIN_4497) throw invalid();
+  const found = trusted.legacyOrigins.find(origin => origin.buildVersion === INDEX_ORIGIN_4497);
+  if (!found) throw invalid(); return found;
+}
+function logicalCatalogue(trusted, bucket, entries) {
+  return { kind: 'complete-current-bucket-v1', dictionaryVersion: trusted.dictionaryVersion,
+    sourceManifestSha256: trusted.sourceManifestSha256, engineBinding: trusted.engineBinding, selectionSources: trusted.selectionSources,
+    bucket, entries: [...entries.values()].map(entry => [entry.query, entry.total, entry.packetSha256]) };
+}
+function parseBucket(payload, trusted, bucket, members, desc) {
   shape(payload, ['schemaVersion', 'dictionaryVersion', 'engineBinding', 'bucket', 'entries']);
-  binding(payload, trusted, trusted.schemaVersion);
+  binding(payload, indexOrigin(trusted, desc), trusted.schemaVersion === 3 ? 2 : trusted.schemaVersion);
   if (payload.bucket !== bucket) throw invalid();
   list(payload.entries, 50_000);
   const entries = new Map(); let previous;
@@ -112,11 +139,14 @@ function parseBucket(payload, trusted, bucket, members) {
     descriptor(entry, trusted.buildVersion, false, trusted);
     if (typeof entry.query !== 'string' || normalizeChineseQueryCacheQuery(entry.query) !== entry.query || !members.has(entry.query)
       || chineseQueryCacheBucket(entry.query) !== bucket || entries.has(entry.query)
-      || trusted.schemaVersion === 2 && previous !== undefined && previous >= entry.query) throw invalid();
+      || (trusted.schemaVersion === 2 || trusted.schemaVersion === 3) && previous !== undefined && previous >= entry.query) throw invalid();
     entries.set(entry.query, entry); previous = entry.query;
   }
   // Membership is exact, not an optimistic hint that may conceal a missing row.
   for (const query of members) if (chineseQueryCacheBucket(query) === bucket && !entries.has(query)) throw invalid();
+  if (trusted.schemaVersion === 3) return digest(new TextEncoder().encode(stableJSON(logicalCatalogue(trusted, bucket, entries)))).then(hash => {
+    if (hash !== desc.packetCatalogueSha256) throw invalid(); return entries;
+  });
   return entries;
 }
 function lexical(value) {
@@ -198,7 +228,7 @@ async function digest(bytes) {
 }
 function packetOrigin(trusted, desc) {
   if (desc.file === `${trusted.buildVersion}/${desc.sha256}.bin`) return trusted;
-  const found = trusted.schemaVersion === 2 && trusted.legacyOrigins.find(origin => desc.file === `${origin.buildVersion}/${desc.sha256}.bin`);
+  const found = (trusted.schemaVersion === 2 || trusted.schemaVersion === 3) && trusted.legacyOrigins.find(origin => desc.file === `${origin.buildVersion}/${desc.sha256}.bin`);
   if (!found) throw invalid(); return found;
 }
 async function parseBundle(payload, trusted, bucket, entries, desc) {
@@ -212,7 +242,7 @@ async function parseBundle(payload, trusted, bucket, entries, desc) {
       || entry.file !== desc.file || entry.sha256 !== desc.sha256 || entry.bytes !== desc.bytes
       || entry.uncompressedBytes !== desc.uncompressedBytes) throw invalid();
     const parsed = parsePacket(packet, query, entry.total);
-    if (trusted.schemaVersion === 2 && await digest(new TextEncoder().encode(stableJSON(packet))) !== entry.packetSha256) throw invalid();
+    if ((trusted.schemaVersion === 2 || trusted.schemaVersion === 3) && await digest(new TextEncoder().encode(stableJSON(packet))) !== entry.packetSha256) throw invalid();
     packets.set(query, parsed); previous = query;
   }
   for (const [query, entry] of entries) if (entry.file === desc.file && !packets.has(query)) throw invalid();
@@ -320,14 +350,23 @@ export async function readChineseQueryPacket(input, { manifest, engineBinding, f
   const client = clientFor(fetchImpl), current = generation;
   const prefix = `${manifest.integritySha256}:${engineBinding}:${trusted.value.buildVersion}:`;
   const bucket = chineseQueryCacheBucket(query), desc = trusted.value.buckets[bucket];
+  let requestPrefix = prefix;
+  if (trusted.value.schemaVersion === 3) {
+    const owner = indexOrigin(trusted.value, desc);
+    const grant = { bucket, indexOrigin: desc.indexOrigin, packetCatalogueSha256: desc.packetCatalogueSha256,
+      indexContext: { buildVersion: owner.buildVersion, dictionaryVersion: owner.dictionaryVersion, sourceManifestSha256: owner.sourceManifestSha256,
+        engineBinding: owner.engineBinding, releaseFileSha256: owner.releaseFileSha256 ?? 'current', selectionSources: owner.selectionSources },
+      authorization: trusted.value.authorization };
+    requestPrefix += `schema3:${stableJSON(grant)}:`;
+  }
   const operation = (async () => {
-    const entries = await shared(client, `${prefix}bucket:${desc.sha256}`, desc, fetchImpl,
-      payload => parseBucket(payload, trusted.value, bucket, trusted.members));
+    const entries = await shared(client, `${requestPrefix}bucket:${desc.sha256}`, desc, fetchImpl,
+      payload => parseBucket(payload, trusted.value, bucket, trusted.members, desc));
     if (generation !== current) throw stopped();
     const packet = entries.get(query); if (!packet) throw invalid();
     const origin = packetOrigin(trusted.value, packet);
     const originKey = [origin.buildVersion, origin.dictionaryVersion, origin.sourceManifestSha256, origin.engineBinding, origin.releaseFileSha256 ?? 'current'].join(':');
-    const bundle = await shared(client, `${prefix}bundle:${bucket}:${originKey}:${packet.sha256}`, packet, fetchImpl,
+    const bundle = await shared(client, `${requestPrefix}bundle:${bucket}:${originKey}:${packet.sha256}`, packet, fetchImpl,
       payload => parseBundle(payload, trusted.value, bucket, entries, packet));
     if (generation !== current) throw stopped();
     const value = bundle.get(query); if (!value) throw invalid(); return value;

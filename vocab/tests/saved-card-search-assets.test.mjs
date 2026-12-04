@@ -1,3 +1,4 @@
+import {readPublished125Asset} from '../../tooling/tests/helpers/published125-raw.mjs';
 import {restoreSearchRelease125AssetIfCurrent} from '../../tooling/tests/helpers/search-release-125-shell.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +9,7 @@ import {fingerprintChineseQueryEngine} from '../../tooling/scripts/build-chinese
 import {loadHistorical941Kernel} from '../../tooling/tests/helpers/historical-query-kernel-941.mjs';
 import {SAVED_CARD_SEARCH_URLS,restoreSavedCardSearchShell,restoreSavedCardSearchServiceWorkerShell,restoreSavedCardSearchAssetIfCurrent} from '../../tooling/tests/helpers/saved-card-search-shell.mjs';
 import {restoreLifeCoverageShell,restoreLifeCoverageServiceWorkerShell} from '../../tooling/tests/helpers/life-coverage-shell.mjs';
-const read=async file=>restoreSearchRelease125AssetIfCurrent(file,await readFile(new URL('../'+file,import.meta.url),'utf8'));
+const read=async file=>restoreSearchRelease125AssetIfCurrent(file,await readPublished125Asset(file));
 const sha=value=>createHash('sha256').update(value).digest('hex');
 const urls=text=>JSON.parse('['+text.match(/const SHELL = \[([\s\S]*?)\];/u)[1].replace(/\/\/[^\r\n]*/gu,'').trim().replace(/,$/u,'')+']');
 
@@ -31,7 +32,7 @@ test('complete public and personal124 HTML snapshots undo only two script URLs b
  assert((await read('owner.html')).includes('src="js/owner-app-v108.js?v=122"'));assert((await read('dictionary.html')).includes('src="js/dictionary-entry-v109.js?v=118"'));assert((await read('index.html')).includes('href="styles.css?v=117"'));assert((await read('dictionary.html')).includes('href="dictionary.css?v=114"'));
 });
 
-test('current public and personal filters use124 while unchanged link callers keep explicit99 and other UI versions stay fixed',async()=>{
+test('historical public and personal filters use124 while unchanged link callers keep explicit99 and other UI versions stay fixed',async()=>{
  for(const file of ['public-app.js','public-app-v113.js','personal-app.js','personal-app-v108.js'])assert((await read('js/'+file)).includes('from "./owner-public-library.js?v=124"'),file);
  for(const file of ['public-app.js','public-app-v113.js','owner-public-library.js'])assert((await read('js/'+file)).includes('from "./saved-card-search.js?v=124"'),file);
  for(const file of ['library-lookup-ui.js','public-app-v108.js'])assert((await read('js/'+file)).includes('from "./owner-public-library.js?v=99"'),file);

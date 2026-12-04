@@ -65,6 +65,20 @@ const reviewedCompatibleCacheAliases=new Map([
   ['chinese-ranking.js',['111','112','114','116','117','118']],['public-app-v113.js',['114','115','116','117','118','119','120','121','122','123','124','125']],
   ['public-snapshot.js',['82','114','116','117','118']]
 ]);
+const current126Modules = new Set(["chinese-query-cache-release.js","chinese-query-cache.js","dictionary-app-v109.js","dictionary-app.js","dictionary-collection.js","dictionary-entry-v109.js","dictionary-examples-current-v4.js","dictionary-examples-ui-v108.js","entry-detail-v108.js","entry-detail-v113.js","entry-detail.js","expanded-dictionary.js","library-lookup-controller.js","library-lookup-ui.js","owner-app-v108.js","owner-app.js","owner-public-library.js","personal-api.js","personal-app-v108.js","personal-app.js","personal-lookup-flow.js","personal-selection.js","personal-storage.js","personal-study.js","public-app-v113.js","public-app.js","query-scoped-collection.js","query-scoped-senses-data.js","query-scoped-senses.js","saved-card-search.js"]);
+
+const new126ReviewedAliases = new Map([["dictionary-collection.js",["98","126"]],["personal-api.js",["100","126"]],["personal-storage.js",["82","126"]],["personal-selection.js",["82","126"]],["personal-study.js",["77","126"]],["entry-detail.js",["96","126"]],["saved-card-search.js",["124","126"]],["query-scoped-collection.js",["126"]],["query-scoped-senses.js",["126"]],["query-scoped-senses-data.js",["126"]]]);
+for (const name of current126Modules) {
+  if (reviewedCompatibleCacheAliases.has(name)) {
+    reviewedCompatibleCacheAliases.get(name).push("126");
+  } else {
+    const versions = reviewedAliases.get(name);
+    if (versions) versions.push("126");
+    else reviewedAliases.set(name, new126ReviewedAliases.get(name));
+    if (!reviewedAliases.get(name)) throw new Error("Missing finite126 alias policy for " + name);
+    reviewedActiveVersions.set(name, "126");
+  }
+}
 expect([...reviewedActiveVersions.keys()].sort()).toEqual([...reviewedAliases.keys()].sort());
 for (const match of shellDeclaration.matchAll(/["'](\.\/js\/[^"']+\.js\?v=\d+)["']/gu)) {
   const url = new URL(match[1], "http://127.0.0.1:4187/");
@@ -75,6 +89,7 @@ for (const match of shellDeclaration.matchAll(/["'](\.\/js\/[^"']+\.js\?v=\d+)["
 for(const[name,versions]of cachedModuleVersions){
   if(reviewedCompatibleCacheAliases.has(name)){
     expect([...versions].sort((a,b)=>Number(a)-Number(b))).toEqual(reviewedCompatibleCacheAliases.get(name));
+    if (current126Modules.has(name)) declaredModuleVersions.set(name, "126");
   }else if(reviewedAliases.has(name)){
     expect([...versions].sort((a,b)=>Number(a)-Number(b))).toEqual(reviewedAliases.get(name));
     // Old cache aliases stay available to offline/previous clients; their
@@ -97,42 +112,52 @@ for(const[file,edges]of[
   ['dictionary-app-v109.js',[['chinese-search.js','./chinese-search.js?v=95']]],
   ['dictionary-app.js',[['chinese-search.js','./chinese-search.js?v=95']]],
   ['dictionary-app-v108.js',[['chinese-search.js','./chinese-search.js?v=95']]],
-  ['personal-app.js',[['chinese-search.js','./chinese-search.js?v=95'],['personal-lookup-flow.js','./personal-lookup-flow.js?v=125',2],['personal-spelling.js','./personal-spelling.js?v=119']]],
-  ['personal-app-v108.js',[['chinese-search.js','./chinese-search.js?v=95'],['personal-lookup-flow.js','./personal-lookup-flow.js?v=125',2],['personal-spelling.js','./personal-spelling.js?v=119']]],
+  ['personal-app.js',[['chinese-search.js','./chinese-search.js?v=95'],['personal-lookup-flow.js','./personal-lookup-flow.js?v=126',2],['personal-spelling.js','./personal-spelling.js?v=119']]],
+  ['personal-app-v108.js',[['chinese-search.js','./chinese-search.js?v=95'],['personal-lookup-flow.js','./personal-lookup-flow.js?v=126',2],['personal-spelling.js','./personal-spelling.js?v=119']]],
   ['personal-dictionary.js',[['chinese-search.js','./chinese-search.js?v=95']]],
   ['expanded-dictionary.js',[['chinese-search.js','./chinese-search.js?v=118'],['everyday-lookup.js','./everyday-lookup.js?v=125'],['english-surface-variants.js','./english-surface-variants.js?v=118'],['selected-common-sense.js','./selected-common-sense.js?v=125'],['dictionary-form-evidence.js','./dictionary-form-evidence.js?v=118'],['reviewed-canonical-forms.js','./reviewed-canonical-forms.js?v=125'],['english-laundry-phrase-evidence.js','./english-laundry-phrase-evidence.js?v=125']]],
   ['personal-spelling.js',[['dictionary-query-normalization.js','./dictionary-query-normalization.js?v=114']]],
   ['english-laundry-phrase-evidence.js',[['search-experience-data.js','./search-experience-data.js?v=125']]],
   ['dictionary-entry-v109.js',[['dictionary-offline-warm-v108.js','./dictionary-offline-warm-v108.js?v=118']]],
-  ['chinese-query-cache.js',[['chinese-query-cache-release.js','./chinese-query-cache-release.js?v=125'],['chinese-query-cache-format.js','./chinese-query-cache-format.js?v=118']]],
+  ['chinese-query-cache.js',[['chinese-query-cache-release.js','./chinese-query-cache-release.js?v=126'],['chinese-query-cache-format.js','./chinese-query-cache-format.js?v=118']]],
   ['reviewed-canonical-forms.js',[['reviewed-senses-data.js','./reviewed-senses-data.js?v=125']]],
   ['chinese-ranking.js',[['chinese-search.js','./chinese-search.js?v=118']]],
   ['personal-lookup-flow.js',[['chinese-search.js','./chinese-search.js?v=118'],['everyday-lookup.js','./everyday-lookup.js?v=125']]],
   ['dictionary-examples-current-v4.js',[['everyday-lookup.js','./everyday-lookup.js?v=125'],['selected-common-sense.js','./selected-common-sense.js?v=125'],['selected-legacy-examples.js','./selected-legacy-examples.js?v=125']]],
-  ['public-app-v113.js',[['chapter-quiz-ui.js','./chapter-quiz-ui.js?v=113'],['collections.js','./collections.js?v=113'],['public-snapshot.js','./public-snapshot.js?v=118'],['entry-detail-v113.js','./entry-detail-v113.js?v=125'],['library-lookup-ui.js','./library-lookup-ui.js?v=125']]],
+  ['public-app-v113.js',[['chapter-quiz-ui.js','./chapter-quiz-ui.js?v=113'],['collections.js','./collections.js?v=113'],['public-snapshot.js','./public-snapshot.js?v=118'],['entry-detail-v113.js','./entry-detail-v113.js?v=126'],['library-lookup-ui.js','./library-lookup-ui.js?v=126']]],
   ['public-app-v108.js',[['chapter-quiz-ui.js','./chapter-quiz-ui.js?v=82'],['collections.js','./collections.js?v=82'],['library-lookup-ui.js','./library-lookup-ui.js?v=114'],['entry-detail-v108.js','./entry-detail-v108.js']]],
   ['dictionary-entry.js',[['dictionary-app.js','./dictionary-app.js?v=104']]],
   ['dictionary-app-v108.js',[['expanded-dictionary.js','./expanded-dictionary.js?v=104']]],
-  ['owner-app-v108.js',[['collections.js','./collections.js?v=82'],['entry-detail-v108.js','./entry-detail-v108.js?v=125']]]
+  ['owner-app-v108.js',[['collections.js','./collections.js?v=82'],['entry-detail-v108.js','./entry-detail-v108.js?v=126']]]
 ]){
   const source=await readFile(new URL('../../../vocab/js/'+file,import.meta.url),'utf8');
   const imports=[...source.matchAll(/\b(?:from\s+|import\s*)["'](\.\/[^"']+)["']/gu)].map(match=>match[1]);
   for(const[target,expected,count=1]of edges)expect(imports.filter(specifier=>specifier.slice(2).split('?')[0]===target),file+' -> '+target).toEqual(Array(count).fill(expected));
 }
 
-// Exact current filter consumers must use124; the inline navigation function
-// and archived reader retain their99 API. A finite compatibility edge does
+// Exact current filter consumers and inline navigation use126; the archived
+// reader retains its99 API. A finite compatibility edge does
 // not let current filter callers silently keep a stale implementation.
-for(const[file,expected]of [['public-app.js','124'],['public-app-v113.js','124'],['personal-app.js','124'],['personal-app-v108.js','124'],['library-lookup-ui.js','99'],['public-app-v108.js','99']]){
+for(const[file,expected]of [['public-app.js','126'],['public-app-v113.js','126'],['personal-app.js','126'],['personal-app-v108.js','126'],['library-lookup-ui.js','126'],['public-app-v108.js','99']]){
  const source=await readFile(new URL('../../../vocab/js/'+file,import.meta.url),'utf8');
  const imports=[...source.matchAll(/\bfrom\s+["'](\.\/owner-public-library\.js[^"']*)["']/gu)].map(match=>match[1]);
  expect(imports,file+' public library edge').toEqual(['./owner-public-library.js?v='+expected]);
 }
 
+// Finite current126 import graph:70 occurrences in27 changed import headers.
+for (const [file, edges] of [["chinese-query-cache.js",[["./chinese-query-cache-release.js?v=126",1]]],["dictionary-app-v109.js",[["./expanded-dictionary.js?v=126",1],["./dictionary-examples-current-v4.js?v=126",1]]],["dictionary-app.js",[["./expanded-dictionary.js?v=126",1]]],["dictionary-collection.js",[["./query-scoped-collection.js?v=126",1]]],["dictionary-entry-v109.js",[["./dictionary-app-v109.js?v=126",1]]],["dictionary-examples-current-v4.js",[["./query-scoped-senses.js?v=126",1]]],["dictionary-examples-ui-v108.js",[["./dictionary-examples-current-v4.js?v=126",1]]],["entry-detail-v108.js",[["./query-scoped-collection.js?v=126",1],["./dictionary-examples-ui-v108.js?v=126",1]]],["entry-detail-v113.js",[["./query-scoped-collection.js?v=126",1],["./dictionary-examples-ui-v108.js?v=126",1]]],["entry-detail.js",[["./query-scoped-collection.js?v=126",1]]],["expanded-dictionary.js",[["./query-scoped-senses.js?v=126",1],["./chinese-query-cache.js?v=126",1]]],["library-lookup-controller.js",[["./dictionary-app.js?v=126",1],["./dictionary-collection.js?v=126",1],["./personal-storage.js?v=126",1],["./query-scoped-senses.js?v=126",1]]],["library-lookup-ui.js",[["./library-lookup-controller.js?v=126",1],["./personal-api.js?v=126",1],["./owner-public-library.js?v=126",1],["./dictionary-app.js?v=126",1],["./expanded-dictionary.js?v=126",1],["./query-scoped-collection.js?v=126",1]]],["owner-app-v108.js",[["./entry-detail-v108.js?v=126",1],["./expanded-dictionary.js?v=126",1]]],["owner-app.js",[["./entry-detail.js?v=126",1],["./expanded-dictionary.js?v=126",1]]],["owner-public-library.js",[["./saved-card-search.js?v=126",1]]],["personal-app-v108.js",[["./personal-api.js?v=126",1],["./personal-storage.js?v=126",1],["./personal-selection.js?v=126",1],["./personal-study.js?v=126",1],["./personal-lookup-flow.js?v=126",2],["./dictionary-collection.js?v=126",1],["./query-scoped-senses.js?v=126",1],["./query-scoped-collection.js?v=126",1],["./expanded-dictionary.js?v=126",1],["./dictionary-examples-ui-v108.js?v=126",1],["./owner-public-library.js?v=126",1]]],["personal-app.js",[["./personal-api.js?v=126",1],["./personal-storage.js?v=126",1],["./personal-selection.js?v=126",1],["./personal-study.js?v=126",1],["./personal-lookup-flow.js?v=126",2],["./dictionary-collection.js?v=126",1],["./query-scoped-senses.js?v=126",1],["./query-scoped-collection.js?v=126",1],["./expanded-dictionary.js?v=126",1],["./owner-public-library.js?v=126",1]]],["personal-lookup-flow.js",[["./query-scoped-senses.js?v=126",1]]],["personal-selection.js",[["./query-scoped-collection.js?v=126",1]]],["personal-storage.js",[["./personal-study.js?v=126",1]]],["personal-study.js",[["./query-scoped-collection.js?v=126",1]]],["public-app-v113.js",[["./entry-detail-v113.js?v=126",1],["./owner-public-library.js?v=126",1],["./library-lookup-ui.js?v=126",1],["./saved-card-search.js?v=126",1],["./query-scoped-collection.js?v=126",1]]],["public-app.js",[["./entry-detail-v113.js?v=126",1],["./owner-public-library.js?v=126",1],["./library-lookup-ui.js?v=126",1],["./saved-card-search.js?v=126",1],["./query-scoped-collection.js?v=126",1]]],["query-scoped-collection.js",[["./query-scoped-senses.js?v=126",1]]],["query-scoped-senses.js",[["./query-scoped-senses-data.js?v=126",1]]],["saved-card-search.js",[["./query-scoped-collection.js?v=126",1]]]]) {
+  const source = await readFile(new URL("../../../vocab/js/" + file, import.meta.url), "utf8");
+  const imports = [...source.matchAll(/\b(?:from\s+|import\s*(?:\(\s*)?)["'](\.\/[^"']+)["']/gu)].map(match => match[1]);
+  for (const [specifier, count] of edges) {
+    const target = specifier.slice(2).split("?")[0];
+    expect(imports.filter(value => value.slice(2).split("?")[0] === target), file + " -> " + target).toEqual(Array(count).fill(specifier));
+  }
+}
+
 test.use({ serviceWorkers: "block" });
 
 const changedApiModules = new Set([
-  ...reviewedAliases.keys(),
+  ...reviewedAliases.keys(), ...current126Modules,
   'chinese-query-cache.js','chinese-query-cache-release.js','chinese-query-cache-format.js','dictionary-offline-warm-v108.js',
   'english-surface-variants.js','search-experience-data.js','selected-common-sense.js','selected-legacy-examples.js',
   'dictionary-examples-current-v4.js','dictionary-examples-ui-v108.js','entry-detail-v113.js','entry-detail-v108.js',
@@ -168,7 +193,7 @@ async function poisonOldModuleUrls(page) {
     // above pin those decisions.
     // Both remain poisoned at bare or any other non-reviewed URL.
     const compatible = ["chapter-quiz-ui.js", "collections.js"].includes(name) ? ["82", "113"]
-      : name === "owner-public-library.js" ? ["99", "124"] : [declaredModuleVersions.get(name)];
+      : name === "owner-public-library.js" ? ["99", "126"] : [declaredModuleVersions.get(name)];
     if (changedApiModules.has(name) && !compatible.includes(url.searchParams.get("v"))) {
       consumedOldUrls.push(url.pathname);
       await route.fulfill({ contentType: "text/javascript", body: 'export const oldModuleVersion = "v66";' });

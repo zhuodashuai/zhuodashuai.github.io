@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-11-21T01:24:36.998419+00:00",
+  "method": "Official dictionary publisher indexed content read through web search; explicit direct403 access failures preserved. All observation text is original paraphrase; no publisher definition/example corpus copied.",
+  "references": [
+    {
+      "id": "leftovers-food",
+      "term": "leftover",
+      "title": "Cambridge Dictionary: leftovers / leftover",
+      "url": "https://dictionary.cambridge.org/dictionary/english/leftovers",
+      "additionalURL": "https://dictionary.cambridge.org/dictionary/english/leftover",
+      "access": "official_publisher_indexed_full_text_read",
+      "directOpen": "403 Forbidden",
+      "dateUTC": "2026-11-21",
+      "supportedPartOfSpeech": "noun; food plural leftovers",
+      "scopeParaphrase": "Uneaten food from a completed meal is expressed by the plural leftovers; the parent adjective also covers unused parts and must remain distinct.",
+      "supports": [
+        "food noun",
+        "usually plural usage"
+      ],
+      "doesNotSupport": [
+        "all leftover objects are food",
+        "all adjective uses have noun POS"
+      ]
+    },
+    {
+      "id": "tighten-fastening",
+      "term": "tighten",
+      "title": "Oxford Advanced Learner’s Dictionary: tighten, physical fastening sense",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/tighten",
+      "access": "official_publisher_indexed_full_text_read",
+      "directOpen": "403 Forbidden",
+      "dateUTC": "2026-11-21",
+      "supportedPartOfSpeech": "verb; transitive and intransitive physical sense",
+      "scopeParaphrase": "The physical verb permits securing a lid or screw, as distinct from the separate stricter-controls and body-tension senses.",
+      "supports": [
+        "screw/lid physical fastening",
+        "transitive usage"
+      ],
+      "doesNotSupport": [
+        "every tighten action involves twisting",
+        "budget or security sense equals 拧紧"
+      ]
+    },
+    {
+      "id": "get-lost-navigation",
+      "term": "get lost",
+      "title": "Cambridge Dictionary: get lost, PLACE UNKNOWN",
+      "url": "https://dictionary.cambridge.org/dictionary/english/get-lost?topic=difficult-to-understand",
+      "access": "official_publisher_indexed_full_text_read",
+      "directOpen": "403 Forbidden",
+      "dateUTC": "2026-11-21",
+      "supportedPartOfSpeech": "collocation used as a verbal phrase",
+      "scopeParaphrase": "A person can become unable to locate their position or route; the same surface also has a separate misplaced-object reading.",
+      "supports": [
+        "human navigation",
+        "get/got plus lost"
+      ],
+      "doesNotSupport": [
+        "dismissive command means 找不到路",
+        "object misplacement means a traveller lost their way"
+      ]
+    },
+    {
+      "id": "stand-in-work",
+      "term": "stand in for",
+      "title": "Cambridge Dictionary: stand in / Business English",
+      "url": "https://dictionary.cambridge.org/dictionary/english/stand-in?topic=replacing-and-exchanging",
+      "access": "official_publisher_indexed_full_text_read",
+      "directOpen": "base stand-in page returned403; topic URL read through official indexed content",
+      "dateUTC": "2026-11-21",
+      "supportedPartOfSpeech": "phrasal verb; intransitive, for somebody complement",
+      "scopeParaphrase": "Someone temporarily performs another person’s usual or planned duties while that person is unavailable; the hyphenated stand-in is a different noun form.",
+      "supports": [
+        "temporary work substitution",
+        "stand in for somebody"
+      ],
+      "doesNotSupport": [
+        "all substitution means a work shift",
+        "permanent dismissal",
+        "hyphenated noun as a verb"
+      ]
+    },
+    {
+      "id": "break-even-financial",
+      "term": "break even",
+      "title": "Cambridge Dictionary: break even",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/break-even",
+      "access": "official_publisher_indexed_full_text_read",
+      "directOpen": "403 Forbidden",
+      "dateUTC": "2026-11-21",
+      "supportedPartOfSpeech": "idiom with verbal use",
+      "scopeParaphrase": "At the close of an activity, income covers expenses so no profit or loss remains.",
+      "supports": [
+        "financial revenue equals cost",
+        "verb break even, past broke even"
+      ],
+      "doesNotSupport": [
+        "legacy racing wording",
+        "break-even point noun",
+        "international balance-of-payments as automatic synonym"
+      ]
+    },
+    {
+      "id": "coach-bus",
+      "term": "coach",
+      "title": "Cambridge Essential British English: coach; Cambridge Learner’s Dictionary BUS sense",
+      "url": "https://dictionary.cambridge.org/dictionary/essential-british-english/coach",
+      "additionalURL": "https://dictionary.cambridge.org/us/dictionary/learner-english/coach",
+      "access": "official_publisher_indexed_full_text_read",
+      "directOpen": "Essential British direct page returned403; official indexed content read",
+      "dateUTC": "2026-11-21",
+      "supportedPartOfSpeech": "countable noun; chiefly British bus sense",
+      "scopeParaphrase": "The passenger vehicle supports longer journeys and organised groups, distinct from a teacher, horse-drawn carriage, rail carriage or airline seating class.",
+      "supports": [
+        "modern passenger motor vehicle",
+        "chiefly British usage",
+        "longer/group journeys"
+      ],
+      "doesNotSupport": [
+        "a new bus meaning was already in the pinned old raw record",
+        "all urban buses or all Chinese 客车 senses are identical"
+      ]
+    }
+  ],
+  "accessFailureMeaning": "A403 is a tool-access restriction, not a missing lexical entry.",
+  "quotationsStored": 0
+}
