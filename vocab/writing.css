@@ -1,0 +1,92 @@
+.writing-shortcut {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .15rem .85rem;
+  min-height: 44px;
+  margin: 0 0 .75rem;
+  padding: .45rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-2);
+  text-decoration: none;
+}
+
+.writing-shortcut strong { text-decoration: underline; text-underline-offset: .2em; }
+.writing-shortcut span { color: var(--muted); font-size: .88rem; }
+
+.app-shell > .writing-main {
+  width: min(48rem, calc(100% - 2rem));
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.writing-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.3rem);
+}
+
+.writing-entry {
+  margin-top: 2rem;
+}
+
+.writing-entry h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.writing-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-block: .7rem 1.5rem;
+}
+
+.writing-contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.writing-section {
+  border-top: 1px solid var(--line);
+  padding-block: 1.25rem;
+}
+
+.writing-section h3 { margin: 0 0 1rem; }
+
+.writing-quote {
+  margin: 0;
+  padding: 1rem clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+}
+
+.writing-quote + .writing-quote { margin-top: .75rem; }
+.writing-quote h4 { margin: 0; font-size: .95rem; }
+
+.writing-quote blockquote {
+  margin: .55rem 0;
+  font: 1.16rem/1.5 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+
+.writing-quote blockquote p,
+.writing-quote .writing-translation { margin: 0; }
+
+.writing-quote .writing-source {
+  margin: .6rem 0 0;
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.writing-source cite { font-style: normal; }
+
+.writing-example {
+  padding: 1rem clamp(1rem, 3vw, 1.5rem);
+  border-left: 3px solid var(--green-2);
+  border-radius: 0 10px 10px 0;
+  background: var(--green-soft);
+}
+
+.writing-example h4,
+.writing-example p { margin: 0; }
+.writing-example p { margin-top: .7rem; font: 1.12rem/1.6 Georgia, serif; }

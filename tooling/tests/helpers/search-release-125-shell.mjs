@@ -20,7 +20,30 @@ export const SEARCH_RELEASE_125_URLS=Object.freeze([
  './js/reviewed-canonical-forms.js?v=125','./js/english-laundry-phrase-evidence.js?v=125','./js/chinese-query-cache.js?v=125','./js/chinese-query-cache-release.js?v=125'
 ]);
 const workerPins=[[24904,'b9e08685a186484f09ad2da2780bd9d10667d38ecc6c096a00d21912e430f018'],[25371,'ec4bfb1c64448fbe3fd1c5957276b1418d6f4d02243b888d5698a5a711372aee']];
+const writingAdditions = {
+ 'index.html': [
+  '  <link rel="stylesheet" href="writing.css">',
+  '    <a class="writing-shortcut" href="writing.html"><strong>写作积累</strong><span>优胜美地游记</span></a>'
+ ],
+ 'sw.js': [
+  '  "./writing.html", "./writing.css",',
+  '      : /\\/writing(?:\\.html)?\\/?$/.test(url.pathname) ? "./writing.html"'
+ ]
+};
+
+export function restoreBeforeWritingCollection(file, text) {
+ const additions = writingAdditions[file];
+ if (!additions?.some(line => text.includes(line))) return text;
+ const eol = text.includes('\r\n') ? '\r\n' : '\n';
+ for (const line of additions) {
+  const fullLine = line + eol;
+  assert.equal(text.split(fullLine).length, 2, file + ': exact writing collection addition');
+  text = text.replace(fullLine, '');
+ }
+ return text;
+}
+
 function authenticate(text,pins,label){const bytes=Buffer.from(text),hash=createHash('sha256').update(bytes).digest('hex');assert(pins.some(([length,sha])=>bytes.length===length&&hash===sha),label+': release125 shell snapshot changed');}
-export function restoreSearchRelease125Shell(file,text){const entry=entries.get(file);if(!entry)return text;authenticate(text,entry.pins,file);assert.equal(text.split(entry.current).length,2,'Exactly one125 entry URL');return text.replace(entry.current,entry.previous);}
-export function restoreSearchRelease125ServiceWorkerShell(text){authenticate(text,workerPins,'sw.js');const eol=text.includes('\r\n')?'\r\n':'\n',anchor='const SHELL = ['+eol,prefix=SEARCH_RELEASE_125_URLS.map(url=>'  '+JSON.stringify(url)+',').join(eol)+eol+eol;assert.equal(text.split(anchor+prefix).length,2,'Exactly one26-URL125 prefix');return text.replace(anchor+prefix,anchor);}
+export function restoreSearchRelease125Shell(file,text){const entry=entries.get(file);if(!entry)return text;text=restoreBeforeWritingCollection(file,text);authenticate(text,entry.pins,file);assert.equal(text.split(entry.current).length,2,'Exactly one125 entry URL');return text.replace(entry.current,entry.previous);}
+export function restoreSearchRelease125ServiceWorkerShell(text){text=restoreBeforeWritingCollection('sw.js',text);authenticate(text,workerPins,'sw.js');const eol=text.includes('\r\n')?'\r\n':'\n',anchor='const SHELL = ['+eol,prefix=SEARCH_RELEASE_125_URLS.map(url=>'  '+JSON.stringify(url)+',').join(eol)+eol+eol;assert.equal(text.split(anchor+prefix).length,2,'Exactly one26-URL125 prefix');return text.replace(anchor+prefix,anchor);}
 export function restoreSearchRelease125AssetIfCurrent(file,text){text=restoreSearchRelease125ModuleIfCurrent(file,text);const entry=entries.get(file);if(entry&&text.includes(entry.current))return restoreSearchRelease125Shell(file,text);return file==='sw.js'&&SEARCH_RELEASE_125_URLS.some(url=>text.includes(JSON.stringify(url)))?restoreSearchRelease125ServiceWorkerShell(text):text;}
