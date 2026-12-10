@@ -9,9 +9,10 @@ import { chineseVariantRank, chineseVariantEvidence, parseChineseRanking, normal
   createChineseRankingContext } from "./chinese-ranking.js?v=118";
 import { CHINESE_RANKING_RELEASE } from "./chinese-ranking-release.js?v=111";
 import { hasSelectedCommonSensePlan, selectedCommonSenseCandidate, isSelectedCommonSenseCanonicalCandidate } from './selected-common-sense.js?v=125';
+import { queryScopedBindingForQuery, isQueryScopedCanonicalCandidate, queryScopedSenseResult } from './query-scoped-senses.js?v=126';
 import { rejectedReviewedDictionaryForms } from './dictionary-form-evidence.js?v=118';
 import { reviewedEnglishSurfaceTarget, isReviewedEnglishSurfaceCandidate, authenticatedEnglishSurface } from './english-surface-variants.js?v=118';
-import { readChineseQueryPacket, resetChineseQueryPacketCacheForTests } from './chinese-query-cache.js?v=125';
+import { readChineseQueryPacket, resetChineseQueryPacketCacheForTests } from './chinese-query-cache.js?v=126';
 import { reviewedCanonicalFormTarget, isReviewedCanonicalFormCandidate,
   authenticatedReviewedCanonicalForm, reviewedCanonicalFormContent } from './reviewed-canonical-forms.js?v=125';
 import { isLaundryHangSourceCandidate, authenticatedLaundryHangSource,
@@ -19,7 +20,7 @@ import { isLaundryHangSourceCandidate, authenticatedLaundryHangSource,
 
 // Generated from this engine's complete source/import closure and catalogue
 // inputs. The builder zeroes only this exact marker while computing its hash.
-export const CHINESE_QUERY_ENGINE_BINDING = "906404e880562a13d1889876bc21951ef287aa8d0e7a4ec48713fe11f3e61a0d";
+export const CHINESE_QUERY_ENGINE_BINDING = "ede1780e7a60df6e16e274c551b0c23997d31523310e523a2fea598c66bab6b0";
 
 // Only versioned, public first-party files are read. No query, cookies, private
 // cards or learning records are written to this cache or sent to a provider.
@@ -39,6 +40,8 @@ const activeControllers = new Set();
 // Only parseEnglish can create a provenance entry, after getJSON has verified
 // the complete immutable English shard bytes. Display records expose no token.
 const canonicalRecordOrigins = new WeakMap();
+const queryScopedRecordOrigins = new WeakMap();
+const manifestSourceOrigins = new WeakMap();
 const rejectedFormRecords = new WeakMap();
 const reviewedSurfaceRecords = new WeakMap();
 const reviewedCanonicalFormRecords = new WeakMap();
@@ -124,7 +127,12 @@ function parseManifest(payload, integritySha256) {
     });
     if (count !== payload.counts[kind === "en" ? "englishKeys" : "chineseTokens"]) throw invalid();
   }
-  return Object.freeze({ ...payload, sources, integritySha256 });
+  const parsed = Object.freeze({ ...payload, sources, integritySha256 });
+  // Display descriptors intentionally omit compiler provenance. Preserve the
+  // complete verified source descriptor privately for exact scoped bindings.
+  manifestSourceOrigins.set(parsed, new Map(Object.entries(payload.sources)
+    .map(([key, source]) => [key, JSON.stringify(source)])));
+  return parsed;
 }
 function variant(value, sources) {
   keys(value, ["partOfSpeech", "meaning", "source"]);
@@ -172,6 +180,11 @@ function parseEnglish(payload, manifest, descriptor) {
     if (isSelectedCommonSenseCanonicalCandidate(row.id, row.term)) canonicalRecordOrigins.set(parsed, Object.freeze({ manifestVersion: manifest.version,
       bucket: descriptor.bucket, file: descriptor.file, sha256: descriptor.sha256, bytes: descriptor.bytes,
       rawRecordJSON: JSON.stringify(row) }));
+    if (isQueryScopedCanonicalCandidate(row.id, row.term)) queryScopedRecordOrigins.set(parsed, Object.freeze({
+      manifestVersion: manifest.version, manifestSha256: manifest.integritySha256,
+      descriptorJSON: JSON.stringify(descriptor), sourceDescriptorJSON: manifestSourceOrigins.get(manifest)?.get(row.source),
+      rawRecordJSON: JSON.stringify(row),
+    }));
     records.set(row.id, parsed);
   }
   const lookup = new Map();
@@ -613,6 +626,32 @@ function sourceMatchEvidence(record, selected, term) {
     matchedExampleSenseEvidence: structuredClone(sense.exampleSenses?.[fold(record.term)] || []) };
 }
 
+// Only an exact admitted Chinese query can select these authored senses. The
+// complete canonical record must come from this module's SHA-checked parser;
+// a ranking DTO, copied origin or browser-supplied gloss grants no authority.
+async function authenticatedQueryScopedProjection(query, context) {
+  const binding = queryScopedBindingForQuery(query);
+  if (!binding) return null;
+  const { manifest, client, fetchImpl, timeoutMs, signal } = context;
+  if (manifest.version !== binding.canonicalManifestVersion
+    || manifest.integritySha256 !== binding.canonicalManifestSha256) return null;
+  const descriptor = manifest.english.shards[binding.canonicalShard.bucket];
+  if (!descriptor || JSON.stringify({ bucket: descriptor.bucket, file: descriptor.file,
+    sha256: descriptor.sha256, bytes: descriptor.bytes }) !== JSON.stringify(binding.canonicalShard)) throw invalid();
+  const shard = await shardFor('en', descriptor.bucket, manifest, client, fetchImpl, timeoutMs);
+  if (signal?.aborted) throw stopped();
+  const record = shard.records.get(binding.canonicalId), origin = queryScopedRecordOrigins.get(record);
+  if (!record || record.term !== binding.term || !origin
+    || origin.manifestVersion !== binding.canonicalManifestVersion
+    || origin.manifestSha256 !== binding.canonicalManifestSha256
+    || origin.descriptorJSON !== JSON.stringify(descriptor)
+    || origin.sourceDescriptorJSON !== binding.canonicalSourceDescriptorJSON
+    || origin.rawRecordJSON !== binding.canonicalRecordJSON) throw invalid();
+  const dto = queryScopedSenseResult(binding, query);
+  if (!dto) throw invalid();
+  return { record, dto, aliases: binding.row.chineseAliases };
+}
+
 async function integratedChineseMatches(query, ranking, context) {
   if (ranking.lastChineseQuery?.query === query) return ranking.lastChineseQuery;
   const prepared = integratedCorpus(ranking, context.manifest);
@@ -637,6 +676,7 @@ async function integratedChineseMatches(query, ranking, context) {
   const needles = [...new Set([term, ...aliases])]
     .map(value => value.normalize("NFKC").toLowerCase());
   const common = await authenticatedCommonProjections([term, ...aliases], prepared, context);
+  const scoped = await authenticatedQueryScopedProjection(query, context);
   if (context.signal?.aborted) throw stopped();
   const best = new Map();
   const keep = candidate => {
@@ -677,6 +717,7 @@ async function integratedChineseMatches(query, ranking, context) {
     for (const match of matches) keep({ term: record.term, record, selected, dto, sourcePriority, intentPriority, order, ...match });
   };
   for (const { record, variants } of prepared.sourceRows) {
+    if (scoped && record.id === scoped.record.id && record.term === scoped.record.term) continue;
     for (const selected of variants) score(record, selected, null, null, 1, record.id);
   }
   prepared.everyday.forEach((entry, index) => {
@@ -684,6 +725,7 @@ async function integratedChineseMatches(query, ranking, context) {
     const record = canonical || { term: dto.term, id: 30_000_001 + index };
     score(record, dto, dto, entry.aliases, 0, record.id);
   });
+  if (scoped) score(scoped.record, scoped.dto, scoped.dto, scoped.aliases, 0, scoped.record.id);
   const matches = [...best.values()].sort((a, b) => a.score - b.score || Number(a.related) - Number(b.related)
     || (a.score < 1 ? a.intentPriority - b.intentPriority : 0) || a.order - b.order || a.term.localeCompare(b.term, "en"));
   const value = { query, normalized, matches, common };

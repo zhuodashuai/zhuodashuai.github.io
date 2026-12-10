@@ -1,0 +1,1213 @@
+{
+  "schemaVersion": 1,
+  "kind": "actual-before-source-and-runtime-capture",
+  "baseCommit": "49f08af3ba6109c29b5a63073b31e73443ca71f3",
+  "beforeCaptureSha256": "1bf88d822cd955fbc705dde163b141bcd7d956eb6dfaf4cfdf5d4b7a6774960b",
+  "draftByteSha256": "625a81fca9c0950b31f841382343be6fcfd0cff16fb9a5c802a053e9658de515",
+  "sourceFilesBefore": [
+    {
+      "file": "vocab/js/expanded-dictionary.js",
+      "bytes": 64448,
+      "sha256": "929e03cd6d79bd2c96bb8554c40085363e60fb9e0410f7d457b442f993eeb772"
+    },
+    {
+      "file": "vocab/js/dictionary-examples-current-v4.js",
+      "bytes": 17437,
+      "sha256": "c712501ab0217ff60617557cfdbb3513e6ebb0c08e5dca6dc7aea7a6af6d6207"
+    },
+    {
+      "file": "vocab/js/personal-lookup-flow.js",
+      "bytes": 11636,
+      "sha256": "e4da1e5126bb16517f0ab1b0447f63aa4c7c5fce6756d7f7cbbc4779a47793b5"
+    }
+  ],
+  "english": [
+    {
+      "term": "leftover",
+      "result": {
+        "query": "leftover",
+        "results": [
+          {
+            "term": "leftover",
+            "partOfSpeech": "noun · adjective",
+            "meaning": "① n. 剩货, 残留物, 剩饭\n② adj. 残余的",
+            "source": "ECDICT",
+            "license": "MIT",
+            "url": "https://github.com/skywind3000/ECDICT"
+          }
+        ],
+        "hasMore": false
+      }
+    },
+    {
+      "term": "tighten",
+      "result": {
+        "query": "tighten",
+        "results": [
+          {
+            "term": "tighten",
+            "partOfSpeech": "verb",
+            "meaning": "① vt. 勒紧, 使变紧\n② vi. 变紧, 绷紧",
+            "source": "ECDICT · 已上线核心整理",
+            "license": "MIT and project editorial additions",
+            "url": "https://github.com/skywind3000/ECDICT",
+            "alternatives": [
+              {
+                "partOfSpeech": "verb",
+                "meaning": "① vt. 勒紧, 使变紧\n② vi. 变紧, 绷紧",
+                "source": "ECDICT",
+                "license": "MIT",
+                "url": "https://github.com/skywind3000/ECDICT"
+              }
+            ]
+          }
+        ],
+        "hasMore": false
+      }
+    },
+    {
+      "term": "get lost",
+      "result": {
+        "query": "get lost",
+        "results": [
+          {
+            "term": "get lost",
+            "partOfSpeech": "verb · interjection",
+            "meaning": "① 迷路,迷失方向",
+            "source": "原有释义＋词性校订",
+            "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+            "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html"
+          }
+        ],
+        "hasMore": false
+      }
+    },
+    {
+      "term": "stand in for",
+      "result": {
+        "query": "stand in for",
+        "results": [
+          {
+            "term": "stand in for",
+            "partOfSpeech": "verb",
+            "meaning": "① 替代,暂代,代理",
+            "source": "原有释义＋词性校订",
+            "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+            "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html"
+          }
+        ],
+        "hasMore": false
+      }
+    },
+    {
+      "term": "break even",
+      "result": {
+        "query": "break even",
+        "results": [
+          {
+            "term": "break even",
+            "partOfSpeech": "verb",
+            "meaning": "① 并列起跑, 得失相当\n   [经] 不赚不赔, 收支相抵",
+            "source": "原有释义＋词性校订",
+            "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+            "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html"
+          }
+        ],
+        "hasMore": false
+      }
+    },
+    {
+      "term": "coach",
+      "result": {
+        "query": "coach",
+        "results": [
+          {
+            "term": "coach",
+            "partOfSpeech": "noun · verb",
+            "meaning": "① n. 四轮大马车, 教练\n② vt. 训练, 指导\n③ vi. 坐马车旅行, 作指导",
+            "source": "ECDICT · 已上线核心整理",
+            "license": "MIT and project editorial additions",
+            "url": "https://github.com/skywind3000/ECDICT",
+            "alternatives": [
+              {
+                "partOfSpeech": "noun · verb",
+                "meaning": "① n. 四轮大马车, 教练\n② vt. 训练, 指导\n③ vi. 坐马车旅行, 作指导",
+                "source": "ECDICT",
+                "license": "MIT",
+                "url": "https://github.com/skywind3000/ECDICT"
+              }
+            ]
+          }
+        ],
+        "hasMore": false
+      }
+    }
+  ],
+  "chinese": [
+    {
+      "query": "剩菜",
+      "target": "leftover",
+      "metadata": {
+        "query": "剩菜",
+        "total": 3,
+        "ranking": "global",
+        "relatedIntegrated": true
+      },
+      "results": [
+        {
+          "term": "box up the leftovers",
+          "partOfSpeech": "verb phrase",
+          "meaning": "① 把剩菜打包；把没吃完的食物装进盒子带走。box up 强调装盒打包的动作，区别于表示容器的 doggy bag。",
+          "source": "卓的日常词组",
+          "license": "Original composition",
+          "url": "https://zhuodashuai.github.io/vocab/",
+          "matchType": "compound",
+          "matchedChinese": "剩菜"
+        },
+        {
+          "term": "doggie bag",
+          "partOfSpeech": "noun",
+          "meaning": "① 食物袋(餐馆供顾客剩菜打包用)",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html",
+          "matchType": "mention",
+          "matchedChinese": "剩菜"
+        },
+        {
+          "term": "doggy bag",
+          "partOfSpeech": "noun phrase",
+          "meaning": "① 剩菜打包袋或打包盒。餐馆提供的、用来把没吃完的食物带回家的容器；不是普通购物袋。",
+          "source": "卓的日常词组",
+          "license": "Original composition",
+          "url": "https://zhuodashuai.github.io/vocab/",
+          "matchType": "mention",
+          "matchedChinese": "剩菜"
+        }
+      ]
+    },
+    {
+      "query": "剩饭",
+      "target": "leftover",
+      "metadata": {
+        "query": "剩饭",
+        "total": 1,
+        "ranking": "global",
+        "relatedIntegrated": true
+      },
+      "results": [
+        {
+          "term": "leftover",
+          "partOfSpeech": "noun · adjective",
+          "meaning": "① n. 剩货, 残留物, 剩饭\n② adj. 残余的",
+          "source": "ECDICT",
+          "license": "MIT",
+          "url": "https://github.com/skywind3000/ECDICT"
+        }
+      ]
+    },
+    {
+      "query": "拧紧",
+      "target": "tighten",
+      "metadata": {
+        "query": "拧紧",
+        "total": 2,
+        "ranking": "global",
+        "relatedIntegrated": true
+      },
+      "results": [
+        {
+          "term": "screw up",
+          "partOfSpeech": "verb",
+          "meaning": "① 拧紧, 鼓舞, 振作",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html"
+        },
+        {
+          "term": "tightening",
+          "partOfSpeech": "noun",
+          "meaning": "① [化] 拧紧",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html"
+        }
+      ]
+    },
+    {
+      "query": "旋紧",
+      "target": "tighten",
+      "metadata": {
+        "query": "旋紧",
+        "total": 2,
+        "ranking": "global",
+        "relatedIntegrated": true
+      },
+      "results": [
+        {
+          "term": "bolt down",
+          "partOfSpeech": "verb",
+          "meaning": "① 用螺栓旋紧; 狼吞虎咽吃（食物）",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html",
+          "matchType": "compound",
+          "matchedChinese": "旋紧"
+        },
+        {
+          "term": "wing-nut",
+          "partOfSpeech": "noun",
+          "meaning": "① na. 【机】蝶形螺母\n   [网络] 螺纹旋紧型导线连接器",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html",
+          "matchType": "mention",
+          "matchedChinese": "旋紧"
+        }
+      ]
+    },
+    {
+      "query": "找不到路",
+      "target": "get lost",
+      "metadata": {
+        "query": "找不到路",
+        "total": 0,
+        "ranking": "global",
+        "relatedIntegrated": true
+      },
+      "results": []
+    },
+    {
+      "query": "迷路",
+      "target": "get lost",
+      "metadata": {
+        "query": "迷路",
+        "total": 14,
+        "ranking": "global",
+        "relatedIntegrated": true
+      },
+      "results": [
+        {
+          "term": "wander",
+          "partOfSpeech": "verb",
+          "meaning": "① vi. 游荡, 漫步, 徘徊, 迷路, 离题, 蜿蜒\n② vt. 在...漫游",
+          "source": "ECDICT · 已上线核心整理",
+          "license": "MIT and project editorial additions",
+          "url": "https://github.com/skywind3000/ECDICT",
+          "alternatives": [
+            {
+              "partOfSpeech": "verb",
+              "meaning": "① vi. 游荡, 漫步, 徘徊, 迷路, 离题, 蜿蜒\n② vt. 在...漫游",
+              "source": "ECDICT",
+              "license": "MIT",
+              "url": "https://github.com/skywind3000/ECDICT"
+            }
+          ]
+        },
+        {
+          "term": "stray",
+          "partOfSpeech": "noun · adjective · verb",
+          "meaning": "① n. 走失的家畜, 浪子\n② adj. 迷途的, 偶然的\n③ vi. 迷路, 彷徨, 流浪",
+          "source": "ECDICT · 已上线核心整理",
+          "license": "MIT and project editorial additions",
+          "url": "https://github.com/skywind3000/ECDICT",
+          "alternatives": [
+            {
+              "partOfSpeech": "noun · adjective · verb",
+              "meaning": "① n. 走失的家畜, 浪子\n② adj. 迷途的, 偶然的\n③ vi. 迷路, 彷徨, 流浪",
+              "source": "ECDICT",
+              "license": "MIT",
+              "url": "https://github.com/skywind3000/ECDICT"
+            }
+          ]
+        },
+        {
+          "term": "labyrinth",
+          "partOfSpeech": "noun",
+          "meaning": "① n. 迷宫, 难解事物, 迷路\n   [化] 迷宫; 曲径",
+          "source": "ECDICT",
+          "license": "MIT",
+          "url": "https://github.com/skywind3000/ECDICT"
+        },
+        {
+          "term": "maverick",
+          "partOfSpeech": "noun · verb",
+          "meaning": "① n. 未烙饲主印记的小牛, 持不同意见的人\n② vi. 迷路",
+          "source": "ECDICT",
+          "license": "MIT",
+          "url": "https://github.com/skywind3000/ECDICT"
+        },
+        {
+          "term": "get lost",
+          "partOfSpeech": "verb · interjection",
+          "meaning": "① 迷路,迷失方向",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html"
+        },
+        {
+          "term": "labyrinthine",
+          "partOfSpeech": "adjective",
+          "meaning": "① [医] 迷路的",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html"
+        },
+        {
+          "term": "lose",
+          "partOfSpeech": "verb",
+          "meaning": "① vt. 遗失, 损失, 丢失, 使失去, 错过, 浪费, 迷失, 使迷路, 输去, 使沉溺于\n② vi. 受损失, 失败",
+          "source": "ECDICT · 已上线核心整理",
+          "license": "MIT and project editorial additions",
+          "url": "https://github.com/skywind3000/ECDICT",
+          "alternatives": [
+            {
+              "partOfSpeech": "verb",
+              "meaning": "① vt. 遗失, 损失, 丢失, 使失去, 错过, 浪费, 迷失, 使迷路, 输去, 使沉溺于\n② vi. 受损失, 失败",
+              "source": "ECDICT",
+              "license": "MIT",
+              "url": "https://github.com/skywind3000/ECDICT"
+            },
+            {
+              "partOfSpeech": "verb",
+              "meaning": "1. verb：丢失；失去，不再拥有物品、机会、能力等，或找不到原有的东西。过去式、过去分词为 lost。\n2. verb：输掉；在比赛、竞争或争论中未获胜，可直接接比赛或用 lose to somebody。\n3. verb：减少；使体重、数量等降低，常用 lose weight；也可指失去时间、速度等。",
+              "source": "卓式原创释义（AI复核，精选义项）",
+              "license": "Project original content; AI-reviewed, not human-certified",
+              "url": "https://zhuodashuai.github.io/vocab/"
+            }
+          ],
+          "matchType": "compound",
+          "matchedChinese": "迷路"
+        },
+        {
+          "term": "ethmoid sinus",
+          "partOfSpeech": "noun",
+          "meaning": "① 筛迷路",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html",
+          "matchType": "compound",
+          "matchedChinese": "迷路"
+        },
+        {
+          "term": "labyrinthine artery",
+          "partOfSpeech": "noun",
+          "meaning": "① 迷路动脉，耳迷路动脉",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html",
+          "matchType": "compound",
+          "matchedChinese": "迷路"
+        },
+        {
+          "term": "labyrinthine vein",
+          "partOfSpeech": "noun",
+          "meaning": "① 迷路静脉",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html",
+          "matchType": "compound",
+          "matchedChinese": "迷路"
+        },
+        {
+          "term": "aquula",
+          "partOfSpeech": "",
+          "meaning": "① [医] 耳迷路淋巴液",
+          "source": "ECDICT",
+          "license": "MIT",
+          "url": "https://github.com/skywind3000/ECDICT",
+          "matchType": "compound",
+          "matchedChinese": "迷路"
+        },
+        {
+          "term": "internal auditory artery",
+          "partOfSpeech": "noun",
+          "meaning": "① [医]迷路动脉",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html",
+          "matchType": "compound",
+          "matchedChinese": "迷路"
+        },
+        {
+          "term": "membranous labyrinth",
+          "partOfSpeech": "noun",
+          "meaning": "① [医] 膜迷路",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html",
+          "matchType": "compound",
+          "matchedChinese": "迷路"
+        },
+        {
+          "term": "vestibular system",
+          "partOfSpeech": "noun",
+          "meaning": "① [医] 迷路系统",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html",
+          "matchType": "compound",
+          "matchedChinese": "迷路"
+        }
+      ]
+    },
+    {
+      "query": "临时顶班",
+      "target": "stand in for",
+      "metadata": {
+        "query": "临时顶班",
+        "total": 0,
+        "ranking": "global",
+        "relatedIntegrated": true
+      },
+      "results": []
+    },
+    {
+      "query": "临时代班",
+      "target": "stand in for",
+      "metadata": {
+        "query": "临时代班",
+        "total": 0,
+        "ranking": "global",
+        "relatedIntegrated": true
+      },
+      "results": []
+    },
+    {
+      "query": "收支平衡",
+      "target": "break even",
+      "metadata": {
+        "query": "收支平衡",
+        "total": 4,
+        "ranking": "global",
+        "relatedIntegrated": true
+      },
+      "results": [
+        {
+          "term": "balance of payment",
+          "partOfSpeech": "noun phrase",
+          "meaning": "① 收支平衡",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html"
+        },
+        {
+          "term": "balance of payments",
+          "partOfSpeech": "noun",
+          "meaning": "① 国际收支(表)\n   [法] 收支平衡, 收支差额, 收支顺差",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html"
+        },
+        {
+          "term": "aabc",
+          "partOfSpeech": "abbreviation",
+          "meaning": "① abbr. American Association of Bible Colleges 美国圣经学院协会; American Amateur Baseball Congress 美国业余棒球代表大会; Association for the Advancement of Blind Children <美国>盲童发展协会; Associated Air Balance Council 航空收支平衡理事会",
+          "source": "ECDICT",
+          "license": "MIT",
+          "url": "https://github.com/skywind3000/ECDICT",
+          "matchType": "mention",
+          "matchedChinese": "收支平衡"
+        },
+        {
+          "term": "break-even point",
+          "partOfSpeech": "noun",
+          "meaning": "① [经] 损益两平点, 收支平衡点, 保本点",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html",
+          "matchType": "compound",
+          "matchedChinese": "收支平衡"
+        }
+      ]
+    },
+    {
+      "query": "收支相抵",
+      "target": "break even",
+      "metadata": {
+        "query": "收支相抵",
+        "total": 2,
+        "ranking": "global",
+        "relatedIntegrated": true
+      },
+      "results": [
+        {
+          "term": "break even",
+          "partOfSpeech": "verb",
+          "meaning": "① 并列起跑, 得失相当\n   [经] 不赚不赔, 收支相抵",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html"
+        },
+        {
+          "term": "make ends meet",
+          "partOfSpeech": "verb",
+          "meaning": "① 量入为出,使收支相抵",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html",
+          "matchType": "compound",
+          "matchedChinese": "收支相抵"
+        }
+      ]
+    },
+    {
+      "query": "不赚不赔",
+      "target": "break even",
+      "metadata": {
+        "query": "不赚不赔",
+        "total": 1,
+        "ranking": "global",
+        "relatedIntegrated": true
+      },
+      "results": [
+        {
+          "term": "break even",
+          "partOfSpeech": "verb",
+          "meaning": "① 并列起跑, 得失相当\n   [经] 不赚不赔, 收支相抵",
+          "source": "原有释义＋词性校订",
+          "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+          "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html"
+        }
+      ]
+    },
+    {
+      "query": "长途汽车",
+      "target": "coach",
+      "metadata": {
+        "query": "长途汽车",
+        "total": 1,
+        "ranking": "global",
+        "relatedIntegrated": true
+      },
+      "results": [
+        {
+          "term": "coachload",
+          "partOfSpeech": "noun",
+          "meaning": "① n. 长途汽车的全体乘客",
+          "source": "ECDICT",
+          "license": "MIT",
+          "url": "https://github.com/skywind3000/ECDICT",
+          "matchType": "compound",
+          "matchedChinese": "长途汽车"
+        }
+      ]
+    },
+    {
+      "query": "长途客车",
+      "target": "coach",
+      "metadata": {
+        "query": "长途客车",
+        "total": 0,
+        "ranking": "global",
+        "relatedIntegrated": true
+      },
+      "results": []
+    }
+  ],
+  "oldSavedContexts": [
+    {
+      "term": "leftover",
+      "context": {
+        "term": "leftover",
+        "partOfSpeech": "noun · adjective",
+        "meaning": "n. 剩货, 残留物, 剩饭\na. 残余的"
+      },
+      "result": {
+        "term": "leftover",
+        "senses": [
+          {
+            "id": "example:leftover",
+            "partOfSpeech": "adjective",
+            "meaningZh": "剩余的；吃剩的",
+            "examples": [
+              {
+                "en": "We used the leftover rice to make lunch.",
+                "zh": "我们用剩饭做了午餐。"
+              }
+            ],
+            "reviewer": "AI/examples4_c",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "leftover",
+      "context": {
+        "term": "leftover",
+        "partOfSpeech": "noun · adjective",
+        "meaning": "① n. 剩货, 残留物, 剩饭\n② adj. 残余的"
+      },
+      "result": {
+        "term": "leftover",
+        "senses": [
+          {
+            "id": "example:leftover",
+            "partOfSpeech": "adjective",
+            "meaningZh": "剩余的；吃剩的",
+            "examples": [
+              {
+                "en": "We used the leftover rice to make lunch.",
+                "zh": "我们用剩饭做了午餐。"
+              }
+            ],
+            "reviewer": "AI/examples4_c",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "tighten",
+      "context": {
+        "term": "tighten",
+        "partOfSpeech": "verb",
+        "meaning": "vt. 勒紧, 使变紧\nvi. 变紧, 绷紧"
+      },
+      "result": {
+        "term": "tighten",
+        "senses": [
+          {
+            "id": "example:tighten",
+            "partOfSpeech": "verb",
+            "meaningZh": "拧紧；使变紧",
+            "examples": [
+              {
+                "en": "Tighten the screw until the shelf no longer wobbles.",
+                "zh": "拧紧螺丝，直到架子不再晃动。"
+              }
+            ],
+            "reviewer": "AI/examples_0003_b",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "tighten",
+      "context": {
+        "term": "tighten",
+        "partOfSpeech": "verb",
+        "meaning": "① vt. 勒紧, 使变紧\n② vi. 变紧, 绷紧"
+      },
+      "result": {
+        "term": "tighten",
+        "senses": [
+          {
+            "id": "example:tighten",
+            "partOfSpeech": "verb",
+            "meaningZh": "拧紧；使变紧",
+            "examples": [
+              {
+                "en": "Tighten the screw until the shelf no longer wobbles.",
+                "zh": "拧紧螺丝，直到架子不再晃动。"
+              }
+            ],
+            "reviewer": "AI/examples_0003_b",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "get lost",
+      "context": {
+        "term": "get lost",
+        "partOfSpeech": "verb · interjection",
+        "meaning": "迷路,迷失方向"
+      },
+      "result": {
+        "term": "get lost",
+        "senses": [
+          {
+            "id": "example:c65bbf2d85271ffa38cc73ef",
+            "partOfSpeech": "verb",
+            "meaningZh": "迷路",
+            "examples": [
+              {
+                "en": "Take a map so you do not get lost.",
+                "zh": "带上地图，免得迷路。"
+              }
+            ],
+            "reviewer": "AI/examples17_root",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "get lost",
+      "context": {
+        "term": "get lost",
+        "partOfSpeech": "verb · interjection",
+        "meaning": "① 迷路,迷失方向"
+      },
+      "result": {
+        "term": "get lost",
+        "senses": [
+          {
+            "id": "example:c65bbf2d85271ffa38cc73ef",
+            "partOfSpeech": "verb",
+            "meaningZh": "迷路",
+            "examples": [
+              {
+                "en": "Take a map so you do not get lost.",
+                "zh": "带上地图，免得迷路。"
+              }
+            ],
+            "reviewer": "AI/examples17_root",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "get lost",
+      "context": {
+        "term": "get lost",
+        "partOfSpeech": "",
+        "meaning": "迷路,迷失方向"
+      },
+      "result": {
+        "term": "get lost",
+        "senses": [
+          {
+            "id": "example:c65bbf2d85271ffa38cc73ef",
+            "partOfSpeech": "verb",
+            "meaningZh": "迷路",
+            "examples": [
+              {
+                "en": "Take a map so you do not get lost.",
+                "zh": "带上地图，免得迷路。"
+              }
+            ],
+            "reviewer": "AI/examples17_root",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "get lost",
+      "context": {
+        "term": "get lost",
+        "partOfSpeech": "",
+        "meaning": "① 迷路,迷失方向"
+      },
+      "result": {
+        "term": "get lost",
+        "senses": [
+          {
+            "id": "example:c65bbf2d85271ffa38cc73ef",
+            "partOfSpeech": "verb",
+            "meaningZh": "迷路",
+            "examples": [
+              {
+                "en": "Take a map so you do not get lost.",
+                "zh": "带上地图，免得迷路。"
+              }
+            ],
+            "reviewer": "AI/examples17_root",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "stand in for",
+      "context": {
+        "term": "stand in for",
+        "partOfSpeech": "verb",
+        "meaning": "替代,暂代,代理"
+      },
+      "result": {
+        "term": "stand in for",
+        "senses": [
+          {
+            "id": "example:cb120a5ac8aae6fd98415191",
+            "partOfSpeech": "verb",
+            "meaningZh": "暂代",
+            "examples": [
+              {
+                "en": "Could you stand in for the receptionist during her lunch break?",
+                "zh": "接待员午休时，你能暂时代替她吗？"
+              }
+            ],
+            "reviewer": "AI/examples17_root",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "stand in for",
+      "context": {
+        "term": "stand in for",
+        "partOfSpeech": "verb",
+        "meaning": "① 替代,暂代,代理"
+      },
+      "result": {
+        "term": "stand in for",
+        "senses": [
+          {
+            "id": "example:cb120a5ac8aae6fd98415191",
+            "partOfSpeech": "verb",
+            "meaningZh": "暂代",
+            "examples": [
+              {
+                "en": "Could you stand in for the receptionist during her lunch break?",
+                "zh": "接待员午休时，你能暂时代替她吗？"
+              }
+            ],
+            "reviewer": "AI/examples17_root",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "stand in for",
+      "context": {
+        "term": "stand in for",
+        "partOfSpeech": "",
+        "meaning": "替代,暂代,代理"
+      },
+      "result": {
+        "term": "stand in for",
+        "senses": [
+          {
+            "id": "example:cb120a5ac8aae6fd98415191",
+            "partOfSpeech": "verb",
+            "meaningZh": "暂代",
+            "examples": [
+              {
+                "en": "Could you stand in for the receptionist during her lunch break?",
+                "zh": "接待员午休时，你能暂时代替她吗？"
+              }
+            ],
+            "reviewer": "AI/examples17_root",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "stand in for",
+      "context": {
+        "term": "stand in for",
+        "partOfSpeech": "",
+        "meaning": "① 替代,暂代,代理"
+      },
+      "result": {
+        "term": "stand in for",
+        "senses": [
+          {
+            "id": "example:cb120a5ac8aae6fd98415191",
+            "partOfSpeech": "verb",
+            "meaningZh": "暂代",
+            "examples": [
+              {
+                "en": "Could you stand in for the receptionist during her lunch break?",
+                "zh": "接待员午休时，你能暂时代替她吗？"
+              }
+            ],
+            "reviewer": "AI/examples17_root",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "break even",
+      "context": {
+        "term": "break even",
+        "partOfSpeech": "verb",
+        "meaning": "并列起跑, 得失相当\n[经] 不赚不赔, 收支相抵"
+      },
+      "result": {
+        "term": "break even",
+        "senses": [
+          {
+            "id": "example:cd52b81a067c1bb9e715d9d3",
+            "partOfSpeech": "verb",
+            "meaningZh": "收支相抵",
+            "examples": [
+              {
+                "en": "The cafe hopes to break even soon.",
+                "zh": "咖啡馆希望很快实现收支平衡。"
+              }
+            ],
+            "reviewer": "AI/examples15_reviewer_b",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "break even",
+      "context": {
+        "term": "break even",
+        "partOfSpeech": "verb",
+        "meaning": "① 并列起跑, 得失相当\n   [经] 不赚不赔, 收支相抵"
+      },
+      "result": {
+        "term": "break even",
+        "senses": [
+          {
+            "id": "example:cd52b81a067c1bb9e715d9d3",
+            "partOfSpeech": "verb",
+            "meaningZh": "收支相抵",
+            "examples": [
+              {
+                "en": "The cafe hopes to break even soon.",
+                "zh": "咖啡馆希望很快实现收支平衡。"
+              }
+            ],
+            "reviewer": "AI/examples15_reviewer_b",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "break even",
+      "context": {
+        "term": "break even",
+        "partOfSpeech": "",
+        "meaning": "并列起跑, 得失相当\n[经] 不赚不赔, 收支相抵"
+      },
+      "result": {
+        "term": "break even",
+        "senses": [
+          {
+            "id": "example:cd52b81a067c1bb9e715d9d3",
+            "partOfSpeech": "verb",
+            "meaningZh": "收支相抵",
+            "examples": [
+              {
+                "en": "The cafe hopes to break even soon.",
+                "zh": "咖啡馆希望很快实现收支平衡。"
+              }
+            ],
+            "reviewer": "AI/examples15_reviewer_b",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "break even",
+      "context": {
+        "term": "break even",
+        "partOfSpeech": "",
+        "meaning": "① 并列起跑, 得失相当\n   [经] 不赚不赔, 收支相抵"
+      },
+      "result": {
+        "term": "break even",
+        "senses": [
+          {
+            "id": "example:cd52b81a067c1bb9e715d9d3",
+            "partOfSpeech": "verb",
+            "meaningZh": "收支相抵",
+            "examples": [
+              {
+                "en": "The cafe hopes to break even soon.",
+                "zh": "咖啡馆希望很快实现收支平衡。"
+              }
+            ],
+            "reviewer": "AI/examples15_reviewer_b",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "coach",
+      "context": {
+        "term": "coach",
+        "partOfSpeech": "noun · verb",
+        "meaning": "n. 四轮大马车, 教练\nvt. 训练, 指导\nvi. 坐马车旅行, 作指导"
+      },
+      "result": {
+        "term": "coach",
+        "senses": [
+          {
+            "id": "example:coach",
+            "partOfSpeech": "noun",
+            "meaningZh": "教练",
+            "examples": [
+              {
+                "en": "The coach demonstrated how to hold the racket.",
+                "zh": "教练示范了如何握球拍。"
+              }
+            ],
+            "reviewer": "AI/examples_0003_c",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    },
+    {
+      "term": "coach",
+      "context": {
+        "term": "coach",
+        "partOfSpeech": "noun · verb",
+        "meaning": "① n. 四轮大马车, 教练\n② vt. 训练, 指导\n③ vi. 坐马车旅行, 作指导"
+      },
+      "result": {
+        "term": "coach",
+        "senses": [
+          {
+            "id": "example:coach",
+            "partOfSpeech": "noun",
+            "meaningZh": "教练",
+            "examples": [
+              {
+                "en": "The coach demonstrated how to hold the racket.",
+                "zh": "教练示范了如何握球拍。"
+              }
+            ],
+            "reviewer": "AI/examples_0003_c",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "privateFieldsUnchanged": true
+    }
+  ],
+  "proposedPositiveRows": [
+    {
+      "term": "leftover",
+      "partOfSpeech": "noun",
+      "meaning": "① （食物义，通常用复数 leftovers）剩饭；剩菜；一餐后留下、尚未吃完的食物。",
+      "englishDefinition": "Uneaten food left when a meal has finished, usually described with the plural leftovers.",
+      "chineseAliases": [
+        "剩菜",
+        "剩饭"
+      ],
+      "englishForms": [],
+      "en": "We packed the leftovers from dinner for tomorrow's lunch.",
+      "zh": "我们把晚餐剩下的饭菜打包，留作明天的午饭。",
+      "references": [
+        "https://dictionary.cambridge.org/dictionary/english/leftovers"
+      ],
+      "exampleReviewer": null,
+      "dictionarySource": "卓式词典·义项补充",
+      "exampleSource": "原创学习例句"
+    },
+    {
+      "term": "tighten",
+      "partOfSpeech": "verb",
+      "meaning": "① 拧紧；使螺丝或旋盖等固定得更紧、更牢。",
+      "englishDefinition": "To turn a screw or screw-on lid so it is held more firmly in place.",
+      "chineseAliases": [
+        "拧紧",
+        "旋紧"
+      ],
+      "englishForms": [],
+      "en": "Please tighten the loose screw on the cupboard handle.",
+      "zh": "请把橱柜把手上松动的螺丝拧紧。",
+      "references": [
+        "https://www.oxfordlearnersdictionaries.com/definition/english/tighten"
+      ],
+      "exampleReviewer": null,
+      "dictionarySource": "卓式词典·义项补充",
+      "exampleSource": "原创学习例句"
+    },
+    {
+      "term": "get lost",
+      "partOfSpeech": "verb",
+      "meaning": "① 迷路；迷失方向，找不到前往目的地或返回的路线。",
+      "englishDefinition": "To become unable to identify the route needed to reach a place or return.",
+      "chineseAliases": [
+        "找不到路",
+        "迷路"
+      ],
+      "englishForms": [],
+      "en": "We got lost after taking the wrong exit from the station.",
+      "zh": "我们从车站走错出口后迷路了。",
+      "references": [
+        "https://dictionary.cambridge.org/dictionary/english/get-lost?topic=difficult-to-understand"
+      ],
+      "exampleReviewer": null,
+      "dictionarySource": "卓式词典·义项补充",
+      "exampleSource": "原创学习例句"
+    },
+    {
+      "term": "stand in for",
+      "partOfSpeech": "verb",
+      "meaning": "① 临时代班；在某人暂时无法到岗时，代其履行工作职责。",
+      "englishDefinition": "To temporarily carry out an unavailable person’s work duties.",
+      "chineseAliases": [
+        "临时顶班",
+        "临时代班"
+      ],
+      "englishForms": [],
+      "en": "Mina will stand in for me during tomorrow's morning shift.",
+      "zh": "明天的早班将由米娜临时替我值班。",
+      "references": [
+        "https://dictionary.cambridge.org/dictionary/english/stand-in?topic=replacing-and-exchanging"
+      ],
+      "exampleReviewer": null,
+      "dictionarySource": "卓式词典·义项补充",
+      "exampleSource": "原创学习例句"
+    },
+    {
+      "term": "break even",
+      "partOfSpeech": "verb",
+      "meaning": "① 收支平衡；收入刚好抵消成本，既不盈利也不亏损。",
+      "englishDefinition": "To finish an activity with income equal to its costs, leaving neither a profit nor a loss.",
+      "chineseAliases": [
+        "收支平衡",
+        "收支相抵",
+        "不赚不赔"
+      ],
+      "englishForms": [],
+      "en": "With income and costs both at $600, the stall managed to break even.",
+      "zh": "收入和成本同为600美元，因此这个摊位刚好收支平衡。",
+      "references": [
+        "https://dictionary.cambridge.org/us/dictionary/english/break-even"
+      ],
+      "exampleReviewer": null,
+      "dictionarySource": "卓式词典·义项补充",
+      "exampleSource": "原创学习例句"
+    },
+    {
+      "term": "coach",
+      "partOfSpeech": "noun",
+      "meaning": "① （主要英式）长途客车；供较长距离或团体旅行使用的大型载客汽车。",
+      "englishDefinition": "A large passenger bus for longer journeys or organised group trips, especially in British usage.",
+      "chineseAliases": [
+        "长途汽车",
+        "长途客车"
+      ],
+      "englishForms": [],
+      "en": "The coach stopped at a motorway service area halfway through the journey.",
+      "zh": "长途客车在行程过半时停靠了一处高速公路服务区。",
+      "references": [
+        "https://dictionary.cambridge.org/dictionary/essential-british-english/coach"
+      ],
+      "exampleReviewer": null,
+      "dictionarySource": "卓式词典·义项补充",
+      "exampleSource": "原创学习例句"
+    }
+  ]
+}

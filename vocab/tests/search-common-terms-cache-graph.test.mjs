@@ -5,7 +5,8 @@ import test from 'node:test';
 import {restoreLifeCoverageShell,restoreLifeCoverageServiceWorkerShell} from '../../tooling/tests/helpers/life-coverage-shell.mjs';
 import {restoreSearchCommonTermsShell} from '../../tooling/tests/helpers/search-common-terms-shell.mjs';
 import {restoreChineseQueryCacheShell} from '../../tooling/tests/helpers/chinese-query-cache-shell.mjs';
-const read=async file=>{const text=await readFile(new URL('../'+file,import.meta.url),'utf8');return file==='sw.js'?restoreLifeCoverageServiceWorkerShell(text):restoreLifeCoverageShell(file,text);};
+import {readPublished125Asset} from '../../tooling/tests/helpers/published125-raw.mjs';
+const read=async file=>{const text=await readPublished125Asset(file);return file==='sw.js'?restoreLifeCoverageServiceWorkerShell(text):restoreLifeCoverageShell(file,text);};
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const names=['personal-app-v108','owner-app-v108','dictionary-entry-v109','dictionary-app-v109','dictionary-app',
   'library-lookup-controller','library-lookup-ui','personal-lookup-flow','dictionary-suggestions','expanded-dictionary',

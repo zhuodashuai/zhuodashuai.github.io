@@ -1,3 +1,4 @@
+import {readPublished125Asset} from '../../tooling/tests/helpers/published125-raw.mjs';
 import {restoreSearchRelease125AssetIfCurrent} from '../../tooling/tests/helpers/search-release-125-shell.mjs';
 import {restoreSearchCommonTermsShell} from '../../tooling/tests/helpers/search-common-terms-shell.mjs';
 import {restoreLifeCoverageServiceWorkerShell} from '../../tooling/tests/helpers/life-coverage-shell.mjs';
@@ -9,7 +10,7 @@ import {createHash} from 'node:crypto';
 import {restoreChineseQueryCacheShell} from '../../tooling/tests/helpers/chinese-query-cache-shell.mjs';
 import {restoreSearchCoverageFollowupShell} from '../../tooling/tests/helpers/search-coverage-followup-shell.mjs';
 const sha=value=>createHash('sha256').update(value).digest('hex');
-const read=async name=>{const text=restoreSearchRelease125AssetIfCurrent(name,await readFile(new URL('../'+name,import.meta.url),'utf8'));return name==='sw.js'?restoreLifeCoverageServiceWorkerShell(text):text;};
+const read=async name=>{const text=restoreSearchRelease125AssetIfCurrent(name,await readPublished125Asset(name));return name==='sw.js'?restoreLifeCoverageServiceWorkerShell(text):text;};
 // Keep the historical non-root URL subset/hashes unchanged; the new common-terms
 // graph gate independently parses the complete literal array, including './'.
 const sw=await read('sw.js');
@@ -74,7 +75,7 @@ test('cache corruption reload bypasses stored packets while private APIs remain 
  assert.match(sw.slice(reload,reload+460),/reloadPublicShard\(request, event\)/u);
 });
 
-test('current118 imports are explicit and archived104,114 andplan-only95 edges stay finite',async()=>{
+test('historical118 imports are explicit and archived104,114 andplan-only95 edges stay finite',async()=>{
  for(const[file,targets]of[
   ['js/dictionary-entry-v109.js',['./dictionary-app-v109.js?v=118','./dictionary-offline-warm-v108.js?v=118']],
   ['js/dictionary-app-v109.js',['./expanded-dictionary.js?v=118','./dictionary-suggestions.js?v=118']],

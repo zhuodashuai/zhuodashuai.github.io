@@ -113,6 +113,7 @@ export function createPersonalApi({ fetchImpl = globalThis.fetch, timeoutMs = 20
     folderEntries: (id, body, csrfToken, options) => request(`${folderPath(id)}/entries`, { ...folderOptions(options), method: "POST", body, csrfToken }),
     learning: (options) => request("/learning", options),
     select: (body, csrfToken, options) => request("/selections", { ...options, method: "POST", body, csrfToken }),
+    selectDictionary: (body, csrfToken, options) => request("/dictionary-selections", { ...options, method: "POST", body, csrfToken }),
     review: (id, body, csrfToken, options) => request(entryPath(id).replace("/entries/", "/reviews/"), { ...options, method: "POST", body, csrfToken }),
     add: (body, csrfToken, options) => request("/entries", { ...options, method: "POST", body, csrfToken }),
     update: (id, body, csrfToken, options) => request(entryPath(id), { ...options, method: "PUT", body, csrfToken }),

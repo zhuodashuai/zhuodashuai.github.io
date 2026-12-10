@@ -8,7 +8,8 @@ import {loadHistorical941Kernel} from '../../tooling/tests/helpers/historical-qu
 import {SEARCH_MATCH_CONTEXT_URLS,restoreSearchMatchContextShell,restoreSearchMatchContextServiceWorkerShell,restoreSearchMatchContextAssetIfCurrent} from '../../tooling/tests/helpers/search-match-context-shell.mjs';
 import {restoreLifeCoverageShell,restoreLifeCoverageServiceWorkerShell} from '../../tooling/tests/helpers/life-coverage-shell.mjs';
 import {restoreSavedCardSearchAssetIfCurrent} from '../../tooling/tests/helpers/saved-card-search-shell.mjs';
-const read=async file=>restoreSavedCardSearchAssetIfCurrent(file,await readFile(new URL('../'+file,import.meta.url),'utf8'));
+import {readPublished125Asset} from '../../tooling/tests/helpers/published125-raw.mjs';
+const read=async file=>restoreSavedCardSearchAssetIfCurrent(file,await readPublished125Asset(file));
 const sha=value=>createHash('sha256').update(value).digest('hex');
 const urls=text=>JSON.parse('['+text.match(/const SHELL = \[([\s\S]*?)\];/u)[1].replace(/\/\/[^\r\n]*/gu,'').trim().replace(/,$/u,'')+']');
 

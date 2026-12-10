@@ -1,10 +1,9 @@
-import {restoreSearchRelease125AssetIfCurrent} from '../../tooling/tests/helpers/search-release-125-shell.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFile } from "node:fs/promises";
 import { personalWordbookUrl, OWNER_ADMIN_URL } from "../js/runtime-config.js";
 
-const source = async (path) => restoreSearchRelease125AssetIfCurrent(path.replace(/^\.\.\//u,''),await readFile(new URL(path, import.meta.url), "utf8"));
+const source = path => readFile(new URL(path, import.meta.url), "utf8");
 
 test("private login always uses the fixed auth origin, never an arbitrary copied Pages host", () => {
   const canonical = new URL("personal.html", OWNER_ADMIN_URL).href;
@@ -62,7 +61,7 @@ test("basic member dictionary never imports a provider pipeline or an owner AI c
   const core = await source("../js/core-dictionary.js");
   const html = await source("../personal.html");
   assert.match(app, /import \{ lookupPersonalDictionary, preloadPersonalDictionary, searchPersonalDictionaryChinese \} from "\.\/personal-dictionary\.js\?v=97"/);
-  assert.match(app, /import \{ lookupPersonalDictionaryFast \} from "\.\/personal-lookup-flow\.js\?v=118"/);
+  assert.match(app, /import \{ lookupPersonalDictionaryFast \} from "\.\/personal-lookup-flow\.js\?v=126"/);
   assert.match(dictionary, /member-dictionary-manifest/);
   assert.doesNotMatch(app + dictionary + flow, /from ["'][^"']*(?:services|owner-api|workflow)\.js|organizeWithAi|freedictionaryapi|mymemory|languagetool|api\.openai|api\.anthropic/iu);
   assert.match(core, /new URL\("\.\.\/data\/ecdict-core\.json", import\.meta\.url\)/);

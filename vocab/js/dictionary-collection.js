@@ -1,4 +1,5 @@
 import { normalizeEnglish, validateEnglishInput, validatePublicEntry } from "./wordbook-schema.js?v=82";
+import { checkedDictionarySelection, dictionaryCollectionIdentity, confirmedScopedPublicSense } from './query-scoped-collection.js?v=126';
 
 export function automaticDictionaryCollection(query, response) {
   if (typeof query !== "string" || /\p{Script=Han}/u.test(query) || !response || response.hasMore || response.results?.length !== 1) return false;
@@ -11,12 +12,13 @@ export function createDictionaryCollector({ collect, onChange = () => {}, newId 
   const mutations = new Map();
   let generation = 0, controller = null;
   function cancel() { generation++; controller?.abort(); controller = null; }
-  async function save(term, { userId, csrfToken, isCurrent = () => true } = {}) {
+  async function save(term, { userId, csrfToken, isCurrent = () => true, selection: inputSelection } = {}) {
+    let selection; try { selection = checkedDictionarySelection(term, inputSelection); } catch { return false; }
     cancel();
     const current = generation, abort = new AbortController(); controller = abort;
-    const key = `${userId}:${normalizeEnglish(term)}`;
+    const key = `${userId}:${dictionaryCollectionIdentity(term, selection)}`;
     if (!mutations.has(key)) mutations.set(key, newId());
-    const body = { term, mutationId: mutations.get(key) };
+    const body = { term, mutationId: mutations.get(key), ...(selection ? { selection } : {}) };
     const active = () => current === generation && !abort.signal.aborted && isCurrent();
     if (!active()) return false;
     onChange({ phase: "saving", term, message: "正在收录到公开词库…" });
@@ -29,8 +31,12 @@ export function createDictionaryCollector({ collect, onChange = () => {}, newId 
       if (["suggested", "accepted"].includes(entry.correction.status)) aliases.push(entry.correction.suggestion);
       if (typeof value.added !== "boolean" || !/^[a-f0-9]{40}$/i.test(value.sha || "")
         || !aliases.some(alias => normalizeEnglish(alias) === normalizeEnglish(term))) throw new Error("公开收录结果尚未完整确认，请重试核对。");
+      if (selection && (typeof value.senseAdded !== 'boolean' || dictionaryCollectionIdentity(term, value.selection) !== dictionaryCollectionIdentity(term, selection)
+        || !confirmedScopedPublicSense(entry, selection))) throw new Error('所选义项尚未完整确认，请重试核对。');
       mutations.delete(key);
-      onChange({ phase: "saved", term, entry, message: value.added ? "已收录到卓的公开词库。" : "公开词库已经收录；原有内容已保留。" });
+      onChange({ phase: "saved", term, entry, ...(selection ? { selection: { ...selection }, senseAdded: value.senseAdded } : {}),
+        message: selection ? value.senseAdded ? '已添加义项；原有内容已保留。' : '这个义项已在公开词库。'
+          : value.added ? "已收录到卓的公开词库。" : "公开词库已经收录；原有内容已保留。" });
       return true;
     } catch (error) {
       if (active()) onChange({ phase: "error", term, message: `公开收录尚未确认：${error.message || "请稍后重试。"}`, error });
@@ -48,7 +54,7 @@ export function createDictionaryCollectionQueue({ collect, onChange = () => {}, 
   let userId = null, generation = 0, runner = null, paused = false;
   const pending = item => item.phase === "queued" || item.phase === "saving";
   function snapshot() {
-    const rows = [...items.values()].map(({ term, phase, message }) => ({ term, phase, message }));
+    const rows = [...items.values()].map(({ term, phase, message, selection }) => ({ term, phase, message, ...(selection ? { selection: { ...selection } } : {}) }));
     return { userId, items: rows, pendingCount: rows.filter(pending).length,
       failedCount: rows.filter(item => item.phase === "error").length };
   }
@@ -57,7 +63,8 @@ export function createDictionaryCollectionQueue({ collect, onChange = () => {}, 
     // The observer gets public confirmation only, never a transport error, CSRF
     // token, idempotency key, account callback or AbortController.
     try { onChange({ term: item?.term || "", phase: item?.phase || "idle", message: item?.message || "",
-      ...(entry ? { entry, added: item.added } : {}), ...(authenticationRequired ? { authenticationRequired: true } : {}), ...state }); } catch { /* Observers cannot change write authority. */ }
+      ...(entry ? { entry, added: item.added, ...(item.selection ? { selection: { ...item.selection }, senseAdded: item.senseAdded } : {}) } : item?.selection ? { selection: { ...item.selection } } : {}),
+      ...(authenticationRequired ? { authenticationRequired: true } : {}), ...state }); } catch { /* Observers cannot change write authority. */ }
   }
   function current(options) {
     try { return typeof options?.isCurrent === "function" && options.isCurrent() === true; }
@@ -90,13 +97,15 @@ export function createDictionaryCollectionQueue({ collect, onChange = () => {}, 
     changed.forEach((item, index) => publish(item, undefined, index === 0 && authenticationRequired));
   }
   function pause() { stop("登录重新确认后可重试，结果尚未确认。"); }
-  function confirmation(value, term) {
+  function confirmation(value, term, selection) {
     const entry = validatePublicEntry(value?.entry);
     const aliases = [entry.term, entry.standardForm, entry.correction.chosen];
     if (["suggested", "accepted", "kept"].includes(entry.correction.status)) aliases.push(entry.correction.original);
     if (["suggested", "accepted"].includes(entry.correction.status)) aliases.push(entry.correction.suggestion);
     if (typeof value.added !== "boolean" || !/^[a-f0-9]{40}$/i.test(value.sha || "")
       || !aliases.some(alias => normalizeEnglish(alias) === normalizeEnglish(term))) throw new Error("Unconfirmed collection");
+    if (selection && (typeof value.senseAdded !== 'boolean' || dictionaryCollectionIdentity(term, value.selection) !== dictionaryCollectionIdentity(term, selection)
+      || !confirmedScopedPublicSense(entry, selection))) throw new Error('Unconfirmed selected sense');
     return entry;
   }
   async function drain() {
@@ -116,15 +125,17 @@ export function createDictionaryCollectionQueue({ collect, onChange = () => {}, 
         item.phase = "saving"; item.message = "正在收录到公开词库…"; publish(item);
         try {
           if (!active()) return;
-          const value = await collect({ term: item.term, mutationId: item.mutationId },
+          const value = await collect({ term: item.term, mutationId: item.mutationId, ...(item.selection ? { selection: { ...item.selection } } : {}) },
             { signal: controller.signal, csrfToken: options.csrfToken });
           if (!active()) {
             if (activeRunner.generation === generation) stop("登录重新确认后可重试，结果尚未确认。");
             return;
           }
-          const entry = confirmation(value, item.term);
+          const entry = confirmation(value, item.term, item.selection);
           item.added = value.added;
-          item.phase = "saved"; item.message = value.added ? "已收录到卓的公开词库。" : "公开词库已经收录；原有内容已保留。";
+          if (item.selection) item.senseAdded = value.senseAdded;
+          item.phase = "saved"; item.message = item.selection ? value.senseAdded ? '已添加义项；原有内容已保留。' : '这个义项已在公开词库。'
+            : value.added ? "已收录到卓的公开词库。" : "公开词库已经收录；原有内容已保留。";
           forgetCredentials(item); finish(item, true); publish(item, entry);
         } catch (error) {
           if (!active()) {
@@ -146,7 +157,8 @@ export function createDictionaryCollectionQueue({ collect, onChange = () => {}, 
     if (!validOptions(options)) return Promise.resolve(false);
     let term;
     try { term = validateEnglishInput(input); } catch { return Promise.resolve(false); }
-    const key = `${options.userId}:${normalizeEnglish(term)}`;
+    let selection; try { selection = checkedDictionarySelection(term, options.selection); } catch { return Promise.resolve(false); }
+    const key = `${options.userId}:${dictionaryCollectionIdentity(term, selection)}`;
     const existing = items.get(key);
     if (existing && existing.phase !== "saved") return existing.promise;
     if (existing) items.delete(key);
@@ -163,7 +175,7 @@ export function createDictionaryCollectionQueue({ collect, onChange = () => {}, 
     try { mutationId = newId(); } catch { return Promise.resolve(false); }
     if (typeof mutationId !== "string" || mutationId.length < 12 || mutationId.length > 180 || !/^[A-Za-z0-9._:-]+$/u.test(mutationId)) return Promise.resolve(false);
     userId = options.userId;
-    const item = { key, term, mutationId, phase: "queued", message: "", options: null, controller: null, promise: null, resolve: null };
+    const item = { key, term, mutationId, ...(selection ? { selection } : {}), phase: "queued", message: "", options: null, controller: null, promise: null, resolve: null };
     items.set(key, item);
     if (paused) {
       makeAttempt(item, options); item.phase = "error"; item.message = "队列已暂停，请手动重试。";

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "kind": "fixed-schema2-packet-origin",
+  "file": "tooling/dictionary/query-cache-origins/4497ffbbad7fe1bf8e739fd871a77b7408540db6aded8cad58a49961197f3259/release.js",
+  "sha256": "092706de267239d91d87275f747c69c6994447262e4ec5bde6db92fa65d8027b",
+  "bytes": 451597,
+  "origin": {
+    "buildVersion": "4497ffbbad7fe1bf8e739fd871a77b7408540db6aded8cad58a49961197f3259",
+    "dictionaryVersion": "cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644",
+    "sourceManifestSha256": "2ef468b0443d76996e31fb910a904a3e05cb677d695715cfc325ad46c8a8bf3f",
+    "engineBinding": "906404e880562a13d1889876bc21951ef287aa8d0e7a4ec48713fe11f3e61a0d",
+    "releaseFileSha256": "092706de267239d91d87275f747c69c6994447262e4ec5bde6db92fa65d8027b",
+    "selectionSources": [
+      {
+        "file": "vocab/data/ecdict-core.json",
+        "sha256": "eb430465c024ce3fd6c1ace668eb437135ed8b52ecffcacf8be05b49e070f5f6",
+        "bytes": 1963099,
+        "entries": 7502,
+        "license": "MIT"
+      }
+    ]
+  },
+  "kernelProvenance": {
+    "file": "tooling/dictionary/query-cache-origins/4497ffbbad7fe1bf8e739fd871a77b7408540db6aded8cad58a49961197f3259/kernel/provenance.json",
+    "bytes": 10157,
+    "sha256": "f8dd303449a14c3c81cfcbb1f93713eea03d4282f905b75a3b2869b228658d1b"
+  },
+  "flattenedPacketOrigins": [
+    {
+      "buildVersion": "941690147b97bfd319bda06acf260e0d2c68968f96d44e67d68c43926ef7e8b4",
+      "dictionaryVersion": "cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644",
+      "sourceManifestSha256": "2ef468b0443d76996e31fb910a904a3e05cb677d695715cfc325ad46c8a8bf3f",
+      "engineBinding": "81a773934d49ddc17a157e06e208026fc5760ea8389ab5b6ca897c542a5da28e",
+      "releaseFileSha256": "ac57572f62c413787165ba041a69e14ee517e19db854adea45cbe10ab64c80ef",
+      "selectionSources": [
+        {
+          "file": "vocab/data/ecdict-core.json",
+          "sha256": "eb430465c024ce3fd6c1ace668eb437135ed8b52ecffcacf8be05b49e070f5f6",
+          "bytes": 1963099,
+          "entries": 7502,
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "buildVersion": "4497ffbbad7fe1bf8e739fd871a77b7408540db6aded8cad58a49961197f3259",
+      "dictionaryVersion": "cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644",
+      "sourceManifestSha256": "2ef468b0443d76996e31fb910a904a3e05cb677d695715cfc325ad46c8a8bf3f",
+      "engineBinding": "906404e880562a13d1889876bc21951ef287aa8d0e7a4ec48713fe11f3e61a0d",
+      "releaseFileSha256": "092706de267239d91d87275f747c69c6994447262e4ec5bde6db92fa65d8027b",
+      "selectionSources": [
+        {
+          "file": "vocab/data/ecdict-core.json",
+          "sha256": "eb430465c024ce3fd6c1ace668eb437135ed8b52ecffcacf8be05b49e070f5f6",
+          "bytes": 1963099,
+          "entries": 7502,
+          "license": "MIT"
+        }
+      ]
+    }
+  ]
+}

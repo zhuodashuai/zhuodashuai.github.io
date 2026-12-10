@@ -2,26 +2,28 @@ import { personalWordbookUrl } from "./runtime-config.js?v=77";
 import { copyPublicNavigationContext } from "./app-navigation.js?v=107";
 import { setupPwa } from "./pwa.js?v=77";
 import { normalizeEnglish, normalizePublicSearchQuery } from "./wordbook-schema.js?v=82";
-import { createPersonalApi } from "./personal-api.js?v=100";
+import { createPersonalApi } from "./personal-api.js?v=126";
 import {
   createPersonalDraftStore, createPersonalExpiryTimer, createPersonalMutationTracker, createPersonalSessionScope,
   isPersonalDraftDirty, personalDraft, serializePersonalExport,
   validatePersonalEntry, validatePersonalInput, validatePersonalList,
   validatePersonalPassword, validatePersonalSession, validatePersonalUsername
-} from "./personal-storage.js?v=82";
+} from "./personal-storage.js?v=126";
 import { alreadySelectedSource, contextualizePersonalEntry, fetchPersonalPublicCatalog, filterPersonalEntries,
-  personalCollectionCatalog, personalSourceContext, publicSelectionCatalog, publicSelectionEntries, selectionPayload } from "./personal-selection.js?v=82";
-import { personalRecentHistory, personalStudyQueue, personalStudySummary, validatePersonalLearning, validatePersonalReview } from "./personal-study.js?v=77";
+  personalCollectionCatalog, personalSourceContext, publicSelectionCatalog, publicSelectionEntries, selectionPayload } from "./personal-selection.js?v=126";
+import { personalRecentHistory, personalStudyQueue, personalStudySummary, validatePersonalLearning, validatePersonalReview } from "./personal-study.js?v=126";
 import { lookupPersonalDictionary, preloadPersonalDictionary, searchPersonalDictionaryChinese } from "./personal-dictionary.js?v=97";
-import { lookupPersonalDictionaryFast } from "./personal-lookup-flow.js?v=125";
-import { mergePersonalDictionaryPage } from "./personal-lookup-flow.js?v=125";
-import { automaticDictionaryCollection, createDictionaryCollectionQueue } from "./dictionary-collection.js?v=98";
-import { searchExpandedDictionary, searchRelatedChineseDictionary, preloadExpandedDictionary } from "./expanded-dictionary.js?v=125";
+import { lookupPersonalDictionaryFast } from "./personal-lookup-flow.js?v=126";
+import { mergePersonalDictionaryPage } from "./personal-lookup-flow.js?v=126";
+import { automaticDictionaryCollection, createDictionaryCollectionQueue } from "./dictionary-collection.js?v=126";
+import { queryScopedCollectionPlan } from './query-scoped-senses.js?v=126';
+import { dictionaryCollectionIdentity, confirmedScopedPrivateSelection, scopedPrivateMeaningViews, scopedPrivateMeaningText, scopedPublicMeaningText, renderScopedPrivateSenses, isScopedPrivateContext } from './query-scoped-collection.js?v=126';
+import { searchExpandedDictionary, searchRelatedChineseDictionary, preloadExpandedDictionary } from "./expanded-dictionary.js?v=126";
 import { createPersonalSpellingSuggestions } from "./personal-spelling.js?v=119";
 import { matchesChineseSearchEntry } from "./chinese-search.js?v=95";
 import { createDictionaryPrefill, dictionaryQueryFromHash } from "./dictionary-navigation.js?v=80";
 import { createDictionaryExamplesSection } from "./dictionary-examples-ui.js?v=96";
-import { ownerPublicEntries, publicEntryUrl, reconcileOwnerPublicConfirmations } from "./owner-public-library.js?v=124";
+import { ownerPublicEntries, publicEntryUrl, reconcileOwnerPublicConfirmations } from "./owner-public-library.js?v=126";
 import { normalizeEntrySort, sortWordbookEntries } from "./entry-sort.js?v=100";
 import { createPersonalFolderMutation, filterPersonalFolderEntries, serializePersonalFolderExport,
   validatePersonalFolderName, validatePersonalFolderResult, validatePersonalFolders } from "./personal-folders.js?v=100";
@@ -91,6 +93,18 @@ const dictionarySpelling = createPersonalSpellingSuggestions({
   },
   onChange: renderDictionarySuggestions
 });
+function selectedDictionaryIdentity(result) {
+  const plan = result && queryScopedCollectionPlan(result);
+  return result ? dictionaryCollectionIdentity(result.term, plan?.selection || undefined) : '';
+}
+function privateSelectedSense(entry, selection) {
+  return scopedPrivateMeaningViews(entry).some(row => row.selection.id === selection?.id && row.selection.rowSha256 === selection?.rowSha256);
+}
+function scopedSenseContainer(id, after) {
+  let container = $(id);
+  if (!container) { container = document.createElement('section'); container.id = id; container.className = 'detail-sense-list'; after.after(container); }
+  return container;
+}
 const dictionaryCollector = createDictionaryCollectionQueue({
   collect: (body, { signal, csrfToken }) => api.collectDictionary(body, csrfToken, { signal }),
   onChange(value) {
@@ -101,7 +115,8 @@ const dictionaryCollector = createDictionaryCollectionQueue({
       renderOwnerPublic();
     }
     if (state.phase === "ready" && state.authType === "github-owner" && state.dictionaryResult
-      && normalizeEnglish(value.term || "") === normalizeEnglish(state.dictionaryResult.term)) {
+      && normalizeEnglish(value.term || "") === normalizeEnglish(state.dictionaryResult.term)
+      && dictionaryCollectionIdentity(value.term, value.selection) === selectedDictionaryIdentity(state.dictionaryResult)) {
       state.dictionaryCollectionPhase = value.phase;
       $("member-dictionary-collection-status").hidden = false;
       $("member-dictionary-collection-status").textContent = value.message;
@@ -345,6 +360,7 @@ function clearPasswords() {
 function clearPrivateDom() {
   clearFolders();
   detailLearningExamples.clear();
+  for (const id of ['member-detail-scoped-senses', 'member-study-scoped-senses']) { const section = $(id); if (section) { section.replaceChildren(); section.hidden = true; } }
   resetDictionary();
   dictionaryComposing = false;
   $("member-dictionary-term").value = "";
@@ -760,7 +776,7 @@ function showDictionaryResult(result) {
   $("member-dictionary-pos").textContent = result.partOfSpeech || "词性未标注";
   $("member-dictionary-meaning").textContent = result.meaning;
   $("member-dictionary-result").hidden = false;
-  const queued = dictionaryCollector.snapshot().items.find(item => item.phase !== "saved" && normalizeEnglish(item.term) === normalizeEnglish(result.term));
+  const queued = dictionaryCollector.snapshot().items.find(item => item.phase !== "saved" && dictionaryCollectionIdentity(item.term, item.selection) === selectedDictionaryIdentity(result));
   if (state.authType === "github-owner" && queued) {
     state.dictionaryCollectionPhase = queued.phase;
     $("member-dictionary-collection-status").hidden = false;
@@ -769,7 +785,9 @@ function showDictionaryResult(result) {
     const saved = ownerPublicConfirmations.find(item => normalizeEnglish(item.entry.term) === normalizeEnglish(result.term));
     if (queued.phase === "saved" && saved) $("member-dictionary-public-link").href = publicEntryUrl(saved.entry.id);
   }
-  const alreadySaved = state.entriesLoaded && state.entries.some(entry => entry.normalized === normalizeEnglish(result.term));
+  const plan = queryScopedCollectionPlan(result);
+  const alreadySaved = state.entriesLoaded && state.entries.some(entry => entry.normalized === normalizeEnglish(result.term)
+    && (!plan || plan.selection && privateSelectedSense(entry, plan.selection)));
   const destination = state.authType === "github-owner" ? "公开收录后可在下方词本找到" : alreadySaved ? "已在你的词本中，不会重复添加" : "查询不会自动加入词本";
   const contextual = result.matchType === "mention" || result.matchType === "compound";
   const matchNote = contextual
@@ -957,6 +975,7 @@ function useDictionaryResult() {
     return;
   }
   if (state.phase !== "ready" || !state.user || state.entryBusy || state.listBusy || !state.entriesLoaded || !result) return;
+  if (queryScopedCollectionPlan(result)) { void saveDictionaryToFolder(); return; }
   const existing = state.entries.find(entry => entry.normalized === normalizeEnglish(result.term));
   if (existing) {
     $("member-dictionary-status").textContent = "这个词已经在你的词本中，不会重复添加或覆盖自己的释义和备注。";
@@ -1001,6 +1020,20 @@ async function saveDictionaryToFolder() {
   let entry = state.entries.find(value => value.normalized === normalizeEnglish(result.term));
   state.entryBusy = true; renderChrome();
   try {
+    const plan = queryScopedCollectionPlan(result);
+    if (plan && !plan.selection) throw new Error('所选义项尚未核对；没有保存为其他释义。');
+    if (plan?.selection && (!entry || !privateSelectedSense(entry, plan.selection))) {
+      const payload = { term: result.term, selection: plan.selection };
+      const slot = 'dictionary-scoped-private:' + dictionaryCollectionIdentity(result.term, plan.selection);
+      const body = { ...payload, mutationId: mutations.idFor(uid, slot, payload) };
+      const saved = await request(signal => api.selectDictionary(body, csrf, privateOptions(signal, { expectedUserId: uid })));
+      if (!scope.current(token)) return;
+      if (!confirmedScopedPrivateSelection(saved, plan.selection)) throw new Error('所选义项尚未完整确认，请保留当前内容后重试。');
+      entry = validatePersonalEntry(saved.entries.find(value => value.normalized === normalizeEnglish(result.term)));
+      state.entries = [...state.entries.filter(value => value.id !== entry.id), entry];
+      state.revision = Math.max(state.revision, saved.revision);
+      mutations.clear(uid, slot); renderEntries();
+    }
     if (!entry) {
       const payload = validatePersonalInput({ term: result.term, partOfSpeech: result.partOfSpeech || "", meaning: result.meaning, note: "" });
       const slot = `dictionary-private:${normalizeEnglish(result.term)}`;
@@ -1037,8 +1070,16 @@ async function collectDictionaryResult() {
   const result = state.dictionaryResult;
   if (state.phase !== "ready" || !state.user || state.authType !== "github-owner" || !result
     || ["queued", "saving", "saved"].includes(state.dictionaryCollectionPhase)) return;
+  const plan = queryScopedCollectionPlan(result);
+  if (plan && !plan.selection) {
+    state.dictionaryCollectionPhase = 'error';
+    $("member-dictionary-collection-status").hidden = false;
+    $("member-dictionary-collection-status").textContent = '此义项暂未开放公开收录；没有保存为其他释义。';
+    $("member-dictionary-public-link").hidden = true;
+    return;
+  }
   const token = scope.capture(), userId = state.user.id;
-  await dictionaryCollector.enqueue(result.term, { userId, csrfToken: state.csrfToken,
+  await dictionaryCollector.enqueue(result.term, { userId, csrfToken: state.csrfToken, ...(plan ? { selection: plan.selection } : {}),
     isCurrent: () => scope.current(token) && state.phase === "ready" && state.authType === "github-owner"
       && state.user?.id === userId });
 }
@@ -1082,7 +1123,7 @@ function renderOwnerPublic() {
     const button = document.createElement("button"); button.type = "button"; button.className = "owner-public-row";
     button.dataset.ownerPublicEntry = entry.id;
     const term = document.createElement("strong"); term.lang = "en"; term.textContent = entry.term;
-    const meaning = document.createElement("span"); meaning.textContent = [entry.partOfSpeech, entry.meaning].filter(Boolean).join("\n");
+    const meaning = document.createElement("span"); meaning.textContent = [entry.partOfSpeech, scopedPublicMeaningText(entry, entry.meaning)].filter(Boolean).join("\n");
     button.setAttribute("aria-label", `查看 ${entry.term} 的公开词卡`);
     button.append(term, meaning);
     button.addEventListener("click", () => { window.location.href = publicEntryUrl(entry.id); });
@@ -1278,13 +1319,17 @@ function renderStudy() {
   $("member-study-prompt").hidden = completed || study.revealed;
   $("member-study-reveal").hidden = completed || study.revealed;
   $("member-study-answer").hidden = !completed && !study.revealed;
-  $("member-study-meaning").textContent = completed ? `本次已确认同步 ${study.completed} 条自评记录。下次到期时间由服务器安排。` : entry.meaning;
+  $("member-study-meaning").textContent = completed ? `本次已确认同步 ${study.completed} 条自评记录。下次到期时间由服务器安排。` : scopedPrivateMeaningText(entry, entry.meaning);
+  const scopedStudy = scopedSenseContainer("member-study-scoped-senses", $("member-study-meaning"));
+  renderScopedPrivateSenses(scopedStudy, entry, { meaningsAlreadyShown: true });
+  scopedStudy.hidden = completed || !study.revealed || scopedStudy.hidden;
   $("member-study-pos").textContent = completed ? "" : context?.partOfSpeech || entry.partOfSpeech || "词性未标注";
   const detailed = state.authType === "github-owner";
   $("member-study-usage").hidden = !detailed;
   $("member-study-example").hidden = !detailed;
   $("member-study-usage").textContent = detailed ? context?.usage || "" : "";
-  $("member-study-example").textContent = detailed && context ? [context.exampleEn, context.exampleZh].filter(Boolean).join("\n") : "";
+  $("member-study-example").hidden = !detailed || isScopedPrivateContext(context);
+  $("member-study-example").textContent = detailed && context && !isScopedPrivateContext(context) ? [context.exampleEn, context.exampleZh].filter(Boolean).join("\n") : "";
   $("member-study-note").textContent = entry?.note || "";
   $("member-study-ratings").hidden = completed || !study.revealed;
   $("member-study-ratings").disabled = study.busy || state.learningBusy || !state.learningLoaded || Boolean(study.pending);
@@ -1583,7 +1628,8 @@ function showEntry(entry) {
   if (state.phase !== "ready" || !state.user) return;
   detailEntry = entry;
   $("member-detail-term").textContent = entry.term;
-  $("member-detail-meaning").textContent = entry.meaning || "中文释义尚待补充。";
+  $("member-detail-meaning").textContent = scopedPrivateMeaningText(entry, entry.meaning) || "中文释义尚待补充。";
+  renderScopedPrivateSenses(scopedSenseContainer("member-detail-scoped-senses", $("member-detail-meaning")), entry, { meaningsAlreadyShown: true });
   $("member-detail-note").textContent = entry.note;
   $("member-detail-note-section").hidden = !entry.note;
   const context = entry.selectedSourceContext || personalSourceContext(entry, state.collectionId, state.chapterId);
@@ -1595,8 +1641,13 @@ function showEntry(entry) {
   $("member-detail-original").textContent = detailed && context ? [context.originalInput ? `原文形式：${context.originalInput}` : "", context.phonetic].filter(Boolean).join(" · ") : "";
   $("member-detail-definition").textContent = detailed ? context?.definition || "" : "";
   $("member-detail-usage").textContent = detailed ? context?.usage || "" : "";
-  $("member-detail-example").textContent = detailed && context ? [context.exampleEn, context.exampleZh].filter(Boolean).join("\n") : "";
-  void detailLearningExamples.show(entry);
+  $("member-detail-example").hidden = !detailed || isScopedPrivateContext(context);
+  $("member-detail-example").textContent = detailed && context && !isScopedPrivateContext(context) ? [context.exampleEn, context.exampleZh].filter(Boolean).join("\n") : "";
+  const scopedExamples = scopedPrivateMeaningViews(entry);
+  const primaryMeaning = String(entry.meaning || '').replace(/^(?:[①-⑳]|\d{1,2}[.)、])\s*/u, '').trim();
+  const finitePrimary = scopedExamples.length > 0 && (!primaryMeaning || scopedExamples.some(row => row.partOfSpeech === entry.partOfSpeech
+    && row.meaning.replace(/^(?:[①-⑳]|\d{1,2}[.)、])\s*/u, '').trim() === primaryMeaning));
+  void detailLearningExamples.show(entry, { enabled: !finitePrimary });
   $("member-detail-edit").disabled = state.entryBusy;
   renderFolders();
   if (!$("member-detail-dialog").open) $("member-detail-dialog").showModal();
@@ -1607,7 +1658,7 @@ function renderEntries() {
   const query = normalizePublicSearchQuery($("member-search").value);
   renderPrivateScope();
   const entries = sortWordbookEntries(filterPersonalFolderEntries(filterPersonalEntries(state.entries, state.collectionId, state.chapterId), state.folders, state.folderId)
-    .filter((entry) => !query || normalizePublicSearchQuery([entry.term, entry.meaning, entry.note].join(" ")).includes(query)), state.entrySort);
+    .filter((entry) => !query || normalizePublicSearchQuery([entry.term, scopedPrivateMeaningText(entry, entry.meaning), entry.note].join(" ")).includes(query)), state.entrySort);
   const rows = entries.map((entry) => {
     const row = document.createElement("article");
     row.className = "personal-entry";
@@ -1627,7 +1678,7 @@ function renderEntries() {
     }
     top.append(term, actions);
     const meaning = document.createElement("p"); meaning.className = "entry-meaning";
-    meaning.textContent = entry.meaning || "中文释义待补充";
+    meaning.textContent = scopedPrivateMeaningText(entry, entry.meaning) || "中文释义待补充";
     const partOfSpeech = document.createElement("p"); partOfSpeech.className = "entry-pos"; partOfSpeech.textContent = entry.selectedSourceContext?.partOfSpeech || entry.partOfSpeech || "词性未标注";
     row.append(top, partOfSpeech, meaning);
     if (entry.selectedSourceContext) { const source = document.createElement("p"); source.className = "entry-source"; source.textContent = [entry.selectedSourceContext.bookTitle, entry.selectedSourceContext.chapterTitle, entry.selectedSourceContext.page].filter(Boolean).join(" · "); row.append(source); }

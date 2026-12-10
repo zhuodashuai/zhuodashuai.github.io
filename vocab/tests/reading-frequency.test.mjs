@@ -1,3 +1,4 @@
+import {readPublished125Asset} from '../../tooling/tests/helpers/published125-raw.mjs';
 import {restoreSearchRelease125AssetIfCurrent} from '../../tooling/tests/helpers/search-release-125-shell.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -58,13 +59,18 @@ test('chapter records are never presented as literal word frequency',async()=>{
 
 test('the active public shell retains old programs while loading the reversible reading policy',async()=>{
   const [html,program,detail,sw]=await Promise.all([
-    readFile(new URL('../index.html',import.meta.url),'utf8').then(text=>restoreSearchRelease125AssetIfCurrent('index.html',text)),readFile(new URL('../js/public-app-v113.js',import.meta.url),'utf8'),
+    readFile(new URL('../index.html',import.meta.url),'utf8'),readFile(new URL('../js/public-app-v113.js',import.meta.url),'utf8'),
     readFile(new URL('../js/entry-detail-v113.js',import.meta.url),'utf8'),readFile(new URL('../sw.js',import.meta.url),'utf8')
   ]);
-  assert.match(html,/src="js\/public-app-v113\.js\?v=124"/u);
+  assert.match(html,/src="js\/public-app-v113\.js\?v=126"/u);
   assert.match(program,/respectCurrentScope: true/u);assert.match(program,/filterLearningEntries\(entries, state.collectionId, state.chapterId, \{ showRepeated: state.showRepeated \}\)/u);
   assert.match(program,/显示重复词/u);assert.match(detail,/阅读频率与来源/u);
   assert.match(detail,/dictionary-examples-ui-v108\.js/u);
   for(const file of ['public-app-v108.js','entry-detail-v108.js','public-app-v113.js','entry-detail-v113.js','reading-card-policy.js','reading-frequency.js','chapter-quiz-ui.js?v=113'])assert.ok(sw.includes(`./js/${file}`),file);
   assert.ok(sw.includes('./data/reading-lists/teamwork/frequency.json'));assert.match(sw,/const CACHE_NAME = "zhuo-wordbook-v100";/u);
+});
+
+test('the archived125 reading shell keeps its exact reversible124 entry proof',async()=>{
+ const html=restoreSearchRelease125AssetIfCurrent('index.html',await readPublished125Asset('index.html'));
+ assert.match(html,/src="js\/public-app-v113\.js\?v=124"/u);
 });

@@ -1,3 +1,4 @@
+import {readPublished125Asset,loadHistorical125Kernel} from '../../tooling/tests/helpers/published125-raw.mjs';
 import {fileURLToPath} from 'node:url';
 import {fingerprintChineseQueryEngine,selectionSource} from '../../tooling/scripts/build-chinese-query-cache.mjs';
 import {SEARCH_RELEASE_125_MODULE_FILES,restoreSearchRelease125Module,restoreSearchRelease125ModuleIfCurrent} from '../../tooling/tests/helpers/search-release-125-modules.mjs';
@@ -7,7 +8,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {SEARCH_RELEASE_125_URLS,restoreBeforeWritingCollection,restoreSearchRelease125Shell,restoreSearchRelease125ServiceWorkerShell,restoreSearchRelease125AssetIfCurrent} from '../../tooling/tests/helpers/search-release-125-shell.mjs';
 import {restoreLifeCoverageShell,restoreLifeCoverageServiceWorkerShell} from '../../tooling/tests/helpers/life-coverage-shell.mjs';
-const read=file=>readFile(new URL('../'+file,import.meta.url),'utf8'),sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const read=file=>readPublished125Asset(file),sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const urls=text=>JSON.parse(text.match(/const SHELL = (\[[\s\S]*?\]);/u)[1].replace(/^\s*\/\/.*$/gmu,''));
 test('release125 adds only26 precise code aliases before all399 actual previous URLs',async()=>{
  const sw=await read('sw.js'),current=urls(sw),all=urls(restoreBeforeWritingCollection('sw.js',sw));
@@ -43,7 +44,7 @@ test('all49 refreshed consumer edges are exact while unchanged semantic, private
 
 
 
-test('all25 complete current module snapshots permit only finite49 import views and reject unrelated body edits',async()=>{
+test('all25 complete published125 module snapshots permit only finite49 import views and reject unrelated body edits',async()=>{
  assert.equal(SEARCH_RELEASE_125_MODULE_FILES.length,25);
  for(const file of SEARCH_RELEASE_125_MODULE_FILES){
   const text=await read(file),prior=restoreSearchRelease125Module(file,text);
@@ -63,11 +64,11 @@ test('all25 complete current module snapshots permit only finite49 import views 
 });
 
 
-test('the actual current125 engine binds the frozen semantic graph independently of the historical941 archive',async()=>{
- const root=fileURLToPath(new URL('../../',import.meta.url));
+test('the authenticated archived125 engine binds its frozen semantic graph independently of the historical941 archive',async()=>{
+ const {root,release}=await loadHistorical125Kernel();
  const manifestBytes=await readFile(new URL('../data/expanded-dictionary/manifest.json',import.meta.url));
- const selected=await selectionSource(root);
- const fp=await fingerprintChineseQueryEngine({root,sourceManifestSha256:sha(manifestBytes),selectionSources:selected.selectionSources});
+ assert.equal(sha(manifestBytes),release.sourceManifestSha256);
+ const fp=await fingerprintChineseQueryEngine({root,sourceManifestSha256:release.sourceManifestSha256,selectionSources:release.selectionSources});
  assert.equal(Object.keys(fp.sourceFiles).length,24);
  assert.equal(fp.engineBinding,'906404e880562a13d1889876bc21951ef287aa8d0e7a4ec48713fe11f3e61a0d');
  assert.equal(fp.markerValue,fp.engineBinding);

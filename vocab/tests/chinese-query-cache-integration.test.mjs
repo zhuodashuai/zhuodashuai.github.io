@@ -1,4 +1,5 @@
 import {loadHistorical941Kernel} from '../../tooling/tests/helpers/historical-query-kernel-941.mjs';
+import {loadHistorical125Kernel} from '../../tooling/tests/helpers/published125-raw.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -9,10 +10,12 @@ import {gunzipSync} from 'node:zlib';
 import {CHINESE_QUERY_CACHE_RELEASE as release} from '../js/chinese-query-cache-release.js';
 import {CHINESE_RANKING_RELEASE as rankingRelease} from '../js/chinese-ranking-release.js';
 import {searchExpandedDictionary,searchRelatedChineseDictionary,resetExpandedDictionaryCacheForTests,CHINESE_QUERY_ENGINE_BINDING} from '../js/expanded-dictionary.js';
+import {normalizeChineseQueryCacheQuery,chineseQueryCacheBucket} from '../js/chinese-query-cache-format.js';
 
 const dataRoot=fileURLToPath(new URL('../data/',import.meta.url));
 const root=new URL('../data/chinese-query-cache/',import.meta.url);
 const manifestURL=new URL('../data/expanded-dictionary/manifest.json',import.meta.url);
+const HISTORICAL_INDEX_4497='4497ffbbad7fe1bf8e739fd871a77b7408540db6aded8cad58a49961197f3259';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 let expectedPromise;
 async function expectedPackets(){
@@ -20,7 +23,7 @@ async function expectedPackets(){
     assert(release.members.length>0,'The final source-compiled catalogue must replace the empty bootstrap.');
     assert.equal(release.engineBinding,CHINESE_QUERY_ENGINE_BINDING);
     const origins=new Map([[release.buildVersion,release]]);
-    assert([1,2].includes(release.schemaVersion));
+    assert([1,2,3].includes(release.schemaVersion));
     if(release.schemaVersion===2){
       const {release:historical}=await loadHistorical941Kernel();
       const origin={buildVersion:historical.buildVersion,dictionaryVersion:historical.dictionaryVersion,
@@ -31,18 +34,58 @@ async function expectedPackets(){
       assert.equal(release.authorization.currentSourceCompileEngineBinding,release.engineBinding);
       origins.set(origin.buildVersion,origin);
     }
+    if(release.schemaVersion===3){
+      // A schema3 descriptor may reuse the physical schema2 index owned by4497,
+      // and schema1 envelopes owned by941/4497. Authenticate both actual raw
+      // archives; the current header never relabels those historical bytes.
+      const histories=await Promise.all([loadHistorical941Kernel(),loadHistorical125Kernel()]);
+      const expectedOrigins=[];
+      for(const {release:historical,url}of histories){
+        const raw=await readFile(new URL('vocab/js/chinese-query-cache-release.js',url));
+        const origin={buildVersion:historical.buildVersion,dictionaryVersion:historical.dictionaryVersion,
+          sourceManifestSha256:historical.sourceManifestSha256,engineBinding:historical.engineBinding,
+          releaseFileSha256:sha(raw),selectionSources:historical.selectionSources};
+        expectedOrigins.push(origin);origins.set(origin.buildVersion,origin);
+        assert.deepEqual(release.selectionSources,origin.selectionSources);
+      }
+      assert.deepEqual(release.legacyOrigins,expectedOrigins,'Only genuine941 and4497 archives may own schema3 reused bytes');
+      assert.equal(release.authorization.kind,'complete-source-and-related-replay');
+      assert.equal(release.authorization.currentSourceCompileEngineBinding,release.engineBinding);
+      const manifestBytes=await readFile(manifestURL),manifest=JSON.parse(manifestBytes);
+      assert.equal(release.sourceManifestSha256,sha(manifestBytes));assert.equal(release.dictionaryVersion,manifest.version);
+      for(const source of release.selectionSources){
+        const bytes=await readFile(new URL(source.file,new URL('../../',import.meta.url)));
+        assert.equal(bytes.length,source.bytes);assert.equal(sha(bytes),source.sha256);
+      }
+    }
     const packetDigest=packet=>{
       const canonical=value=>Array.isArray(value)?'['+value.map(canonical).join(',')+']':value&&typeof value==='object'
         ?'{'+Object.keys(value).sort().map(key=>JSON.stringify(key)+':'+canonical(value[key])).join(',')+'}':JSON.stringify(value);
       return sha(canonical(packet));
     };
-    const bundles=new Map(),queries=new Map();
-    for(const bucket of release.buckets){
+    const bundles=new Map(),queries=new Map(),membersByBucket=Array.from({length:64},()=>[]);
+    if(release.schemaVersion===3){
+      assert.equal(release.buckets.length,64);
+      for(const query of release.members){assert.equal(normalizeChineseQueryCacheQuery(query),query);membersByBucket[chineseQueryCacheBucket(query)].push(query);}
+    }
+    for(const[position,bucket]of release.buckets.entries()){
       const compressed=await readFile(new URL(bucket.file,root));
       assert.equal(compressed.length,bucket.bytes);assert.equal(sha(compressed),bucket.sha256);
       const decoded=gunzipSync(compressed);assert.equal(decoded.length,bucket.uncompressedBytes);
       const index=JSON.parse(decoded);assert.equal(index.bucket,bucket.bucket);
-      assert.equal(index.schemaVersion,release.schemaVersion);assert.equal(index.dictionaryVersion,release.dictionaryVersion);assert.equal(index.engineBinding,release.engineBinding);
+      if(release.schemaVersion===3){
+        assert.equal(bucket.bucket,position);assert(['current',HISTORICAL_INDEX_4497].includes(bucket.indexOrigin));
+        const owner=bucket.indexOrigin==='current'?release:origins.get(bucket.indexOrigin);assert(owner);
+        assert.equal(bucket.file,owner.buildVersion+'/'+bucket.sha256+'.bin');
+        assert.equal(index.schemaVersion,2);assert.equal(index.dictionaryVersion,owner.dictionaryVersion);assert.equal(index.engineBinding,owner.engineBinding);
+        const names=index.entries.map(entry=>entry.query);assert.deepEqual(names,membersByBucket[bucket.bucket]);
+        assert.equal(packetDigest({kind:'complete-current-bucket-v1',dictionaryVersion:release.dictionaryVersion,
+          sourceManifestSha256:release.sourceManifestSha256,engineBinding:release.engineBinding,selectionSources:release.selectionSources,
+          bucket:bucket.bucket,entries:index.entries.map(entry=>[entry.query,entry.total,entry.packetSha256])}),bucket.packetCatalogueSha256,
+          'A reused physical index retains the complete current logical catalogue authorization');
+      }else{
+        assert.equal(index.schemaVersion,release.schemaVersion);assert.equal(index.dictionaryVersion,release.dictionaryVersion);assert.equal(index.engineBinding,release.engineBinding);
+      }
       for(const descriptor of index.entries){
         let bundle=bundles.get(descriptor.file);
         if(!bundle){
@@ -55,17 +98,23 @@ async function expectedPackets(){
           assert.equal(descriptor.file,namespace+'/'+descriptor.sha256+'.bin');
           assert.equal(payload.schemaVersion,1);assert.equal(payload.dictionaryVersion,origin.dictionaryVersion);assert.equal(payload.engineBinding,origin.engineBinding);
           assert(payload.packets.length>=1&&payload.packets.length<=16);
-          bundle={file:descriptor.file,packets:payload.packets};bundles.set(descriptor.file,bundle);
+          bundle={file:descriptor.file,packets:payload.packets,descriptor:{file:descriptor.file,sha256:descriptor.sha256,bytes:descriptor.bytes,uncompressedBytes:descriptor.uncompressedBytes},indexedQueries:[]};bundles.set(descriptor.file,bundle);
+        }
+        if(release.schemaVersion===3){
+          assert.deepEqual({file:descriptor.file,sha256:descriptor.sha256,bytes:descriptor.bytes,uncompressedBytes:descriptor.uncompressedBytes},bundle.descriptor);
+          bundle.indexedQueries.push(descriptor.query);
         }
         const packet=bundle.packets.find(row=>row.query===descriptor.query);
         assert(packet,'Every indexed query has its own inner response, not the first bundle response.');
         assert.equal(packet.results.length,descriptor.total);assert.equal(packet.metadata.total,descriptor.total);
-        if(release.schemaVersion===2)assert.equal(packetDigest(packet),descriptor.packetSha256,'The complete inner response retains its freshly compiled current authorization');
+        if(release.schemaVersion===2||release.schemaVersion===3)assert.equal(packetDigest(packet),descriptor.packetSha256,'The complete inner response retains its freshly compiled current authorization');
         assert(!queries.has(packet.query));queries.set(packet.query,packet);
       }
     }
     assert.equal(queries.size,release.members.length);
     for(const query of release.members)assert(queries.has(query));
+    if(release.schemaVersion===3)for(const bundle of bundles.values())assert.deepEqual(bundle.packets.map(packet=>packet.query),bundle.indexedQueries,
+      'Every reused physical bundle retains all ordered inner siblings, without partial membership');
     return{bundles,queries};
   })();
   return expectedPromise;

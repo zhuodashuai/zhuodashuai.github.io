@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "status": "EXISTING_HEAD_SIX_PAIR_FULL_EN_ZH_COLLISION_AUDIT_PASS_NOT_ADMISSION",
+  "at": "2026-11-21T01:31:38.394Z",
+  "worktree": "C:/Users/14038/Documents/ChatGPT/github.io/outputs/worktrees/r125",
+  "sourceHead": "49f08af3ba6109c29b5a63073b31e73443ca71f3",
+  "newCanonicalIdentities": 0,
+  "existingHeads": 6,
+  "newBilingualPairs": 6,
+  "draft": {
+    "file": "positive-senses-draft.json",
+    "bytes": 17562,
+    "sha256": "625a81fca9c0950b31f841382343be6fcfd0cff16fb9a5c802a053e9658de515",
+    "unchangedDuringAudit": true
+  },
+  "canonical": {
+    "manifestSha256": "2ef468b0443d76996e31fb910a904a3e05cb677d695715cfc325ad46c8a8bf3f",
+    "shards": 128,
+    "uniqueRecords": 102609,
+    "recordOccurrences": 143911,
+    "wholeKeys": 140858,
+    "existingSixExactBindings": [
+      {
+        "term": "get lost",
+        "id": 9533579,
+        "sha256": "6c7b796940ab8720f3e8592063531ccbcde6ff08797a6c3120342d56b0c9cfd5"
+      },
+      {
+        "term": "tighten",
+        "id": 489080,
+        "sha256": "7637d93cb1f42379a25c1a3a4eaac3f3af669ff410df1db340107a6a98786d4a"
+      },
+      {
+        "term": "leftover",
+        "id": 903578,
+        "sha256": "848add88fda5a3dfcd4480f343c5aefde2df3836ff75fbf31102c45a8956ba97"
+      },
+      {
+        "term": "coach",
+        "id": 132049,
+        "sha256": "2f997d7378ad4c40140ddc470d716d00b85eb4a2784d77d78955e20949819085"
+      },
+      {
+        "term": "break even",
+        "id": 10866148,
+        "sha256": "2c6be01356320513292d1626edfddbaa8b62c6b47ecfa4b45c492e30aa787e03"
+      },
+      {
+        "term": "stand in for",
+        "id": 10317029,
+        "sha256": "416e74bbf78fb4f1d0ae01e9a9ffa48281af477cbb463e7887ca1f636a784356"
+      }
+    ]
+  },
+  "packagedRowsChecked": 1292,
+  "includesNewSevenAndTwoCorrections": true,
+  "overlayModulesChecked": 6,
+  "base": {
+    "shards": 256,
+    "heads": 86415,
+    "pairs": 87804,
+    "manifestSha256": "23846f67b86c43bcd3b5b2e8b36fcf93ef19c63f2ac28ce982e989b3a13557e9"
+  },
+  "delta": {
+    "compressedDeltas": 35,
+    "heads": 16194,
+    "pairs": 16194,
+    "catalogueSha256": "ac68127f2946c4803173e177718fad8082cc6f2a005b44da5b2f8fcbe4a24927"
+  },
+  "completeImmutableHeads": 102609,
+  "completeImmutablePairs": 103998,
+  "distinctPublicContextsChecked": 106105,
+  "collisions": 0,
+  "negativeControls": [
+    {
+      "kind": "actual-base-shard",
+      "language": "en",
+      "sourceDescriptor": {
+        "bucket": 0,
+        "file": "afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-0.json",
+        "bytes": 112858,
+        "sha256": "372c30fab93910b79f6e35f1f093dcccc5e06318906d6f9f7d1b8a981629373c",
+        "heads": 318,
+        "examples": 321
+      },
+      "sourceDeltaIndex": null,
+      "existingTerm": "Accladium",
+      "injectedProposedTerm": "leftover",
+      "injectedSentence": "Her drawings of Accladium were returned because the details could not be seen at that scale.",
+      "onlyMutatedField": "in-memory clone of proposed en",
+      "sourceAndDraftFilesMutated": false,
+      "rejected": true,
+      "error": "Example duplicates an existing en sentence: Accladium"
+    },
+    {
+      "kind": "actual-base-shard",
+      "language": "zh",
+      "sourceDescriptor": {
+        "bucket": 0,
+        "file": "afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-0.json",
+        "bytes": 112858,
+        "sha256": "372c30fab93910b79f6e35f1f093dcccc5e06318906d6f9f7d1b8a981629373c",
+        "heads": 318,
+        "examples": 321
+      },
+      "sourceDeltaIndex": null,
+      "existingTerm": "Accladium",
+      "injectedProposedTerm": "leftover",
+      "injectedSentence": "她画的皮疡霉菌属图画被退回了，因为按那个比例看不清细节。",
+      "onlyMutatedField": "in-memory clone of proposed zh",
+      "sourceAndDraftFilesMutated": false,
+      "rejected": true,
+      "error": "Example duplicates an existing zh sentence: Accladium"
+    },
+    {
+      "kind": "actual-compressed-delta",
+      "language": "en",
+      "sourceDescriptor": {
+        "file": "delta-v4/683d9ddf8fa2c48ad9e46b4c727cdf4168d672a5bfb089cb8da69fe0ddfcb39c.bin",
+        "codec": "gzip",
+        "bytes": 48712,
+        "sha256": "683d9ddf8fa2c48ad9e46b4c727cdf4168d672a5bfb089cb8da69fe0ddfcb39c",
+        "decodedBytes": 146994,
+        "decodedSha256": "3c9762b67502f5102a72d088656ce2fa723255dfa8ba4cb98e091d1c8f3e9072",
+        "heads": 285,
+        "examples": 285
+      },
+      "sourceDeltaIndex": 0,
+      "existingTerm": "24/7",
+      "injectedProposedTerm": "leftover",
+      "injectedSentence": "The small monitoring station runs 24/7, even when the visitor centre is closed.",
+      "onlyMutatedField": "in-memory clone of proposed en",
+      "sourceAndDraftFilesMutated": false,
+      "rejected": true,
+      "error": "Example duplicates an existing en sentence: 24/7"
+    },
+    {
+      "kind": "actual-compressed-delta",
+      "language": "zh",
+      "sourceDescriptor": {
+        "file": "delta-v4/683d9ddf8fa2c48ad9e46b4c727cdf4168d672a5bfb089cb8da69fe0ddfcb39c.bin",
+        "codec": "gzip",
+        "bytes": 48712,
+        "sha256": "683d9ddf8fa2c48ad9e46b4c727cdf4168d672a5bfb089cb8da69fe0ddfcb39c",
+        "decodedBytes": 146994,
+        "decodedSha256": "3c9762b67502f5102a72d088656ce2fa723255dfa8ba4cb98e091d1c8f3e9072",
+        "heads": 285,
+        "examples": 285
+      },
+      "sourceDeltaIndex": 0,
+      "existingTerm": "24/7",
+      "injectedProposedTerm": "leftover",
+      "injectedSentence": "即使游客中心关门了，这座小型监测站也全天候不停运转。",
+      "onlyMutatedField": "in-memory clone of proposed zh",
+      "sourceAndDraftFilesMutated": false,
+      "rejected": true,
+      "error": "Example duplicates an existing zh sentence: 24/7"
+    }
+  ],
+  "negativeControlsPassed": 4,
+  "inputPins": {
+    "file": "all-example-input-pins.json",
+    "bytes": 106593,
+    "sha256": "a4cd2b7b686b9903aa28931cbef463e9d99edee3eaa539f029aebe64eecbc1b6",
+    "files": 435
+  },
+  "allHashAndCodecChecksRetained": true,
+  "omittedGate": "New-head ownership/surface admission only; these six literal owners already exist. No identity/form/token is created.",
+  "externalNetworkCalls": 0,
+  "productWrites": 0,
+  "privateAccountReads": 0,
+  "privateAccountWrites": 0,
+  "admissionPolicyChanges": 0,
+  "limits": [
+    "This checks exact sentences after existing NFKC/curly-quote/whitespace/case normalization independently for English and Chinese, not semantic paraphrase similarity.",
+    "No sentence collision does not constitute language or source admission.",
+    "Negative controls use actual authenticated full base/delta entries and only mutate an in-memory clone of one proposed example field; their source files and original draft remain untouched."
+  ]
+}

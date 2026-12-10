@@ -1,7 +1,8 @@
-import { searchExpandedDictionary, preloadExpandedDictionary, searchRelatedChineseDictionary } from "./expanded-dictionary.js?v=125";
+import { searchExpandedDictionary, preloadExpandedDictionary, searchRelatedChineseDictionary } from "./expanded-dictionary.js?v=126";
 import { chineseSearchPlan } from "./chinese-search.js?v=95";
 import { personalWordbookUrl } from "./runtime-config.js?v=77";
 import { normalizeSuggestionQuery } from "./dictionary-query-normalization.js?v=114";
+import { queryScopedCollectionPlan, queryScopedBindingForQuery } from "./query-scoped-senses.js?v=126";
 
 // Queries live in the fragment only. No form control has a name, so even the
 // no-JavaScript form fallback cannot put a word into a request's query string.
@@ -93,14 +94,33 @@ function renderMeaning(document, target, value) {
   });
 }
 
-export function personalDictionaryLink(term, targetLocation = globalThis.location) {
+export function personalDictionaryLink(term, targetLocation = globalThis.location, result) {
+  let query = term;
+  if (result !== undefined) {
+    const ownData = key => {
+      const descriptor = result && typeof result === "object" ? Object.getOwnPropertyDescriptor(result, key) : null;
+      return descriptor?.enumerable && Object.hasOwn(descriptor, "value") ? descriptor.value : undefined;
+    };
+    if (ownData("term") !== term) return null;
+    const plan = queryScopedCollectionPlan(result);
+    if (plan?.requiresScopedCollection || ownData("source") === "卓式词典·义项补充") {
+      // The recipient understands lookup text, so replay this exact approved
+      // Chinese alias instead of silently reopening the English head default.
+      const alias = ownData("matchedChinese"), binding = queryScopedBindingForQuery(alias);
+      if (!plan?.selection || !binding || binding.term !== term || !binding.row.chineseAliases.includes(alias)
+        || plan.selection.id !== binding.id || plan.selection.rowSha256 !== binding.rowSha256) return null;
+      query = alias;
+    }
+  }
   const target = new URL(personalWordbookUrl(targetLocation));
-  target.hash = `lookup=${encodeURIComponent(term)}`;
+  target.hash = `lookup=${encodeURIComponent(query)}`;
   return target.href;
 }
 
-export function ownerDictionaryLink(term = "", targetLocation = globalThis.location) {
-  const target = new URL(personalDictionaryLink(term, targetLocation));
+export function ownerDictionaryLink(term = "", targetLocation = globalThis.location, result) {
+  const href = personalDictionaryLink(term, targetLocation, result);
+  if (!href) return null;
+  const target = new URL(href);
   target.searchParams.set("auth", "owner");
   return target.href;
 }
@@ -498,10 +518,11 @@ export function mountDictionaryPage(document, window) {
       get("dictionary-add").removeAttribute("href"); lastSelected = null; return;
     }
     const add = get("dictionary-add");
-    if (previous) {
+    const addHref = previous ? null : personalDictionaryLink(selected.term, window.location, selected);
+    if (!addHref) {
       add.removeAttribute("href"); add.setAttribute("aria-disabled", "true"); add.tabIndex = -1;
     } else {
-      add.href = personalDictionaryLink(selected.term, window.location);
+      add.href = addHref;
       add.removeAttribute("aria-disabled"); add.removeAttribute("tabindex");
     }
     if (selected === lastSelected) return;

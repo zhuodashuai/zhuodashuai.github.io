@@ -1,5 +1,5 @@
 import { getHealth, getOwnerWordbook, getSession, logout, organizeWithAi, ownerLoginUrl, OwnerApiError, publishMutation, recognizeEntrySynonyms } from "./owner-api.js?v=82";
-import { createEntryDetailController } from "./entry-detail-v108.js?v=125";
+import { createEntryDetailController } from "./entry-detail-v108.js?v=126";
 import {
   claimNextOperation,
   completeOperation,
@@ -22,7 +22,7 @@ import { ENTRY_TYPES, assertCompleteAiCandidate, buildOwnerEnteredTermAllowlist,
 import { classifySyncFailure, mergeAiCandidate, nextRetryAt, rebaseOperation } from "./sync-logic.js?v=82";
 import { setupPwa } from "./pwa.js?v=77";
 import { lookupCoreEntry } from "./core-dictionary.js?v=77";
-import { searchExpandedDictionary } from "./expanded-dictionary.js?v=125";
+import { searchExpandedDictionary } from "./expanded-dictionary.js?v=126";
 import { preserveCollectionTags } from "./collections.js?v=82";
 import { buildSynonymGroups } from "./synonym-groups.js?v=82";
 import { indexSynonymFingerprints, SYNONYM_FEATURE_ENABLED } from "./synonym-evidence.js?v=77";
@@ -901,6 +901,8 @@ async function renderDrafts() {
   refs.draftList.replaceChildren(...items);
 }
 
+const ownerEntrySummaryKeys = new WeakMap();
+
 function renderOwnerEntries() {
   const focused = refs.ownerEntryList.contains(document.activeElement) ? document.activeElement : null;
   const focusedEntryId = focused?.dataset.entryId;
@@ -928,7 +930,7 @@ function renderOwnerEntries() {
     term.setAttribute("aria-label", `查看 ${entry.term} 的完整词条`);
     const termLabel = isNew ? document.createElement("strong") : term.querySelector("strong");
     termLabel.lang = "en";
-    termLabel.textContent = entry.term;
+    if (termLabel.textContent !== entry.term) termLabel.textContent = entry.term;
     if (isNew) {
       term.append(termLabel);
       term.addEventListener("click", () => {
@@ -938,30 +940,39 @@ function renderOwnerEntries() {
     }
     const summary = isNew ? document.createElement("div") : row.querySelector(".owner-entry-summary");
     summary.className = "owner-entry-summary";
-    const partOfSpeech = document.createElement("p");
-    partOfSpeech.className = "owner-entry-part-of-speech";
-    partOfSpeech.hidden = !entry.partOfSpeech;
-    partOfSpeech.textContent = entry.partOfSpeech ? `词性 · ${entry.partOfSpeech}` : "";
-    const meaning = document.createElement("p");
-    setMultilineText(meaning, formatMeaningForDisplay(entry));
-    const synonyms = document.createElement("p");
-    synonyms.className = "owner-entry-synonyms";
     const relatedTerms = SYNONYM_FEATURE_ENABLED ? [...new Set(synonymIndex.related.get(entry.id)?.values() || [])] : [];
-    synonyms.hidden = relatedTerms.length === 0;
+    const meaningText = formatMeaningForDisplay(entry);
     const relationshipLabel = relatedTerms.every((term) => entry.synonyms.includes(term)) ? "同义词：" : "同义词 / 近义词：";
-    synonyms.textContent = relatedTerms.length ? `${relationshipLabel}${relatedTerms.join("；")}` : "";
-    const scanStatus = document.createElement("p");
-    scanStatus.className = "owner-entry-synonym-status";
-    scanStatus.textContent = synonymScanLabel(entry, synonymIndex);
-    scanStatus.hidden = !scanStatus.textContent;
-    summary.replaceChildren(partOfSpeech, meaning, synonyms, scanStatus);
+    const synonymsText = relatedTerms.length ? `${relationshipLabel}${relatedTerms.join("；")}` : "";
+    const scanText = synonymScanLabel(entry, synonymIndex);
+    const summaryKey = JSON.stringify([entry.partOfSpeech, meaningText, synonymsText, scanText]);
+    // A publish returns a new snapshot, but most displayed rows have not changed.
+    // Keep their text nodes attached to avoid rebuilding the accessibility tree.
+    if (isNew || ownerEntrySummaryKeys.get(row) !== summaryKey) {
+      const partOfSpeech = document.createElement("p");
+      partOfSpeech.className = "owner-entry-part-of-speech";
+      partOfSpeech.hidden = !entry.partOfSpeech;
+      partOfSpeech.textContent = entry.partOfSpeech ? `词性 · ${entry.partOfSpeech}` : "";
+      const meaning = document.createElement("p");
+      setMultilineText(meaning, meaningText);
+      const synonyms = document.createElement("p");
+      synonyms.className = "owner-entry-synonyms";
+      synonyms.hidden = relatedTerms.length === 0;
+      synonyms.textContent = synonymsText;
+      const scanStatus = document.createElement("p");
+      scanStatus.className = "owner-entry-synonym-status";
+      scanStatus.textContent = scanText;
+      scanStatus.hidden = !scanText;
+      summary.replaceChildren(partOfSpeech, meaning, synonyms, scanStatus);
+      ownerEntrySummaryKeys.set(row, summaryKey);
+    }
     const actions = isNew ? document.createElement("div") : row.querySelector(".button-row");
     actions.className = "button-row";
     const edit = isNew ? document.createElement("button") : actions.querySelector('[data-entry-action="edit"]');
     edit.type = "button";
     edit.dataset.entryId = entry.id;
     edit.dataset.entryAction = "edit";
-    edit.textContent = "编辑";
+    if (edit.textContent !== "编辑") edit.textContent = "编辑";
     if (isNew) edit.addEventListener("click", async () => {
       await flushPendingDraftSave();
       const existingDrafts = await listDrafts();
@@ -980,7 +991,7 @@ function renderOwnerEntries() {
     remove.dataset.entryId = entry.id;
     remove.dataset.entryAction = "delete";
     remove.className = "danger-button";
-    remove.textContent = "删除";
+    if (remove.textContent !== "删除") remove.textContent = "删除";
     if (isNew) remove.addEventListener("click", () => {
       const latest = currentEntry();
       if (latest) queueDelete(latest);
@@ -989,7 +1000,7 @@ function renderOwnerEntries() {
     recognize.type = "button";
     recognize.dataset.entryId = entry.id;
     recognize.dataset.entryAction = "recognize";
-    recognize.textContent = "重新识别";
+    if (recognize.textContent !== "重新识别") recognize.textContent = "重新识别";
     recognize.setAttribute("aria-label", `重新识别 ${entry.term} 的同义词`);
     recognize.hidden = !SYNONYM_FEATURE_ENABLED || !LEXICAL_ENTRY_TYPES.has(entry.entryType);
     recognize.disabled = state.synonymBusy || state.queueBusy || state.publishing || !navigator.onLine;

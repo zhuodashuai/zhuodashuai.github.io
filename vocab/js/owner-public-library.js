@@ -1,4 +1,4 @@
-import { createSavedCardQueryMatcher } from "./saved-card-search.js?v=124";
+import { createSavedCardQueryMatcher } from "./saved-card-search.js?v=126";
 import { personalWordbookUrl } from "./runtime-config.js?v=77";
 
 // These links identify an already-public card, never a private entry or a

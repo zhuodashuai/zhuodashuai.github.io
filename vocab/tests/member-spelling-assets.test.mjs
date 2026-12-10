@@ -1,4 +1,5 @@
 import {restoreSearchMatchContextAssetIfCurrent} from '../../tooling/tests/helpers/search-match-context-shell.mjs';
+import {readPublished125Asset} from '../../tooling/tests/helpers/published125-raw.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -10,7 +11,7 @@ import {MEMBER_SPELLING_PANEL_LINE,MEMBER_SPELLING_URLS,restoreMemberSpellingShe
  restoreMemberSpellingServiceWorkerShell} from '../../tooling/tests/helpers/member-spelling-shell.mjs';
 import {restoreLifeCoverageShell,restoreLifeCoverageServiceWorkerShell} from '../../tooling/tests/helpers/life-coverage-shell.mjs';
 import {ENTRY_DETAIL_FOCUS_URLS,restoreEntryDetailFocusServiceWorkerShell} from '../../tooling/tests/helpers/entry-detail-focus-shell.mjs';
-const read=async file=>restoreSearchMatchContextAssetIfCurrent(file,await readFile(new URL('../'+file,import.meta.url),'utf8'));
+const read=async file=>restoreSearchMatchContextAssetIfCurrent(file,await readPublished125Asset(file));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
 test('the combined392 shell keeps member119, parent focus122 and all386 unchanged offline aliases in exact order',async()=>{
@@ -51,7 +52,8 @@ test('both personal programs share helper119 while the original lookup and norma
   assert.equal(app.split('from "./expanded-dictionary.js?v=118"').length,2);
   assert(app.includes('from "./personal-dictionary.js?v=97"'));
  }
- const helper=await read('js/personal-spelling.js');assert(helper.includes('from "./dictionary-query-normalization.js?v=114"'));
+ // These security assertions inspect the actual current optional helper.
+ const helper=await readFile(new URL('../js/personal-spelling.js',import.meta.url),'utf8');assert(helper.includes('from "./dictionary-query-normalization.js?v=114"'));
  assert(!helper.includes('owner-api')&&!helper.includes('personal-api'),'The sidecar has no account or collection authority');
 });
 

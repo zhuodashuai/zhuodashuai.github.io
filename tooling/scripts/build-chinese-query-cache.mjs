@@ -8,13 +8,15 @@ import {gzipSync, gunzipSync} from 'node:zlib';
 import {isDeepStrictEqual} from 'node:util';
 import {buildChineseSearchRanking} from './build-chinese-search-ranking.mjs';
 import {normalizeChineseQueryCacheQuery, chineseQueryCacheBucket} from '../../vocab/js/chinese-query-cache-format.js';
-import {replayChineseQueryInputs, loadReviewedChineseQueryOrigin, compileChineseQueryReuse} from './build-chinese-query-cache-reuse.mjs';
+import {replayChineseQueryInputs, loadReviewedChineseQueryOrigin, compileChineseQueryReuse,
+  loadReviewedChineseQueryOrigin4497, compileChineseQueryReuse4497, compileChineseQueryBucketReuse4497} from './build-chinese-query-cache-reuse.mjs';
 
 const ROOT=path.resolve(import.meta.dirname,'../..');
 export const ZERO_ENGINE_BINDING='0'.repeat(64);
 const HASH=/^[a-f0-9]{64}$/u;
 const ENGINE='vocab/js/expanded-dictionary.js';
 const CORE='vocab/data/ecdict-core.json';
+const SCOPED_INPUTS='vocab/js/query-scoped-senses-data.js';
 const RELEASE='vocab/js/chinese-query-cache-release.js';
 const DATA='vocab/data/chinese-query-cache';
 const MARKER=/^export const CHINESE_QUERY_ENGINE_BINDING = (['"])([a-f0-9]{64})\1;(?=\r?$)/gmu;
@@ -225,6 +227,56 @@ export async function selectionSource(root){
   return {payload,atoms,selectionSources:[{file:CORE,sha256:sha(bytes),bytes:bytes.length,entries:7502,license:'MIT'}]};
 }
 
+/** Query candidates only, never source/replay authority. Keep the historic
+ * four input sets byte-for-byte and add every exact generated scoped alias. */
+export function queryCorpus({everydayEntries,everydayAliases,registeredQueries,coreAtoms,scopedAliases=[]}){
+  return [...new Set([...everydayEntries.flatMap(row=>row.chineseAliases),...everydayAliases.flatMap(row=>row.aliases),
+    ...registeredQueries,...coreAtoms,...scopedAliases].filter(value=>normalizeChineseQueryCacheQuery(value)!==null))].sort(compare);
+}
+
+/** Read inert generated JSON from the actual current engine graph. Historical
+ * roots without this component retain their original corpus. Raw graph binding
+ * is not a substitute for the later real ordinary+related replay/marker gate. */
+export async function loadQueryScopedChineseAliases({root,engine,manifest,sourceManifestSha256}){
+  const file=path.resolve(root,SCOPED_INPUTS),expected=engine.sourceFiles[SCOPED_INPUTS];let bytes;
+  try{bytes=await readFile(file);}catch(error){if(error.code==='ENOENT'&&expected===undefined)return [];throw error;}
+  assert(typeof expected==='string'&&HASH.test(expected),'Scoped query inputs are not bound to the current engine graph');
+  assert.equal(await realpath(file),file,'Scoped query inputs may not alias another source');
+  assert(bytes.length<=1024*1024&&sha(bytes)===expected,'Scoped query input bytes changed after engine fingerprint');
+  const prefix='// Generated query-scoped original senses only; English defaults and immutable old contexts remain unchanged.\n'
+    +'const freeze=value=>{if(value&&typeof value==="object"){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};\n'
+    +'export const QUERY_SCOPED_SENSE_BINDINGS=freeze(',suffix=');\n';
+  const source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  assert(source.startsWith(prefix)&&source.endsWith(suffix),'Expected the inert generated scoped-query wrapper');
+  const rows=JSON.parse(source.slice(prefix.length,-suffix.length));assert.equal(source,prefix+JSON.stringify(rows,null,2)+suffix);
+  assert(Array.isArray(rows)&&rows.length>0&&rows.length<=1000);
+  const exact=(value,keys)=>{assert(value&&typeof value==='object'&&!Array.isArray(value));assert.deepEqual(Object.keys(value).sort(),[...keys].sort());};
+  const text=value=>assert(typeof value==='string'&&value.length>0&&value.length<=20000);
+  const ids=new Set(),heads=new Set(),aliases=new Set();
+  for(const binding of rows){
+    exact(binding,['id','term','canonicalId','canonicalSourceSha256','canonicalManifestVersion','canonicalManifestSha256','canonicalShard',
+      'canonicalRecordJSON','canonicalSourceDescriptorJSON','row','rowSha256','exampleProof']);
+    assert(typeof binding.id==='string'&&/^original-query-sense:[0-9]{8}:[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(binding.id)&&!ids.has(binding.id));ids.add(binding.id);
+    text(binding.term);assert(!heads.has(binding.term));heads.add(binding.term);
+    assert(Number.isSafeInteger(binding.canonicalId)&&binding.canonicalId>0);
+    assert.equal(binding.canonicalManifestVersion,manifest.version);assert.equal(binding.canonicalManifestSha256,sourceManifestSha256);
+    text(binding.canonicalRecordJSON);const record=JSON.parse(binding.canonicalRecordJSON);
+    assert.equal(JSON.stringify(record),binding.canonicalRecordJSON);assert.equal(record.id,binding.canonicalId);assert.equal(record.term,binding.term);
+    assert.equal(binding.canonicalSourceSha256,sha(binding.canonicalRecordJSON));
+    assert.equal(binding.canonicalSourceDescriptorJSON,JSON.stringify(manifest.sources[record.source]));
+    const descriptor=manifest.english.shards.find(row=>row.bucket===binding.canonicalShard?.bucket);assert(descriptor);
+    assert.equal(binding.canonicalShard.bucket,binding.canonicalId%manifest.english.buckets);
+    assert.deepEqual(binding.canonicalShard,{bucket:descriptor.bucket,file:descriptor.file,sha256:descriptor.sha256,bytes:descriptor.bytes});
+    const row=binding.row;exact(row,['term','partOfSpeech','meaning','chineseAliases','englishForms','en','zh','references','dictionarySource','exampleSource','exampleReviewer']);
+    assert.equal(row.term,binding.term);for(const key of['partOfSpeech','meaning','en','zh','dictionarySource','exampleSource','exampleReviewer'])text(row[key]);
+    assert.equal(binding.rowSha256,sha(row));assert.deepEqual(row.englishForms,[]);
+    assert.deepEqual(binding.exampleProof,{id:binding.id,partOfSpeech:row.partOfSpeech,meaningZh:row.meaning,examples:[{en:row.en,zh:row.zh}]});
+    assert(Array.isArray(row.chineseAliases)&&row.chineseAliases.length>0&&row.chineseAliases.length<=100);
+    for(const alias of row.chineseAliases){assert(typeof alias==='string'&&normalizeChineseQueryCacheQuery(alias)===alias&&!aliases.has(alias),'Invalid or ambiguous exact scoped Chinese alias');aliases.add(alias);}
+  }
+  return [...aliases].sort(compare);
+}
+
 export async function writeOrCheckChineseQueryArtifacts(root,compiled,{check=false,bootstrap=false}={}){
   for(const [file,bytes]of compiled.files){const target=path.join(root,DATA,file);
     if(check)assert((await readFile(target)).equals(bytes),'Stale or corrupt query-cache object: '+file);
@@ -233,9 +285,12 @@ export async function writeOrCheckChineseQueryArtifacts(root,compiled,{check=fal
   if(check)assert.equal(await readFile(releaseFile,'utf8'),text,'Stale Chinese query-cache release');else await writeFile(releaseFile,text);
 }
 
-export async function buildChineseQueryCache({root=ROOT,check=false,bootstrap=false,updateEngineBinding=false,reuse941=false,onProgress=()=>{}}={}){
+export async function buildChineseQueryCache({root=ROOT,check=false,bootstrap=false,updateEngineBinding=false,reuse941=false,reuse4497=false,reuse4497Buckets=false,onProgress=()=>{}}={}){
   assert(!(check&&(bootstrap||updateEngineBinding)),'Check mode never mutates or bootstraps');
-  assert(!(bootstrap&&reuse941),'Bootstrap cannot authorize legacy reuse');
+  assert(typeof reuse4497==='boolean','4497 reuse requires an explicit boolean');
+  assert(typeof reuse4497Buckets==='boolean','4497 bucket reuse requires an explicit boolean');
+  assert([reuse941,reuse4497,reuse4497Buckets].filter(Boolean).length<=1,'Choose one reviewed legacy reuse mode');
+  assert(!(bootstrap&&(reuse941||reuse4497||reuse4497Buckets)),'Bootstrap cannot authorize legacy reuse');
   const manifestBytes=await readFile(path.join(root,'vocab/data/expanded-dictionary/manifest.json')),manifest=JSON.parse(manifestBytes),sourceManifestSha256=sha(manifestBytes);
   const selected=await selectionSource(root);assert.equal(selected.payload.source.sha256,manifest.sources.mit.sha256,'Core selection MIT root differs from the canonical source');
   // Rebuild in memory and compare the canonical sidecar before any compilation.
@@ -246,6 +301,9 @@ export async function buildChineseQueryCache({root=ROOT,check=false,bootstrap=fa
     await writeOrCheckChineseQueryArtifacts(root,compiled,{bootstrap:true});return {bootstrap:true,release:compiled.release,files:compiled.files.size};
   }
   const binding=await fingerprintChineseQueryEngine({root,sourceManifestSha256,selectionSources:selected.selectionSources});
+  // Validate generated data as inert JSON before importing an engine which
+  // transitively loads it, and before preparing any production marker.
+  const scopedAliases=await loadQueryScopedChineseAliases({root,engine:binding,manifest,sourceManifestSha256});
   if(binding.markerValue!==binding.engineBinding){
     assert(updateEngineBinding&&!check,'Stale engine-binding marker; explicitly prepare it after the engine graph is frozen');
     const file=path.join(root,ENGINE),source=await readFile(file,'utf8');zeroEngineMarker(source);
@@ -254,20 +312,21 @@ export async function buildChineseQueryCache({root=ROOT,check=false,bootstrap=fa
   const load=file=>import(pathToFileURL(path.join(root,file)).href+'?queryCacheBuild='+binding.engineBinding);
   const [{searchExpandedDictionary,searchRelatedChineseDictionary},{EVERYDAY_LOOKUP_ENTRIES,EVERYDAY_CHINESE_ALIASES},{registeredChineseQueryCatalogue}]=await Promise.all([load(ENGINE),load('vocab/js/everyday-lookup-data.js'),load('vocab/js/chinese-search.js')]);
   assert.equal(typeof searchRelatedChineseDictionary,'function','The original related-query export is required');
-  const inputs=[...new Set([...EVERYDAY_LOOKUP_ENTRIES.flatMap(row=>row.chineseAliases),...EVERYDAY_CHINESE_ALIASES.flatMap(row=>row.aliases),...registeredChineseQueryCatalogue(),...selected.atoms].filter(value=>normalizeChineseQueryCacheQuery(value)!==null))].sort(compare);
-  if(reuse941){
+  const inputs=queryCorpus({everydayEntries:EVERYDAY_LOOKUP_ENTRIES,everydayAliases:EVERYDAY_CHINESE_ALIASES,
+    registeredQueries:registeredChineseQueryCatalogue(),coreAtoms:selected.atoms,scopedAliases});
+  if(reuse941||reuse4497||reuse4497Buckets){
     // The proof issuer independently reads the frozen graph/core/manifest and
     // actually runs both uncached production exports. A supplied digest is not
     // a substitute for the replay or its private, process-local authority.
     const proof=await replayChineseQueryInputs({root,inputs,onProgress});
-    const origin=await loadReviewedChineseQueryOrigin({root});
-    const compiled=compileChineseQueryReuse({proof,origin});
+    const origin=await (reuse4497||reuse4497Buckets?loadReviewedChineseQueryOrigin4497:loadReviewedChineseQueryOrigin)({root});
+    const compiled=(reuse4497Buckets?compileChineseQueryBucketReuse4497:reuse4497?compileChineseQueryReuse4497:compileChineseQueryReuse)({proof,origin});
     const final=await fingerprintChineseQueryEngine({root,sourceManifestSha256,selectionSources:selected.selectionSources});
     assert.equal(final.engineBinding,binding.engineBinding);assert.equal(final.markerValue,binding.engineBinding);
     assert((await readFile(path.join(root,'vocab/data/expanded-dictionary/manifest.json'))).equals(manifestBytes));
     assert.equal(sha(await readFile(path.join(root,CORE))),selected.selectionSources[0].sha256);
     await writeOrCheckChineseQueryArtifacts(root,compiled,{check});
-    return {bootstrap:false,check,schemaVersion:2,engineBinding:binding.engineBinding,buildVersion:compiled.release.buildVersion,
+    return {bootstrap:false,check,schemaVersion:compiled.release.schemaVersion,engineBinding:binding.engineBinding,buildVersion:compiled.release.buildVersion,
       queryInputs:inputs.length,queries:compiled.release.members.length,bundles:compiled.bundles,files:compiled.files.size,
       gzipBytes:[...compiled.files.values()].reduce((sum,bytes)=>sum+bytes.length,0),excluded:compiled.excluded,
       reuse:compiled.reuse,authorization:compiled.release.authorization,selectionSources:selected.selectionSources,sourceFiles:binding.sourceFiles};
@@ -288,7 +347,7 @@ export async function buildChineseQueryCache({root=ROOT,check=false,bootstrap=fa
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const args=process.argv.slice(2);assert(args.every(arg=>['--check','--bootstrap','--update-engine-binding','--reuse-941'].includes(arg)),'Unknown query-cache builder argument');
-  const report=await buildChineseQueryCache({check:args.includes('--check'),bootstrap:args.includes('--bootstrap'),updateEngineBinding:args.includes('--update-engine-binding'),reuse941:args.includes('--reuse-941'),onProgress:progress=>console.log(JSON.stringify(progress))});
+  const args=process.argv.slice(2);assert(args.every(arg=>['--check','--bootstrap','--update-engine-binding','--reuse-941','--reuse-4497','--reuse-4497-buckets'].includes(arg)),'Unknown query-cache builder argument');
+  const report=await buildChineseQueryCache({check:args.includes('--check'),bootstrap:args.includes('--bootstrap'),updateEngineBinding:args.includes('--update-engine-binding'),reuse941:args.includes('--reuse-941'),reuse4497:args.includes('--reuse-4497'),reuse4497Buckets:args.includes('--reuse-4497-buckets'),onProgress:progress=>console.log(JSON.stringify(progress))});
   console.log(JSON.stringify(report));
 }

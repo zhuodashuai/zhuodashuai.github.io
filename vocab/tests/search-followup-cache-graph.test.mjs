@@ -1,3 +1,4 @@
+import {readPublished125Asset} from '../../tooling/tests/helpers/published125-raw.mjs';
 import {restoreSearchRelease125AssetIfCurrent} from '../../tooling/tests/helpers/search-release-125-shell.mjs';
 import {restoreChineseQueryCacheShell} from '../../tooling/tests/helpers/chinese-query-cache-shell.mjs';
 import {restoreLifeCoverageServiceWorkerShell} from '../../tooling/tests/helpers/life-coverage-shell.mjs';
@@ -10,7 +11,7 @@ import {restoreSearchExperienceShell} from '../../tooling/tests/helpers/search-e
 
 // Keep the historical non-root URL subset/hashes unchanged; the new common-terms
 // graph gate independently parses the complete literal array, including './'.
-const read = async file => {const text=restoreSearchRelease125AssetIfCurrent(file,await readFile(new URL('../'+file, import.meta.url), 'utf8'));return file==='sw.js'?restoreLifeCoverageServiceWorkerShell(text):text;};
+const read = async file => {const text=restoreSearchRelease125AssetIfCurrent(file,await readPublished125Asset(file));return file==='sw.js'?restoreLifeCoverageServiceWorkerShell(text):text;};
 const hash = value => createHash('sha256').update(value).digest('hex');
 const freshModules = ['personal-app-v108','owner-app-v108','dictionary-entry-v109','dictionary-app-v109',
   'dictionary-app','library-lookup-controller','library-lookup-ui','personal-lookup-flow','dictionary-suggestions',
@@ -18,7 +19,7 @@ const freshModules = ['personal-app-v108','owner-app-v108','dictionary-entry-v10
   'search-experience-data','dictionary-examples-current-v4','dictionary-examples-ui-v108','entry-detail-v113',
   'entry-detail-v108','selected-common-sense','selected-legacy-examples'];
 
-test('fresh search/data/example reader closure has exact118 edges while compatible dependencies keep their versions', async () => {
+test('historical search/data/example reader closure has exact118 edges while compatible dependencies keep their versions', async () => {
   const edges = [
     ['dictionary-entry-v109.js','dictionary-app-v109.js'],
     ...['dictionary-app-v109.js','dictionary-app.js','owner-app-v108.js','owner-app.js','personal-app-v108.js','personal-app.js','library-lookup-ui.js'].map(file=>[file,'expanded-dictionary.js']),

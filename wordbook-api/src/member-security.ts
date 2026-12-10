@@ -8,6 +8,7 @@ export interface MemberEnv {
   MEMBER_SIGNUP_ENABLED?: string;
   SESSION_SECRET?: string;
   OWNER_CONTROL?: DurableObjectNamespace;
+  ASSETS?: Fetcher;
 }
 
 export type MemberAuthType = "member" | "github-owner";

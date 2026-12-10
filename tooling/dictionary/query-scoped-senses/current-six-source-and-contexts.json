@@ -1,0 +1,1327 @@
+{
+  "schemaVersion": 1,
+  "status": "READ_ONLY_ACTUAL_CANONICAL_AND_OLD_EXAMPLES_CONTEXT_CAPTURE_NOT_ADMISSION",
+  "at": "2026-11-21T01:22:36.817Z",
+  "root": "C:/Users/14038/Documents/ChatGPT/github.io/outputs/worktrees/release-life-20261120",
+  "baseCommit": "3744b64690e6bc4992aca16f7518432bc535c13e",
+  "sourceManifest": {
+    "file": "vocab/data/expanded-dictionary/manifest.json",
+    "sha256": "2ef468b0443d76996e31fb910a904a3e05cb677d695715cfc325ad46c8a8bf3f",
+    "version": "cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644"
+  },
+  "sourcePins": {
+    "version": "cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644",
+    "manifestSha256": "2ef468b0443d76996e31fb910a904a3e05cb677d695715cfc325ad46c8a8bf3f"
+  },
+  "rows": [
+    {
+      "term": "leftover",
+      "canonicalId": 903578,
+      "canonicalSourceSha256": "848add88fda5a3dfcd4480f343c5aefde2df3836ff75fbf31102c45a8956ba97",
+      "record": {
+        "id": 903578,
+        "term": "leftover",
+        "partOfSpeech": "noun · adjective",
+        "meaning": "n. 剩货, 残留物, 剩饭\na. 残余的",
+        "forms": [
+          "leftovers"
+        ],
+        "source": "mit",
+        "seed": {
+          "rank": 7059,
+          "forms": [
+            "leftovers"
+          ],
+          "workbook": true
+        }
+      },
+      "sourceTuples": [
+        {
+          "index": 0,
+          "role": "primary",
+          "tuple": {
+            "partOfSpeech": "noun · adjective",
+            "meaning": "n. 剩货, 残留物, 剩饭\na. 残余的",
+            "source": "mit"
+          },
+          "tupleSha256": "a1989d9f76ce3a76dddfd91cede21861fddd4b995ab4de8997e3f1f7fad959d0",
+          "sourceDescriptor": {
+            "name": "ECDICT",
+            "license": "MIT",
+            "url": "https://github.com/skywind3000/ECDICT",
+            "commit": "bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b",
+            "sha256": "1a6947e04785db63613a92e14903cdae7954f7e84860b10e68e5c7cbb3f9c3cf"
+          },
+          "sourceDescriptorSha256": "d7c0acf692bc7c60535d8a54cd398ab716b0dda52d3bc5c0d9f5bf460fe28208"
+        }
+      ],
+      "shard": {
+        "relative": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-026.json",
+        "descriptor": {
+          "bucket": 26,
+          "file": "cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-026.json",
+          "sha256": "0269715df90b716436ca39e44f3fe93afcaf499752b5cd82ca25652a28887440",
+          "bytes": 349628,
+          "count": 1104
+        },
+        "descriptorSha256": "971b93abe042459f5423d747b822f010348ef8cb3494f77ceea78d026914b0f6",
+        "actualBytes": 349628,
+        "actualSha256": "0269715df90b716436ca39e44f3fe93afcaf499752b5cd82ca25652a28887440"
+      },
+      "defaultExample": {
+        "term": "leftover",
+        "senses": [
+          {
+            "id": "example:leftover",
+            "partOfSpeech": "adjective",
+            "meaningZh": "剩余的；吃剩的",
+            "examples": [
+              {
+                "en": "We used the leftover rice to make lunch.",
+                "zh": "我们用剩饭做了午餐。"
+              }
+            ],
+            "reviewer": "AI/examples4_c",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "defaultExampleSha256": "34296480206b813b2a37171f607d3332744bc3ab0f11a73e782240363fd6ea1b",
+      "contexts": [
+        {
+          "tupleIndex": 0,
+          "context": {
+            "term": "leftover",
+            "partOfSpeech": "noun · adjective",
+            "meaning": "n. 剩货, 残留物, 剩饭\na. 残余的"
+          },
+          "contextSha256": "f1e0ca6fd273839e67452bedb77807cbd3652659dcd4c77136fb840f1b7887e9",
+          "expectedExample": {
+            "term": "leftover",
+            "senses": [
+              {
+                "id": "example:leftover",
+                "partOfSpeech": "adjective",
+                "meaningZh": "剩余的；吃剩的",
+                "examples": [
+                  {
+                    "en": "We used the leftover rice to make lunch.",
+                    "zh": "我们用剩饭做了午餐。"
+                  }
+                ],
+                "reviewer": "AI/examples4_c",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "34296480206b813b2a37171f607d3332744bc3ab0f11a73e782240363fd6ea1b",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        },
+        {
+          "tupleIndex": 0,
+          "context": {
+            "term": "leftover",
+            "partOfSpeech": "noun · adjective",
+            "meaning": "① n. 剩货, 残留物, 剩饭\n② adj. 残余的"
+          },
+          "contextSha256": "f2afb8445e5e19236d79cf414478df72e9f385019a9aca63dc8ea008346fa3ad",
+          "expectedExample": {
+            "term": "leftover",
+            "senses": [
+              {
+                "id": "example:leftover",
+                "partOfSpeech": "adjective",
+                "meaningZh": "剩余的；吃剩的",
+                "examples": [
+                  {
+                    "en": "We used the leftover rice to make lunch.",
+                    "zh": "我们用剩饭做了午餐。"
+                  }
+                ],
+                "reviewer": "AI/examples4_c",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "34296480206b813b2a37171f607d3332744bc3ab0f11a73e782240363fd6ea1b",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        }
+      ]
+    },
+    {
+      "term": "tighten",
+      "canonicalId": 489080,
+      "canonicalSourceSha256": "7637d93cb1f42379a25c1a3a4eaac3f3af669ff410df1db340107a6a98786d4a",
+      "record": {
+        "id": 489080,
+        "term": "tighten",
+        "partOfSpeech": "verb",
+        "meaning": "vt. 勒紧, 使变紧\nvi. 变紧, 绷紧",
+        "forms": [
+          "tightened",
+          "tightening",
+          "tightens"
+        ],
+        "source": "core",
+        "variants": [
+          {
+            "partOfSpeech": "verb",
+            "meaning": "vt. 勒紧, 使变紧\nvi. 变紧, 绷紧",
+            "source": "mit"
+          }
+        ],
+        "seed": {
+          "rank": 3820,
+          "forms": [
+            "tightened",
+            "tightening",
+            "tightens"
+          ],
+          "workbook": true
+        }
+      },
+      "sourceTuples": [
+        {
+          "index": 0,
+          "role": "primary",
+          "tuple": {
+            "partOfSpeech": "verb",
+            "meaning": "vt. 勒紧, 使变紧\nvi. 变紧, 绷紧",
+            "source": "core"
+          },
+          "tupleSha256": "d43ddbd07bfaaa870f0d1ea7e5f6b42bb97469a8b8aff3557cb482bb86b69d37",
+          "sourceDescriptor": {
+            "name": "ECDICT · 已上线核心整理",
+            "license": "MIT and project editorial additions",
+            "url": "https://github.com/skywind3000/ECDICT",
+            "sha256": "62c196b29efc1e994cb418c377d655ebcbfc2f7ba0bb4c24933a75a3624c12e1"
+          },
+          "sourceDescriptorSha256": "3f041d0aaa534af8ea10c9a2988c8aa4ad16e9d2bdb20e48b1cabb61417d7fa6"
+        },
+        {
+          "index": 1,
+          "role": "variant",
+          "tuple": {
+            "partOfSpeech": "verb",
+            "meaning": "vt. 勒紧, 使变紧\nvi. 变紧, 绷紧",
+            "source": "mit"
+          },
+          "tupleSha256": "661b607884fe741ae3206b3a16e4eb7800ef3752103e90aa8aee7cf4aa5782c0",
+          "sourceDescriptor": {
+            "name": "ECDICT",
+            "license": "MIT",
+            "url": "https://github.com/skywind3000/ECDICT",
+            "commit": "bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b",
+            "sha256": "1a6947e04785db63613a92e14903cdae7954f7e84860b10e68e5c7cbb3f9c3cf"
+          },
+          "sourceDescriptorSha256": "d7c0acf692bc7c60535d8a54cd398ab716b0dda52d3bc5c0d9f5bf460fe28208"
+        }
+      ],
+      "shard": {
+        "relative": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-120.json",
+        "descriptor": {
+          "bucket": 120,
+          "file": "cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-120.json",
+          "sha256": "084c5d230b04db861f325cc2d3af4f7a2c6b4456f582ff04cbfca37d5b726a6a",
+          "bytes": 346800,
+          "count": 1086
+        },
+        "descriptorSha256": "ae7cd3524d68202d9c2c1166fde45962f02ad591ab9a787dcf0016c13cced9a2",
+        "actualBytes": 346800,
+        "actualSha256": "084c5d230b04db861f325cc2d3af4f7a2c6b4456f582ff04cbfca37d5b726a6a"
+      },
+      "defaultExample": {
+        "term": "tighten",
+        "senses": [
+          {
+            "id": "example:tighten",
+            "partOfSpeech": "verb",
+            "meaningZh": "拧紧；使变紧",
+            "examples": [
+              {
+                "en": "Tighten the screw until the shelf no longer wobbles.",
+                "zh": "拧紧螺丝，直到架子不再晃动。"
+              }
+            ],
+            "reviewer": "AI/examples_0003_b",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "defaultExampleSha256": "0810e5f60a0ac236d9d883910a3c3975a66836992540936b336f97d3f2f9e54e",
+      "contexts": [
+        {
+          "tupleIndex": 0,
+          "context": {
+            "term": "tighten",
+            "partOfSpeech": "verb",
+            "meaning": "vt. 勒紧, 使变紧\nvi. 变紧, 绷紧"
+          },
+          "contextSha256": "167fb1dbb01b851e1b53abf84b37b83db851583455ba3f0eccd0dac8ec0aa34f",
+          "expectedExample": {
+            "term": "tighten",
+            "senses": [
+              {
+                "id": "example:tighten",
+                "partOfSpeech": "verb",
+                "meaningZh": "拧紧；使变紧",
+                "examples": [
+                  {
+                    "en": "Tighten the screw until the shelf no longer wobbles.",
+                    "zh": "拧紧螺丝，直到架子不再晃动。"
+                  }
+                ],
+                "reviewer": "AI/examples_0003_b",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "0810e5f60a0ac236d9d883910a3c3975a66836992540936b336f97d3f2f9e54e",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        },
+        {
+          "tupleIndex": 0,
+          "context": {
+            "term": "tighten",
+            "partOfSpeech": "verb",
+            "meaning": "① vt. 勒紧, 使变紧\n② vi. 变紧, 绷紧"
+          },
+          "contextSha256": "09a2697ea387ebdb90dd6c64aaf3e0018ab14168f799c6ad5d80f65c03aaa4ab",
+          "expectedExample": {
+            "term": "tighten",
+            "senses": [
+              {
+                "id": "example:tighten",
+                "partOfSpeech": "verb",
+                "meaningZh": "拧紧；使变紧",
+                "examples": [
+                  {
+                    "en": "Tighten the screw until the shelf no longer wobbles.",
+                    "zh": "拧紧螺丝，直到架子不再晃动。"
+                  }
+                ],
+                "reviewer": "AI/examples_0003_b",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "0810e5f60a0ac236d9d883910a3c3975a66836992540936b336f97d3f2f9e54e",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        },
+        {
+          "tupleIndex": 1,
+          "context": {
+            "term": "tighten",
+            "partOfSpeech": "verb",
+            "meaning": "vt. 勒紧, 使变紧\nvi. 变紧, 绷紧"
+          },
+          "contextSha256": "167fb1dbb01b851e1b53abf84b37b83db851583455ba3f0eccd0dac8ec0aa34f",
+          "expectedExample": {
+            "term": "tighten",
+            "senses": [
+              {
+                "id": "example:tighten",
+                "partOfSpeech": "verb",
+                "meaningZh": "拧紧；使变紧",
+                "examples": [
+                  {
+                    "en": "Tighten the screw until the shelf no longer wobbles.",
+                    "zh": "拧紧螺丝，直到架子不再晃动。"
+                  }
+                ],
+                "reviewer": "AI/examples_0003_b",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "0810e5f60a0ac236d9d883910a3c3975a66836992540936b336f97d3f2f9e54e",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        },
+        {
+          "tupleIndex": 1,
+          "context": {
+            "term": "tighten",
+            "partOfSpeech": "verb",
+            "meaning": "① vt. 勒紧, 使变紧\n② vi. 变紧, 绷紧"
+          },
+          "contextSha256": "09a2697ea387ebdb90dd6c64aaf3e0018ab14168f799c6ad5d80f65c03aaa4ab",
+          "expectedExample": {
+            "term": "tighten",
+            "senses": [
+              {
+                "id": "example:tighten",
+                "partOfSpeech": "verb",
+                "meaningZh": "拧紧；使变紧",
+                "examples": [
+                  {
+                    "en": "Tighten the screw until the shelf no longer wobbles.",
+                    "zh": "拧紧螺丝，直到架子不再晃动。"
+                  }
+                ],
+                "reviewer": "AI/examples_0003_b",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "0810e5f60a0ac236d9d883910a3c3975a66836992540936b336f97d3f2f9e54e",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        }
+      ]
+    },
+    {
+      "term": "get lost",
+      "canonicalId": 9533579,
+      "canonicalSourceSha256": "6c7b796940ab8720f3e8592063531ccbcde6ff08797a6c3120342d56b0c9cfd5",
+      "record": {
+        "id": 9533579,
+        "term": "get lost",
+        "partOfSpeech": "verb · interjection",
+        "meaning": "迷路,迷失方向",
+        "forms": [],
+        "source": "pos-reviewed",
+        "seed": {
+          "rank": 78059,
+          "forms": [],
+          "workbook": true
+        },
+        "variants": [
+          {
+            "partOfSpeech": "",
+            "meaning": "迷路,迷失方向",
+            "source": "mit"
+          }
+        ]
+      },
+      "sourceTuples": [
+        {
+          "index": 0,
+          "role": "primary",
+          "tuple": {
+            "partOfSpeech": "verb · interjection",
+            "meaning": "迷路,迷失方向",
+            "source": "pos-reviewed"
+          },
+          "tupleSha256": "06dd7d02766b009018a29d325bfa6fe60c923ffad0cab3d61793d4faa82886b1",
+          "sourceDescriptor": {
+            "name": "原有释义＋词性校订",
+            "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+            "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html",
+            "sha256": "7b4db9512038b99793649008e8529e46d615893769c533cf7adb7d719be8d1f0"
+          },
+          "sourceDescriptorSha256": "7df8a8a0a2a7ff57fbb808e372f887cd07f4a101ab02641e9048988eeb81726e"
+        },
+        {
+          "index": 1,
+          "role": "variant",
+          "tuple": {
+            "partOfSpeech": "",
+            "meaning": "迷路,迷失方向",
+            "source": "mit"
+          },
+          "tupleSha256": "7ace7052c6969326c227c7c7a2f0b400dbc1e6050107070451adb033340a4bd2",
+          "sourceDescriptor": {
+            "name": "ECDICT",
+            "license": "MIT",
+            "url": "https://github.com/skywind3000/ECDICT",
+            "commit": "bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b",
+            "sha256": "1a6947e04785db63613a92e14903cdae7954f7e84860b10e68e5c7cbb3f9c3cf"
+          },
+          "sourceDescriptorSha256": "d7c0acf692bc7c60535d8a54cd398ab716b0dda52d3bc5c0d9f5bf460fe28208"
+        }
+      ],
+      "shard": {
+        "relative": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-011.json",
+        "descriptor": {
+          "bucket": 11,
+          "file": "cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-011.json",
+          "sha256": "f58bae3c54e168c498d5c011fe5233f27b0666782e18379ee15e992b70625ab7",
+          "bytes": 339100,
+          "count": 1060
+        },
+        "descriptorSha256": "f50f7167f4946c180ec50d650c31229a2e022bcd882da46b49b1ec5fffc5f2d1",
+        "actualBytes": 339100,
+        "actualSha256": "f58bae3c54e168c498d5c011fe5233f27b0666782e18379ee15e992b70625ab7"
+      },
+      "defaultExample": {
+        "term": "get lost",
+        "senses": [
+          {
+            "id": "example:c65bbf2d85271ffa38cc73ef",
+            "partOfSpeech": "verb",
+            "meaningZh": "迷路",
+            "examples": [
+              {
+                "en": "Take a map so you do not get lost.",
+                "zh": "带上地图，免得迷路。"
+              }
+            ],
+            "reviewer": "AI/examples17_root",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "defaultExampleSha256": "3cc093adc280f1687cfc82922149e853609e03cc8b60e387fdb0aa349591eb3e",
+      "contexts": [
+        {
+          "tupleIndex": 0,
+          "context": {
+            "term": "get lost",
+            "partOfSpeech": "verb · interjection",
+            "meaning": "迷路,迷失方向"
+          },
+          "contextSha256": "62926621778ac0285384979a298ac7e5a635651bf40604ffb051add172a57e65",
+          "expectedExample": {
+            "term": "get lost",
+            "senses": [
+              {
+                "id": "example:c65bbf2d85271ffa38cc73ef",
+                "partOfSpeech": "verb",
+                "meaningZh": "迷路",
+                "examples": [
+                  {
+                    "en": "Take a map so you do not get lost.",
+                    "zh": "带上地图，免得迷路。"
+                  }
+                ],
+                "reviewer": "AI/examples17_root",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "3cc093adc280f1687cfc82922149e853609e03cc8b60e387fdb0aa349591eb3e",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        },
+        {
+          "tupleIndex": 0,
+          "context": {
+            "term": "get lost",
+            "partOfSpeech": "verb · interjection",
+            "meaning": "① 迷路,迷失方向"
+          },
+          "contextSha256": "877e3e2e4db93fafc49ea57973aa90979974acff6f4a793e03ff09c76168ee18",
+          "expectedExample": {
+            "term": "get lost",
+            "senses": [
+              {
+                "id": "example:c65bbf2d85271ffa38cc73ef",
+                "partOfSpeech": "verb",
+                "meaningZh": "迷路",
+                "examples": [
+                  {
+                    "en": "Take a map so you do not get lost.",
+                    "zh": "带上地图，免得迷路。"
+                  }
+                ],
+                "reviewer": "AI/examples17_root",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "3cc093adc280f1687cfc82922149e853609e03cc8b60e387fdb0aa349591eb3e",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        },
+        {
+          "tupleIndex": 1,
+          "context": {
+            "term": "get lost",
+            "partOfSpeech": "",
+            "meaning": "迷路,迷失方向"
+          },
+          "contextSha256": "d1c7659cb7f6bd164927f78acd55a3177fd46e71dfb5ea9d349b7d3c27039851",
+          "expectedExample": {
+            "term": "get lost",
+            "senses": [
+              {
+                "id": "example:c65bbf2d85271ffa38cc73ef",
+                "partOfSpeech": "verb",
+                "meaningZh": "迷路",
+                "examples": [
+                  {
+                    "en": "Take a map so you do not get lost.",
+                    "zh": "带上地图，免得迷路。"
+                  }
+                ],
+                "reviewer": "AI/examples17_root",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "3cc093adc280f1687cfc82922149e853609e03cc8b60e387fdb0aa349591eb3e",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": true
+        },
+        {
+          "tupleIndex": 1,
+          "context": {
+            "term": "get lost",
+            "partOfSpeech": "",
+            "meaning": "① 迷路,迷失方向"
+          },
+          "contextSha256": "183ea7f777c8cf3f5bdae043d28765607a07fe87b18895bdab214164d001a202",
+          "expectedExample": {
+            "term": "get lost",
+            "senses": [
+              {
+                "id": "example:c65bbf2d85271ffa38cc73ef",
+                "partOfSpeech": "verb",
+                "meaningZh": "迷路",
+                "examples": [
+                  {
+                    "en": "Take a map so you do not get lost.",
+                    "zh": "带上地图，免得迷路。"
+                  }
+                ],
+                "reviewer": "AI/examples17_root",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "3cc093adc280f1687cfc82922149e853609e03cc8b60e387fdb0aa349591eb3e",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": true
+        }
+      ]
+    },
+    {
+      "term": "stand in for",
+      "canonicalId": 10317029,
+      "canonicalSourceSha256": "416e74bbf78fb4f1d0ae01e9a9ffa48281af477cbb463e7887ca1f636a784356",
+      "record": {
+        "id": 10317029,
+        "term": "stand in for",
+        "partOfSpeech": "verb",
+        "meaning": "替代,暂代,代理",
+        "forms": [],
+        "source": "pos-reviewed",
+        "seed": {
+          "rank": 88101,
+          "forms": [],
+          "workbook": true
+        },
+        "variants": [
+          {
+            "partOfSpeech": "",
+            "meaning": "替代,暂代,代理",
+            "source": "mit"
+          }
+        ]
+      },
+      "sourceTuples": [
+        {
+          "index": 0,
+          "role": "primary",
+          "tuple": {
+            "partOfSpeech": "verb",
+            "meaning": "替代,暂代,代理",
+            "source": "pos-reviewed"
+          },
+          "tupleSha256": "aeb244bae565af852eb8e1ecc612ad775ef9ca233da9b77716b44f1b0128a3e9",
+          "sourceDescriptor": {
+            "name": "原有释义＋词性校订",
+            "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+            "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html",
+            "sha256": "7b4db9512038b99793649008e8529e46d615893769c533cf7adb7d719be8d1f0"
+          },
+          "sourceDescriptorSha256": "7df8a8a0a2a7ff57fbb808e372f887cd07f4a101ab02641e9048988eeb81726e"
+        },
+        {
+          "index": 1,
+          "role": "variant",
+          "tuple": {
+            "partOfSpeech": "",
+            "meaning": "替代,暂代,代理",
+            "source": "mit"
+          },
+          "tupleSha256": "56736d216b8bcfa0240b0f2c063eed781e79f9e3a6bdb827812ea4e91754db09",
+          "sourceDescriptor": {
+            "name": "ECDICT",
+            "license": "MIT",
+            "url": "https://github.com/skywind3000/ECDICT",
+            "commit": "bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b",
+            "sha256": "1a6947e04785db63613a92e14903cdae7954f7e84860b10e68e5c7cbb3f9c3cf"
+          },
+          "sourceDescriptorSha256": "d7c0acf692bc7c60535d8a54cd398ab716b0dda52d3bc5c0d9f5bf460fe28208"
+        }
+      ],
+      "shard": {
+        "relative": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-101.json",
+        "descriptor": {
+          "bucket": 101,
+          "file": "cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-101.json",
+          "sha256": "9212d6ad9515b7f19cd2e6be3922343a810599a5ca80e1df9499b0a411465253",
+          "bytes": 365640,
+          "count": 1139
+        },
+        "descriptorSha256": "ef9378d33bba9df08dd0961a1c673c69c8b06aa6590a0891e239cf0ba779bd8b",
+        "actualBytes": 365640,
+        "actualSha256": "9212d6ad9515b7f19cd2e6be3922343a810599a5ca80e1df9499b0a411465253"
+      },
+      "defaultExample": {
+        "term": "stand in for",
+        "senses": [
+          {
+            "id": "example:cb120a5ac8aae6fd98415191",
+            "partOfSpeech": "verb",
+            "meaningZh": "暂代",
+            "examples": [
+              {
+                "en": "Could you stand in for the receptionist during her lunch break?",
+                "zh": "接待员午休时，你能暂时代替她吗？"
+              }
+            ],
+            "reviewer": "AI/examples17_root",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "defaultExampleSha256": "6b31eb4bc309772c5ecd10f5cbe25b28e7ccf3cc1ad04e958f708ecb03e09f53",
+      "contexts": [
+        {
+          "tupleIndex": 0,
+          "context": {
+            "term": "stand in for",
+            "partOfSpeech": "verb",
+            "meaning": "替代,暂代,代理"
+          },
+          "contextSha256": "7e8ad90b3a04c9d91f51e796acb63f511f0d889703a9aef0daa415e456a71662",
+          "expectedExample": {
+            "term": "stand in for",
+            "senses": [
+              {
+                "id": "example:cb120a5ac8aae6fd98415191",
+                "partOfSpeech": "verb",
+                "meaningZh": "暂代",
+                "examples": [
+                  {
+                    "en": "Could you stand in for the receptionist during her lunch break?",
+                    "zh": "接待员午休时，你能暂时代替她吗？"
+                  }
+                ],
+                "reviewer": "AI/examples17_root",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "6b31eb4bc309772c5ecd10f5cbe25b28e7ccf3cc1ad04e958f708ecb03e09f53",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        },
+        {
+          "tupleIndex": 0,
+          "context": {
+            "term": "stand in for",
+            "partOfSpeech": "verb",
+            "meaning": "① 替代,暂代,代理"
+          },
+          "contextSha256": "c80066d252826e65bf4eeb262dd1c746d35379f4b844a2e6c943312837fbd12f",
+          "expectedExample": {
+            "term": "stand in for",
+            "senses": [
+              {
+                "id": "example:cb120a5ac8aae6fd98415191",
+                "partOfSpeech": "verb",
+                "meaningZh": "暂代",
+                "examples": [
+                  {
+                    "en": "Could you stand in for the receptionist during her lunch break?",
+                    "zh": "接待员午休时，你能暂时代替她吗？"
+                  }
+                ],
+                "reviewer": "AI/examples17_root",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "6b31eb4bc309772c5ecd10f5cbe25b28e7ccf3cc1ad04e958f708ecb03e09f53",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        },
+        {
+          "tupleIndex": 1,
+          "context": {
+            "term": "stand in for",
+            "partOfSpeech": "",
+            "meaning": "替代,暂代,代理"
+          },
+          "contextSha256": "8facc9bc47a58c1cf6c6d8cc21229d6b77afe492f7a7e311c0b96917567bc391",
+          "expectedExample": {
+            "term": "stand in for",
+            "senses": [
+              {
+                "id": "example:cb120a5ac8aae6fd98415191",
+                "partOfSpeech": "verb",
+                "meaningZh": "暂代",
+                "examples": [
+                  {
+                    "en": "Could you stand in for the receptionist during her lunch break?",
+                    "zh": "接待员午休时，你能暂时代替她吗？"
+                  }
+                ],
+                "reviewer": "AI/examples17_root",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "6b31eb4bc309772c5ecd10f5cbe25b28e7ccf3cc1ad04e958f708ecb03e09f53",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": true
+        },
+        {
+          "tupleIndex": 1,
+          "context": {
+            "term": "stand in for",
+            "partOfSpeech": "",
+            "meaning": "① 替代,暂代,代理"
+          },
+          "contextSha256": "ff2d87cb331c545d3bf365a79d524437342b3d2ab21f735a6befc54fcde180da",
+          "expectedExample": {
+            "term": "stand in for",
+            "senses": [
+              {
+                "id": "example:cb120a5ac8aae6fd98415191",
+                "partOfSpeech": "verb",
+                "meaningZh": "暂代",
+                "examples": [
+                  {
+                    "en": "Could you stand in for the receptionist during her lunch break?",
+                    "zh": "接待员午休时，你能暂时代替她吗？"
+                  }
+                ],
+                "reviewer": "AI/examples17_root",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "6b31eb4bc309772c5ecd10f5cbe25b28e7ccf3cc1ad04e958f708ecb03e09f53",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": true
+        }
+      ]
+    },
+    {
+      "term": "break even",
+      "canonicalId": 10866148,
+      "canonicalSourceSha256": "2c6be01356320513292d1626edfddbaa8b62c6b47ecfa4b45c492e30aa787e03",
+      "record": {
+        "id": 10866148,
+        "term": "break even",
+        "partOfSpeech": "verb",
+        "meaning": "并列起跑, 得失相当\n[经] 不赚不赔, 收支相抵",
+        "forms": [],
+        "source": "pos-reviewed",
+        "seed": {
+          "rank": 93873,
+          "forms": [],
+          "workbook": true
+        },
+        "variants": [
+          {
+            "partOfSpeech": "",
+            "meaning": "并列起跑, 得失相当\n[经] 不赚不赔, 收支相抵",
+            "source": "mit"
+          }
+        ]
+      },
+      "sourceTuples": [
+        {
+          "index": 0,
+          "role": "primary",
+          "tuple": {
+            "partOfSpeech": "verb",
+            "meaning": "并列起跑, 得失相当\n[经] 不赚不赔, 收支相抵",
+            "source": "pos-reviewed"
+          },
+          "tupleSha256": "b462c6d880c6035d1af830b3b6b4b7b41b57cae49e7f784a7a615a15c9f7db14",
+          "sourceDescriptor": {
+            "name": "原有释义＋词性校订",
+            "license": "Meanings retain their original licences; POS sources and review methods are listed in the notice",
+            "url": "https://zhuodashuai.github.io/vocab/dictionary-pos.html",
+            "sha256": "7b4db9512038b99793649008e8529e46d615893769c533cf7adb7d719be8d1f0"
+          },
+          "sourceDescriptorSha256": "7df8a8a0a2a7ff57fbb808e372f887cd07f4a101ab02641e9048988eeb81726e"
+        },
+        {
+          "index": 1,
+          "role": "variant",
+          "tuple": {
+            "partOfSpeech": "",
+            "meaning": "并列起跑, 得失相当\n[经] 不赚不赔, 收支相抵",
+            "source": "mit"
+          },
+          "tupleSha256": "72fd7f6b0f693642bb06ef00bbe478a5ad11f5c1ad15b6c612f0fed6c5d00151",
+          "sourceDescriptor": {
+            "name": "ECDICT",
+            "license": "MIT",
+            "url": "https://github.com/skywind3000/ECDICT",
+            "commit": "bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b",
+            "sha256": "1a6947e04785db63613a92e14903cdae7954f7e84860b10e68e5c7cbb3f9c3cf"
+          },
+          "sourceDescriptorSha256": "d7c0acf692bc7c60535d8a54cd398ab716b0dda52d3bc5c0d9f5bf460fe28208"
+        }
+      ],
+      "shard": {
+        "relative": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-100.json",
+        "descriptor": {
+          "bucket": 100,
+          "file": "cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-100.json",
+          "sha256": "c8cc838a552a26ff5f38c40f073534c2fd368ee647db3a73e4fb7f3f42ae0a1d",
+          "bytes": 337733,
+          "count": 1052
+        },
+        "descriptorSha256": "97d4ac33fcd21c4e86bcf1b434ef18267b876a801210db906386daf42a454ce1",
+        "actualBytes": 337733,
+        "actualSha256": "c8cc838a552a26ff5f38c40f073534c2fd368ee647db3a73e4fb7f3f42ae0a1d"
+      },
+      "defaultExample": {
+        "term": "break even",
+        "senses": [
+          {
+            "id": "example:cd52b81a067c1bb9e715d9d3",
+            "partOfSpeech": "verb",
+            "meaningZh": "收支相抵",
+            "examples": [
+              {
+                "en": "The cafe hopes to break even soon.",
+                "zh": "咖啡馆希望很快实现收支平衡。"
+              }
+            ],
+            "reviewer": "AI/examples15_reviewer_b",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "defaultExampleSha256": "ebd3a5a2ea7be45f6396d0989ccd468506be34abf5288629b8a65c53a88f7e3d",
+      "contexts": [
+        {
+          "tupleIndex": 0,
+          "context": {
+            "term": "break even",
+            "partOfSpeech": "verb",
+            "meaning": "并列起跑, 得失相当\n[经] 不赚不赔, 收支相抵"
+          },
+          "contextSha256": "9515ee4dff8f0568918edd3dfd575f43573833ec2e53c5e1b99f1f141554ed3b",
+          "expectedExample": {
+            "term": "break even",
+            "senses": [
+              {
+                "id": "example:cd52b81a067c1bb9e715d9d3",
+                "partOfSpeech": "verb",
+                "meaningZh": "收支相抵",
+                "examples": [
+                  {
+                    "en": "The cafe hopes to break even soon.",
+                    "zh": "咖啡馆希望很快实现收支平衡。"
+                  }
+                ],
+                "reviewer": "AI/examples15_reviewer_b",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "ebd3a5a2ea7be45f6396d0989ccd468506be34abf5288629b8a65c53a88f7e3d",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        },
+        {
+          "tupleIndex": 0,
+          "context": {
+            "term": "break even",
+            "partOfSpeech": "verb",
+            "meaning": "① 并列起跑, 得失相当\n   [经] 不赚不赔, 收支相抵"
+          },
+          "contextSha256": "c884a95e4d183b659bc6012ae2f0e24c44f689121cd4b51570530885aa8d7d2e",
+          "expectedExample": {
+            "term": "break even",
+            "senses": [
+              {
+                "id": "example:cd52b81a067c1bb9e715d9d3",
+                "partOfSpeech": "verb",
+                "meaningZh": "收支相抵",
+                "examples": [
+                  {
+                    "en": "The cafe hopes to break even soon.",
+                    "zh": "咖啡馆希望很快实现收支平衡。"
+                  }
+                ],
+                "reviewer": "AI/examples15_reviewer_b",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "ebd3a5a2ea7be45f6396d0989ccd468506be34abf5288629b8a65c53a88f7e3d",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        },
+        {
+          "tupleIndex": 1,
+          "context": {
+            "term": "break even",
+            "partOfSpeech": "",
+            "meaning": "并列起跑, 得失相当\n[经] 不赚不赔, 收支相抵"
+          },
+          "contextSha256": "b847ec8e671fe35729f1514a9ac34f645980c9756146274409ab8fb6cb62cf44",
+          "expectedExample": {
+            "term": "break even",
+            "senses": [
+              {
+                "id": "example:cd52b81a067c1bb9e715d9d3",
+                "partOfSpeech": "verb",
+                "meaningZh": "收支相抵",
+                "examples": [
+                  {
+                    "en": "The cafe hopes to break even soon.",
+                    "zh": "咖啡馆希望很快实现收支平衡。"
+                  }
+                ],
+                "reviewer": "AI/examples15_reviewer_b",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "ebd3a5a2ea7be45f6396d0989ccd468506be34abf5288629b8a65c53a88f7e3d",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": true
+        },
+        {
+          "tupleIndex": 1,
+          "context": {
+            "term": "break even",
+            "partOfSpeech": "",
+            "meaning": "① 并列起跑, 得失相当\n   [经] 不赚不赔, 收支相抵"
+          },
+          "contextSha256": "fb33fc8d5c63a8c0cec79b8cd12dc3bc858b710d0cdc22d722f4adb7e62f6083",
+          "expectedExample": {
+            "term": "break even",
+            "senses": [
+              {
+                "id": "example:cd52b81a067c1bb9e715d9d3",
+                "partOfSpeech": "verb",
+                "meaningZh": "收支相抵",
+                "examples": [
+                  {
+                    "en": "The cafe hopes to break even soon.",
+                    "zh": "咖啡馆希望很快实现收支平衡。"
+                  }
+                ],
+                "reviewer": "AI/examples15_reviewer_b",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "ebd3a5a2ea7be45f6396d0989ccd468506be34abf5288629b8a65c53a88f7e3d",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": true
+        }
+      ]
+    },
+    {
+      "term": "coach",
+      "canonicalId": 132049,
+      "canonicalSourceSha256": "2f997d7378ad4c40140ddc470d716d00b85eb4a2784d77d78955e20949819085",
+      "record": {
+        "id": 132049,
+        "term": "coach",
+        "partOfSpeech": "noun · verb",
+        "meaning": "n. 四轮大马车, 教练\nvt. 训练, 指导\nvi. 坐马车旅行, 作指导",
+        "forms": [
+          "coached",
+          "coaches",
+          "coaching"
+        ],
+        "source": "core",
+        "variants": [
+          {
+            "partOfSpeech": "noun · verb",
+            "meaning": "n. 四轮大马车, 教练\nvt. 训练, 指导\nvi. 坐马车旅行, 作指导",
+            "source": "mit"
+          }
+        ],
+        "seed": {
+          "rank": 1031,
+          "forms": [
+            "coached",
+            "coaches",
+            "coaching"
+          ],
+          "workbook": false
+        }
+      },
+      "sourceTuples": [
+        {
+          "index": 0,
+          "role": "primary",
+          "tuple": {
+            "partOfSpeech": "noun · verb",
+            "meaning": "n. 四轮大马车, 教练\nvt. 训练, 指导\nvi. 坐马车旅行, 作指导",
+            "source": "core"
+          },
+          "tupleSha256": "e30f751a17898705291e8c9c4dbc5f6a3b16ecf1f909e8b849190bd0e4b3e76e",
+          "sourceDescriptor": {
+            "name": "ECDICT · 已上线核心整理",
+            "license": "MIT and project editorial additions",
+            "url": "https://github.com/skywind3000/ECDICT",
+            "sha256": "62c196b29efc1e994cb418c377d655ebcbfc2f7ba0bb4c24933a75a3624c12e1"
+          },
+          "sourceDescriptorSha256": "3f041d0aaa534af8ea10c9a2988c8aa4ad16e9d2bdb20e48b1cabb61417d7fa6"
+        },
+        {
+          "index": 1,
+          "role": "variant",
+          "tuple": {
+            "partOfSpeech": "noun · verb",
+            "meaning": "n. 四轮大马车, 教练\nvt. 训练, 指导\nvi. 坐马车旅行, 作指导",
+            "source": "mit"
+          },
+          "tupleSha256": "0bb17a96a37cba1d1904ce89c9af243efc0a39d3eb0c1e4c995d3cc34606386d",
+          "sourceDescriptor": {
+            "name": "ECDICT",
+            "license": "MIT",
+            "url": "https://github.com/skywind3000/ECDICT",
+            "commit": "bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b",
+            "sha256": "1a6947e04785db63613a92e14903cdae7954f7e84860b10e68e5c7cbb3f9c3cf"
+          },
+          "sourceDescriptorSha256": "d7c0acf692bc7c60535d8a54cd398ab716b0dda52d3bc5c0d9f5bf460fe28208"
+        }
+      ],
+      "shard": {
+        "relative": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-081.json",
+        "descriptor": {
+          "bucket": 81,
+          "file": "cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-081.json",
+          "sha256": "ff3ef7346ad200c0e5f98e7fcc7cedf7a1b5c429553383387ae4e49eb97a7461",
+          "bytes": 358628,
+          "count": 1110
+        },
+        "descriptorSha256": "ad2fdd4b9992fb07f494066ef06dbe47236fe646a5540c6a16a133a2b01151f4",
+        "actualBytes": 358628,
+        "actualSha256": "ff3ef7346ad200c0e5f98e7fcc7cedf7a1b5c429553383387ae4e49eb97a7461"
+      },
+      "defaultExample": {
+        "term": "coach",
+        "senses": [
+          {
+            "id": "example:coach",
+            "partOfSpeech": "noun",
+            "meaningZh": "教练",
+            "examples": [
+              {
+                "en": "The coach demonstrated how to hold the racket.",
+                "zh": "教练示范了如何握球拍。"
+              }
+            ],
+            "reviewer": "AI/examples_0003_c",
+            "source": "原创例句·AI复核（精选义项）"
+          }
+        ]
+      },
+      "defaultExampleSha256": "209546196a168411114b1d5688a0a706bb6cf052787ec5355ddff25c6a0d573c",
+      "contexts": [
+        {
+          "tupleIndex": 0,
+          "context": {
+            "term": "coach",
+            "partOfSpeech": "noun · verb",
+            "meaning": "n. 四轮大马车, 教练\nvt. 训练, 指导\nvi. 坐马车旅行, 作指导"
+          },
+          "contextSha256": "22a184a5682cf9fe2332014c149c362cfedca6164e1b32201f9b8c745d385087",
+          "expectedExample": {
+            "term": "coach",
+            "senses": [
+              {
+                "id": "example:coach",
+                "partOfSpeech": "noun",
+                "meaningZh": "教练",
+                "examples": [
+                  {
+                    "en": "The coach demonstrated how to hold the racket.",
+                    "zh": "教练示范了如何握球拍。"
+                  }
+                ],
+                "reviewer": "AI/examples_0003_c",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "209546196a168411114b1d5688a0a706bb6cf052787ec5355ddff25c6a0d573c",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        },
+        {
+          "tupleIndex": 0,
+          "context": {
+            "term": "coach",
+            "partOfSpeech": "noun · verb",
+            "meaning": "① n. 四轮大马车, 教练\n② vt. 训练, 指导\n③ vi. 坐马车旅行, 作指导"
+          },
+          "contextSha256": "f8ac7f95603b2f218a30cbbf9aa057e108774c4ed9527f2e005e05e1957fb5a1",
+          "expectedExample": {
+            "term": "coach",
+            "senses": [
+              {
+                "id": "example:coach",
+                "partOfSpeech": "noun",
+                "meaningZh": "教练",
+                "examples": [
+                  {
+                    "en": "The coach demonstrated how to hold the racket.",
+                    "zh": "教练示范了如何握球拍。"
+                  }
+                ],
+                "reviewer": "AI/examples_0003_c",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "209546196a168411114b1d5688a0a706bb6cf052787ec5355ddff25c6a0d573c",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        },
+        {
+          "tupleIndex": 1,
+          "context": {
+            "term": "coach",
+            "partOfSpeech": "noun · verb",
+            "meaning": "n. 四轮大马车, 教练\nvt. 训练, 指导\nvi. 坐马车旅行, 作指导"
+          },
+          "contextSha256": "22a184a5682cf9fe2332014c149c362cfedca6164e1b32201f9b8c745d385087",
+          "expectedExample": {
+            "term": "coach",
+            "senses": [
+              {
+                "id": "example:coach",
+                "partOfSpeech": "noun",
+                "meaningZh": "教练",
+                "examples": [
+                  {
+                    "en": "The coach demonstrated how to hold the racket.",
+                    "zh": "教练示范了如何握球拍。"
+                  }
+                ],
+                "reviewer": "AI/examples_0003_c",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "209546196a168411114b1d5688a0a706bb6cf052787ec5355ddff25c6a0d573c",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        },
+        {
+          "tupleIndex": 1,
+          "context": {
+            "term": "coach",
+            "partOfSpeech": "noun · verb",
+            "meaning": "① n. 四轮大马车, 教练\n② vt. 训练, 指导\n③ vi. 坐马车旅行, 作指导"
+          },
+          "contextSha256": "f8ac7f95603b2f218a30cbbf9aa057e108774c4ed9527f2e005e05e1957fb5a1",
+          "expectedExample": {
+            "term": "coach",
+            "senses": [
+              {
+                "id": "example:coach",
+                "partOfSpeech": "noun",
+                "meaningZh": "教练",
+                "examples": [
+                  {
+                    "en": "The coach demonstrated how to hold the racket.",
+                    "zh": "教练示范了如何握球拍。"
+                  }
+                ],
+                "reviewer": "AI/examples_0003_c",
+                "source": "原创例句·AI复核（精选义项）"
+              }
+            ]
+          },
+          "expectedExampleSha256": "209546196a168411114b1d5688a0a706bb6cf052787ec5355ddff25c6a0d573c",
+          "privateFieldsUnchanged": true,
+          "emptyLegacyPOS": false
+        }
+      ]
+    }
+  ],
+  "reads": [
+    {
+      "file": "vocab/data/expanded-dictionary/manifest.json",
+      "bytes": 55060,
+      "sha256": "2ef468b0443d76996e31fb910a904a3e05cb677d695715cfc325ad46c8a8bf3f"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-026.json",
+      "bytes": 349628,
+      "sha256": "0269715df90b716436ca39e44f3fe93afcaf499752b5cd82ca25652a28887440"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/manifest-v2.json",
+      "bytes": 57577,
+      "sha256": "23846f67b86c43bcd3b5b2e8b36fcf93ef19c63f2ac28ce982e989b3a13557e9"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-154.json",
+      "bytes": 123540,
+      "sha256": "9820247ae33bbc4559bc93b23288b1b7696cc45443006195e53d4c5a95474365"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-120.json",
+      "bytes": 346800,
+      "sha256": "084c5d230b04db861f325cc2d3af4f7a2c6b4456f582ff04cbfca37d5b726a6a"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-120.json",
+      "bytes": 125272,
+      "sha256": "2272e44e8ea305d92a4c9b2e9a552aa61abbdb5350a0f07f513b4a206dc491c8"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-011.json",
+      "bytes": 339100,
+      "sha256": "f58bae3c54e168c498d5c011fe5233f27b0666782e18379ee15e992b70625ab7"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-11.json",
+      "bytes": 105010,
+      "sha256": "e3b2f88ba42f7b75af223bb013552e374fa659ca54e863152304d30b50ed5293"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-101.json",
+      "bytes": 365640,
+      "sha256": "9212d6ad9515b7f19cd2e6be3922343a810599a5ca80e1df9499b0a411465253"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-101.json",
+      "bytes": 119683,
+      "sha256": "e8824d327eaef84531c388da0af65f8c2959475555b6cb5f6032a259507bddd9"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-100.json",
+      "bytes": 337733,
+      "sha256": "c8cc838a552a26ff5f38c40f073534c2fd368ee647db3a73e4fb7f3f42ae0a1d"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-100.json",
+      "bytes": 116978,
+      "sha256": "6b11209cb58548a591bee9eb3a25aee929642dd65b2407fbc9e995aea044cfcc"
+    },
+    {
+      "file": "vocab/data/expanded-dictionary/cabcf549c1b4b4ebaff5aef42eb2bc2ff893779a3b51599850b413dba1327644/en-081.json",
+      "bytes": 358628,
+      "sha256": "ff3ef7346ad200c0e5f98e7fcc7cedf7a1b5c429553383387ae4e49eb97a7461"
+    },
+    {
+      "file": "vocab/data/dictionary-examples/afff0148b5c2cf401feb1ef646bb61a3fc2bcefd984050b8a0609f711f47c3c4/examples-81.json",
+      "bytes": 121704,
+      "sha256": "0ccc1c86f588986b1faef680b5ed56ac6aa6a0cee1408e68eb15c66eec8c0863"
+    }
+  ],
+  "externalNetworkCalls": 0,
+  "accountReads": 0,
+  "accountWrites": 0,
+  "productWrites": 0,
+  "scope": "Genuine existing canonical source client authenticated six literal owners/full raw tuples. Existing example loader executed for default and each exact raw/formatted source-derived saved context. No admission token exported or invented; empty legacy POS retained as observed."
+}
