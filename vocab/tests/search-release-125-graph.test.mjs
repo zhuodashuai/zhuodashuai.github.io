@@ -5,12 +5,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {SEARCH_RELEASE_125_URLS,restoreSearchRelease125Shell,restoreSearchRelease125ServiceWorkerShell,restoreSearchRelease125AssetIfCurrent} from '../../tooling/tests/helpers/search-release-125-shell.mjs';
+import {SEARCH_RELEASE_125_URLS,restoreBeforeWritingCollection,restoreSearchRelease125Shell,restoreSearchRelease125ServiceWorkerShell,restoreSearchRelease125AssetIfCurrent} from '../../tooling/tests/helpers/search-release-125-shell.mjs';
 import {restoreLifeCoverageShell,restoreLifeCoverageServiceWorkerShell} from '../../tooling/tests/helpers/life-coverage-shell.mjs';
 const read=file=>readFile(new URL('../'+file,import.meta.url),'utf8'),sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const urls=text=>JSON.parse(text.match(/const SHELL = (\[[\s\S]*?\]);/u)[1].replace(/^\s*\/\/.*$/gmu,''));
 test('release125 adds only26 precise code aliases before all399 actual previous URLs',async()=>{
- const sw=await read('sw.js'),all=urls(sw);assert.equal(all.length,425);assert.equal(new Set(all).size,425);assert.deepEqual(all.slice(0,26),SEARCH_RELEASE_125_URLS);
+ const sw=await read('sw.js'),current=urls(sw),all=urls(restoreBeforeWritingCollection('sw.js',sw));
+ assert.deepEqual(current.filter(url=>!all.includes(url)),['./writing.html','./writing.css']);assert.equal(new Set(current).size,current.length);
+ assert.equal(all.length,425);assert.equal(new Set(all).size,425);assert.deepEqual(all.slice(0,26),SEARCH_RELEASE_125_URLS);
  assert.equal(sha(JSON.stringify(all.slice(26))),'97f826ed9520b0eceed7ea20855f3cd45e3647e31d4c8a6d3e2419363e708582');assert.equal(all.filter(x=>x==='./').length,1);
  assert(sw.includes('const CACHE_NAME = "zhuo-wordbook-v100";'));assert(!all.some(x=>x.includes('/api/')||x.includes('/data/chinese-query-cache/')));assert.deepEqual(urls(restoreSearchRelease125ServiceWorkerShell(sw)),all.slice(26));assert.doesNotThrow(()=>restoreLifeCoverageServiceWorkerShell(sw));
  const lf=sw.replaceAll('\r\n','\n');assert.equal(restoreSearchRelease125ServiceWorkerShell(lf.replaceAll('\n','\r\n')),restoreSearchRelease125ServiceWorkerShell(lf).replaceAll('\n','\r\n'));
@@ -18,7 +20,8 @@ test('release125 adds only26 precise code aliases before all399 actual previous 
 });
 test('all4 complete125 HTML shells restore only their declared entry URL before every prior full-byte pin',async()=>{
  for(const[file,current,previous]of [['index.html','public-app-v113.js?v=125','public-app-v113.js?v=124'],['personal.html','personal-app-v108.js?v=125','personal-app-v108.js?v=124'],['owner.html','owner-app-v108.js?v=125','owner-app-v108.js?v=122'],['dictionary.html','dictionary-entry-v109.js?v=125','dictionary-entry-v109.js?v=118']]){
-  const text=await read(file),prior=restoreSearchRelease125Shell(file,text);assert.equal(text.split('src="js/'+current+'"').length,2);assert.equal(prior,text.replace('src="js/'+current+'"','src="js/'+previous+'"'));assert.doesNotThrow(()=>restoreLifeCoverageShell(file,text));assert.equal(restoreSearchRelease125AssetIfCurrent(file,prior),prior);
+  const text=await read(file),prior=restoreSearchRelease125Shell(file,text),historical=restoreBeforeWritingCollection(file,text);
+  assert.equal(text.split('src="js/'+current+'"').length,2);assert.equal(prior,historical.replace('src="js/'+current+'"','src="js/'+previous+'"'));assert.doesNotThrow(()=>restoreLifeCoverageShell(file,text));assert.equal(restoreSearchRelease125AssetIfCurrent(file,prior),prior);
   const lf=text.replaceAll('\r\n','\n');assert.equal(restoreSearchRelease125Shell(file,lf.replaceAll('\n','\r\n')),restoreSearchRelease125Shell(file,lf).replaceAll('\n','\r\n'));
   for(const changed of [text+'<!-- changed -->',text.replace(current,previous),text.replace('id="main"','id="changed"'),text.slice(0,-1)])assert.throws(()=>restoreSearchRelease125Shell(file,changed),/snapshot changed/u);
  }

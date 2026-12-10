@@ -294,6 +294,7 @@ const SHELL = [
   "./js/book-passages.js?v=82", "./js/book-passages-ui.js?v=82", "./js/book-passages.js", "./js/book-passages-ui.js",
   "./js/personal-selection.js", "./js/personal-study.js", "./js/study.js?v=77", "./js/review.js?v=77",
   "./quick-notes.html", "./quick-notes.css?v=77",
+  "./writing.html", "./writing.css",
   "./js/quick-notes-app.js?v=77", "./js/quick-notes-storage.js?v=77",
   "./js/quick-notes-app.js", "./js/quick-notes-storage.js",
   "./", "./index.html", "./owner.html", "./guide.html", "./styles.css?v=96", "./styles.css?v=100", "./styles.css?v=117", "./manifest.webmanifest",
@@ -436,6 +437,7 @@ self.addEventListener("fetch", (event) => {
     const fallback = url.pathname.endsWith("/owner.html") ? "./owner.html"
       : /\/personal(?:\.html)?\/?$/.test(url.pathname) ? "./personal.html"
       : /\/dictionary(?:\.html)?\/?$/.test(url.pathname) ? "./dictionary.html"
+      : /\/writing(?:\.html)?\/?$/.test(url.pathname) ? "./writing.html"
       : url.pathname.endsWith("/quick-notes.html") ? "./quick-notes.html" : "./index.html";
     event.respondWith(networkFirst(request, fallback));
     return;
