@@ -31,7 +31,31 @@ const writingAdditions = {
  ]
 };
 
+// Verify the current worker, then undo only the cache and routing changes
+// before checking the writing collection and every earlier shell snapshot.
+function beforeOfflineFixes(text) {
+ const lf = text.replaceAll('\r\n','\n');
+ assert.equal(createHash('sha256').update(lf).digest('hex'),
+  '18ff958ae337ff6c411764531da41d9f788178c9f54de46f8a657901b13e66a8', 'offline worker snapshot changed');
+ const original = lf
+  .replace('  // A browser can revoke storage access after the worker is installed.\n','')
+  .replace('caches.open(CACHE_NAME).catch(() => null)', 'caches.open(CACHE_NAME)')
+  .replace('if (cache) await cache.put(request, response.clone());\n          else await response.clone().arrayBuffer();', 'await cache.put(request, response.clone());')
+  .replace('cache?.match(request, { ignoreSearch: false }).catch(() => null)', 'cache.match(request, { ignoreSearch: false })')
+  .replace('if (fallbackUrl && cache)', 'if (fallbackUrl)')
+  .replace('cache.match(fallbackUrl).catch(() => null)', 'cache.match(fallbackUrl)')
+  .replace(/    \/\/ Pages uses [^\n]*\n    const route = [\s\S]*?\n    const fallback = [^\n]*/u, [
+   '    const fallback = url.pathname.endsWith("/owner.html") ? "./owner.html"',
+   '      : /\\/personal(?:\\.html)?\\/?$/.test(url.pathname) ? "./personal.html"',
+   '      : /\\/dictionary(?:\\.html)?\\/?$/.test(url.pathname) ? "./dictionary.html"',
+   '      : /\\/writing(?:\\.html)?\\/?$/.test(url.pathname) ? "./writing.html"',
+   '      : url.pathname.endsWith("/quick-notes.html") ? "./quick-notes.html" : "./index.html";'
+  ].join('\n'));
+ return text.includes('\r\n') ? original.replaceAll('\n','\r\n') : original;
+}
+
 export function restoreBeforeWritingCollection(file, text) {
+ if (file === 'sw.js' && text.includes('const route = url.pathname.match(')) text = beforeOfflineFixes(text);
  const additions = writingAdditions[file];
  if (!additions?.some(line => text.includes(line))) return text;
  const eol = text.includes('\r\n') ? '\r\n' : '\n';

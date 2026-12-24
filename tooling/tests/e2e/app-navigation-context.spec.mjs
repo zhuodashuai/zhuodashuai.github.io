@@ -53,6 +53,26 @@ for (const width of [390, 1440]) {
   });
 }
 
+test("writing shortcut captures a changed chapter, then section links and reload preserve the return", async ({ page }) => {
+  const writes = recordWrites(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(`/?${new URLSearchParams(fields)}`);
+  await expect(page.locator("#chapter-select")).toHaveValue("chapter-1");
+  await page.locator("#chapter-select").selectOption("chapter-2");
+  await page.locator('[data-view="passages"]').click();
+  await page.locator(".writing-shortcut").click();
+  await page.getByRole("link", { name: "瀑布与溪流", exact: true }).click();
+  await expect(page).toHaveURL(url => url.hash === "#water" && url.searchParams.get("wb_chapter") === "chapter-2");
+  // Wait for the native smooth anchor scroll before testing reload restoration.
+  await expect(page.locator("#water")).toBeInViewport({ ratio: 1 });
+  await page.reload();
+  await expect(page.locator("#water")).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await nav(page).getByRole("link", { name: "公开词本", exact: true }).click();
+  await expectPublicScope(page, { ...fields, chapter: "chapter-2", view: "passages" });
+  expect(writes).toEqual([]);
+});
+
 test("footer guide and its explicit return preserve public scope; inline lookup stays in-page", async ({ page }) => {
   const writes = recordWrites(page);
   await page.goto(`/?${new URLSearchParams(fields)}`);

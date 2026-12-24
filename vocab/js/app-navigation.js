@@ -5,8 +5,9 @@ const VIEWS = new Set(["cards", "passages", "synonyms"]);
 // Keep this finite list aligned with entry-sort.js, including public source order.
 const SORTS = new Set(["newest", "oldest", "az", "za", "source"]);
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
-const ROUTES = new Set(["", "index.html", "personal.html", "dictionary.html", "quick-notes.html", "owner.html", "guide.html"]);
-const CLEAN_ROUTES = new Map(["personal", "dictionary", "quick-notes", "owner", "guide"].map(route => [route, `${route}.html`]));
+const ROUTES = new Set(["", "index.html", "personal.html", "dictionary.html", "quick-notes.html", "owner.html", "guide.html", "writing.html"]);
+const CLEAN_ROUTES = new Map(["personal", "dictionary", "quick-notes", "owner", "guide", "writing"].map(route => [route, `${route}.html`]));
+const QUERY_SCOPE_ROUTES = new Set(["dictionary.html", "writing.html"]);
 const MAX_URL = 8192;
 const PUBLIC_ROOTS = { pages: "https://zhuodashuai.github.io/vocab/", worker: "https://zhuo-wordbook-api.zhuo-wordbook-api.workers.dev/" };
 
@@ -71,28 +72,28 @@ function contextForNavigation(source, retainedContext) {
   // Retain only scope previously read by this document, never private search.
   // An explicit but invalid wb_ fragment does not fall back to old scope.
   if ([...hashParameters(source.hash).keys()].some(key => key.startsWith("wb_"))
-    || appRoute(source) === "dictionary.html" && [...source.searchParams.keys()].some(key => key.startsWith("wb_"))) return context;
+    || QUERY_SCOPE_ROUTES.has(appRoute(source)) && [...source.searchParams.keys()].some(key => key.startsWith("wb_"))) return context;
   const parameters = new URLSearchParams();
   for (const field of FIELDS) if (validValue(field, retainedContext?.[field])) parameters.set(field, retainedContext[field]);
   return readFields(parameters, "");
 }
 
-function needsContextChange(target, context, restorePublicSearch = false, dictionary = false, site = "") {
+function needsContextChange(target, context, restorePublicSearch = false, queryScope = false, site = "") {
   return Boolean(site) || Object.keys(context).length > 0
     || [...hashParameters(target.hash).keys()].some(key => key.startsWith("wb_"))
-    || dictionary && [...target.searchParams.keys()].some(key => key.startsWith("wb_"))
+    || queryScope && [...target.searchParams.keys()].some(key => key.startsWith("wb_"))
     || restorePublicSearch && (FIELDS.some(field => target.searchParams.has(field))
       || [...target.searchParams.keys()].some(key => key.startsWith("wb_")));
 }
 
-/** Public pages read live search; other shells read wb_ fragments (dictionary: wb_ query). */
+/** Public pages read live search; other shells read wb_ fragments or a wb_ query. */
 export function readPublicNavigationContext(locationHref) {
   const url = parseUrl(locationHref);
   const route = appRoute(url);
   if (route === null) return {};
-  // Dictionary lookup owns/replaces its q fragment. Public scope alone uses
-  // namespaced query fields there so explicit new lookups and reloads retain it.
-  if (route === "dictionary.html" && [...url.searchParams.keys()].some(key => key.startsWith("wb_"))) {
+  // Lookups and writing section links replace the fragment. Keep the public
+  // scope in the query on those routes so it also survives a reload.
+  if (QUERY_SCOPE_ROUTES.has(route) && [...url.searchParams.keys()].some(key => key.startsWith("wb_"))) {
     return readFields(url.searchParams, "wb_");
   }
   return route === "" || route === "index.html"
@@ -109,7 +110,7 @@ export function readPublicNavigationSite(locationHref) {
     if (loopback(url)) return "local";
     return url.origin === new URL(PUBLIC_ROOTS.pages).origin ? "pages" : "worker";
   }
-  const parameters = route === "dictionary.html" && [...url.searchParams.keys()].some(key => key.startsWith("wb_"))
+  const parameters = QUERY_SCOPE_ROUTES.has(route) && [...url.searchParams.keys()].some(key => key.startsWith("wb_"))
     ? url.searchParams : hashParameters(url.hash);
   const values = parameters.getAll("wb_site");
   if (values.length !== 1) return "";
@@ -155,12 +156,12 @@ export function navigationHref(targetHref, sourceHref, retainedContext = null) {
   const route = appRoute(target);
   if (appRoute(source) === null || route === null) return targetHref;
   const context = contextForNavigation(source, retainedContext);
-  const dictionary = route === "dictionary.html";
+  const queryScope = QUERY_SCOPE_ROUTES.has(route);
   const publicReturn = route === "" || route === "index.html";
   const site = readPublicNavigationSite(sourceHref);
-  if (!needsContextChange(target, context, publicReturn, dictionary, site)) return targetHref;
-  if (!mergeContext(target, dictionary || publicReturn ? {} : context, dictionary || publicReturn ? "" : site)) return targetHref;
-  if (dictionary) {
+  if (!needsContextChange(target, context, publicReturn, queryScope, site)) return targetHref;
+  if (!mergeContext(target, queryScope || publicReturn ? {} : context, queryScope || publicReturn ? "" : site)) return targetHref;
+  if (queryScope) {
     for (const key of [...target.searchParams.keys()]) if (key.startsWith("wb_")) target.searchParams.delete(key);
     for (const field of FIELDS) if (validValue(field, context[field])) target.searchParams.set(`wb_${field}`, context[field]);
     if (siteForTarget(site, target)) target.searchParams.set("wb_site", site);

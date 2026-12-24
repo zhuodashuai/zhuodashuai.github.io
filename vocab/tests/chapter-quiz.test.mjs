@@ -89,6 +89,45 @@ test("questions and option positions are independently randomized; originals rem
   assert.throws(() => shuffleQuizItems(values, () => 1), /随机数/);
 });
 
+test("prepared distractor keys preserve seeded full and mistake-only draws", () => {
+  const entries = [...fixture,
+    { id: "orchard", term: "orchard", meaning: "果园；苹果园", partOfSpeech: "noun" },
+    { id: "stream", term: "stream", meaning: "溪流（小河流）", partOfSpeech: "noun" },
+    { id: "leap", term: "leap", meaning: "飞跃；跳跃的", partOfSpeech: "verb" }
+  ];
+  function draw(options = {}) {
+    const next = seeded(23);
+    let calls = 0;
+    const quiz = createChapterQuiz(entries, { ...settings, ...options, random: () => { calls += 1; return next(); } });
+    const rows = quiz.questions.map(({ entryId, options }) => [entryId, ...options.map(option => option.sourceEntryId)]);
+    return { calls, rows };
+  }
+  // Original question order and all four option IDs for this fixed draw.
+  assert.deepEqual(draw(), { calls: 94, rows: [
+    ["stream", "apple", "cloud", "chair", "stream"],
+    ["river", "orchard", "river", "chair", "stream"],
+    ["apple", "stream", "chair", "cloud", "apple"],
+    ["jump", "chair", "jump", "river", "orchard"],
+    ["sharp", "chair", "orchard", "sharp", "leap"],
+    ["orchard", "chair", "stream", "river", "orchard"],
+    ["cloud", "cloud", "chair", "orchard", "river"],
+    ["leap", "orchard", "chair", "leap", "river"],
+    ["chair", "stream", "orchard", "chair", "cloud"]
+  ] });
+  assert.deepEqual(draw({ kind: "mistakes", targetEntryIds: ["orchard", "apple"] }), { calls: 19, rows: [
+    ["orchard", "stream", "chair", "orchard", "river"],
+    ["apple", "river", "cloud", "stream", "apple"]
+  ] });
+});
+
+test("meaning overlap keeps shared fragments within one sense and ignores parenthetical text", () => {
+  assert.equal(quizMeaningsOverlap("旧式住宅", "住宅小区"), true);
+  assert.equal(quizMeaningsOverlap("苹果；园林", "果园"), false);
+  assert.equal(quizMeaningsOverlap("溪流（小河流）", "河流"), false);
+  assert.equal(quizMeaningsOverlap("飞跃；跳跃的", "跳跃"), true);
+  assert.equal(quizMeaningsOverlap("干的", "干了"), false);
+});
+
 test("Chinese overlap and declared synonyms cannot appear as distractors", () => {
   const extra = [
     { id: "tasty", term: "tasty", meaning: "美味的；很好吃", partOfSpeech: "adjective", entryType: "word", synonyms: ["palatable"] },

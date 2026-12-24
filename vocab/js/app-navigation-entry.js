@@ -2,6 +2,7 @@ import { navigationHref, readPublicNavigationContext } from "./app-navigation.js
 
 const installed = new WeakMap();
 const LINKS = [
+  "a.writing-shortcut[href]",
   ".app-primary-nav a[href]", ".app-header .brand[href]", ".app-header .personal-brand[href]",
   ".app-footer a[href]", ".guide-footer-nav a[href]", "#member-github-owner-link[href]", "#member-standard-login-link[href]"
 ].join(",");
