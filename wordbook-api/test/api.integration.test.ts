@@ -178,6 +178,8 @@ describe("read-only owner explanations", () => {
   });
 
   it.each(["ai", "ai-daily"])("uses the same %s budget as the organizer", async kind => {
+    // Keep all debits in the same minute and UTC day, even at a boundary.
+    vi.spyOn(Date, "now").mockReturnValue(Date.now());
     const token = await seedSession(), run = vi.fn().mockResolvedValue({ response: answer });
     const subject = kind === "ai" ? await sha256Hex(SESSION_ID) : "zhuo-owner-account";
     for (let index = 0; index < (kind === "ai" ? 6 : 20); index++) {
