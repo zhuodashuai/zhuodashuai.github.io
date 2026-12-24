@@ -21,12 +21,32 @@ function spelling(value: string): string {
   return value.normalize("NFKC").replace(/[‘’]/gu, "'").replace(/[“”]/gu, '"').replace(/\s+/gu, " ").trim();
 }
 
+// The packaged vocabulary is immutable for the lifetime of a Worker. Index
+// it on the first collection request, without caching queries or user data.
+function buildEverydayIndex() {
+  const heads = new Map<string, EverydayLookupEntry[]>();
+  const forms = new Map<string, EverydayLookupEntry[]>();
+  function add(index: Map<string, EverydayLookupEntry[]>, value: string, row: EverydayLookupEntry) {
+    const key = spelling(value).toLocaleLowerCase("en-US");
+    const matches = index.get(key);
+    if (!matches) index.set(key, [row]);
+    else if (!matches.includes(row)) matches.push(row);
+  }
+  for (const row of EVERYDAY_LOOKUP_ENTRIES) {
+    add(heads, row.term, row);
+    for (const form of row.englishForms) add(forms, form, row);
+  }
+  return { heads, forms };
+}
+
+let everydayIndex: ReturnType<typeof buildEverydayIndex> | undefined;
+
 /** Resolve only packaged English heads/forms, never Chinese search aliases or browser glosses. */
 function everydayHead(value: string): EverydayLookupEntry | undefined {
   const exact = spelling(value), key = exact.toLocaleLowerCase("en-US");
-  const canonical = EVERYDAY_LOOKUP_ENTRIES.filter(row => spelling(row.term).toLocaleLowerCase("en-US") === key);
-  const matches = canonical.length ? canonical : EVERYDAY_LOOKUP_ENTRIES.filter(row =>
-    row.englishForms.some(form => spelling(form).toLocaleLowerCase("en-US") === key));
+  const { heads, forms } = everydayIndex ??= buildEverydayIndex();
+  const matches = heads.get(key) ?? forms.get(key) ?? [];
+  if (matches.length < 2) return matches[0];
   const precise = matches.filter(row => [row.term, ...row.englishForms].some(form => spelling(form) === exact));
   const choices = precise.length ? precise : matches;
   if (choices.length > 1) throw new ApiError(422, "dictionary_term_not_exact", "请选择明确的英文词条后重试收录。");
