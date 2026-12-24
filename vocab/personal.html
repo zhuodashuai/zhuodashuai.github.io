@@ -12,6 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="personal.css?v=100">
   <link rel="stylesheet" href="app-navigation.css?v=105">
+  <link rel="stylesheet" href="lookup-help.css">
 </head>
 <body class="app-shell">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -47,8 +48,8 @@
     <section id="member-workspace" aria-label="私人单词本" hidden>
       <section class="dictionary-panel panel" aria-labelledby="member-dictionary-title">
         <h2 id="member-dictionary-title">中英查词</h2>
-        <form id="member-dictionary-form" role="search"><label class="visually-hidden" for="member-dictionary-term">输入英文或中文查词</label><div class="dictionary-search"><input type="search" id="member-dictionary-term" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="英文或中文，例如 hip / 苹果"><button type="submit" id="member-dictionary-search" disabled>查词</button></div></form>
-        <p id="member-dictionary-note" class="field-note dictionary-note">按 Enter 查询 · 不调用在线翻译或 AI。</p>
+        <form id="member-dictionary-form" role="search"><label class="visually-hidden" for="member-dictionary-term">输入英文或中文查词</label><div class="dictionary-search"><input type="search" id="member-dictionary-term" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="单词、句子或描述"><button type="submit" id="member-dictionary-search" disabled>查词</button></div></form>
+        <p id="member-dictionary-note" class="field-note dictionary-note">普通查词不调用在线翻译或 AI。仅在卓登录后主动选择时，才会使用 AI 解释。</p>
         <p id="member-dictionary-status" role="status" aria-live="polite"></p>
         <div id="member-dictionary-suggestion-panel" class="dictionary-choices" aria-label="拼写建议" aria-busy="false" hidden><p id="member-dictionary-suggestion-status" class="field-note" role="status" aria-live="polite" aria-atomic="true"></p><div id="member-dictionary-suggestions" class="button-row" role="group" aria-label="拼写建议"></div></div>
         <p id="member-dictionary-collection-status" role="status" aria-live="polite" hidden></p>
@@ -97,5 +98,6 @@
   <aside id="update-banner" class="update-banner" role="status" hidden><span>发现新版本。</span><button type="button" id="apply-update">保存后更新</button></aside>
   <script type="module" src="js/app-navigation-ready-v110.js"></script>
   <script type="module" src="js/personal-app-v108.js?v=125"></script>
+  <script type="module" src="js/lookup-help.js"></script>
 </body>
 </html>

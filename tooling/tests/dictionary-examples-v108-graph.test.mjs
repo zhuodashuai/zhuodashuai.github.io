@@ -270,6 +270,10 @@ const html=[
 const navigation=[
   {
     "file": "vocab/js/app-navigation.js",
+    "writingSha": [
+      "966b29e37635ae10a4d4f318063edba2ee8b801b3b19caa2eb3f52227d4d8a55",
+      "7132a537065acd63f64f27a48efe848ac5f005833223c7dc081757048289ad57"
+    ],
     "allowedSha": [
       "cb995c795591f021bf631690701473be9a4a2af5c321decfaa6436cd926181cc",
       "0a7ec829b6cb48fa514e55809521485e70001d94c75b8612846b782ea2e5f947"
@@ -277,6 +281,10 @@ const navigation=[
   },
   {
     "file": "vocab/js/app-navigation-entry.js",
+    "writingSha": [
+      "4b8fc76a59544c62e8e2182096551e751945baf39704848a0220edd26ac0835d",
+      "1bc15c20b7bdbc355e59b569274fff86e1dc34d7c4ad2e35f4e14b4af7cefc2b"
+    ],
     "allowedSha": [
       "34714ad53014d31d5899dd8f93bf236f4349a70bcfb13537e3fd1c6aef17e9d7",
       "21247ca81b5451a45ed7e032ddd67b8eaf5b6882ec6fb6be81de895de6db9e7f"
@@ -406,8 +414,28 @@ test('saved-sense restoration is one exact current-UI call and leaves every othe
  const legacy=await fs.readFile(new URL('vocab/js/dictionary-examples-ui.js',root),'utf8');
  assert(!legacy.includes('savedEntry: entry'),'Previously served legacy UI remains unchanged');
 });
+// Authenticate the entire current file before projecting the writing route
+// out of the historical navigation107 comparison. Keep both transports exact.
+function restoreBeforeWritingNavigation(item, raw) {
+ assert(item.writingSha.includes(sha(raw)), item.file + ': writing navigation snapshot changed');
+ const source=raw.toString('utf8'), eol=source.includes('\r\n')?'\r\n':'\n';
+ if(item.file.endsWith('app-navigation-entry.js')) return source.replace('  "a.writing-shortcut[href]",'+eol,'');
+ return source
+  .replace('"guide.html", "writing.html"', '"guide.html"')
+  .replace('"guide", "writing"', '"guide"')
+  .replace('const QUERY_SCOPE_ROUTES = new Set(["dictionary.html", "writing.html"]);'+eol,'')
+  .replace('QUERY_SCOPE_ROUTES.has(appRoute(source))', 'appRoute(source) === "dictionary.html"')
+  .replaceAll('QUERY_SCOPE_ROUTES.has(route)', 'route === "dictionary.html"')
+  .replaceAll('queryScope', 'dictionary')
+  .replace('wb_ fragments or a wb_ query.', 'wb_ fragments (dictionary: wb_ query).')
+  .replace('Lookups and writing section links replace the fragment. Keep the public', 'Dictionary lookup owns/replaces its q fragment. Public scope alone uses')
+  .replace('scope in the query on those routes so it also survives a reload.', 'namespaced query fields there so explicit new lookups and reloads retain it.');
+}
 test('v108 does not retarget navigation107 and retains pwa77',async()=>{
- for(const item of navigation)assert(item.allowedSha.includes(sha(await fs.readFile(new URL(item.file,root)))));
+ for(const item of navigation) {
+  const raw=await fs.readFile(new URL(item.file,root));
+  assert(item.allowedSha.includes(sha(restoreBeforeWritingNavigation(item, raw))), item.file);
+ }
  const entry=await fs.readFile(new URL('vocab/js/dictionary-entry-v108.js',root),'utf8');
  assert(entry.includes('from "./pwa.js?v=77"'));assert(entry.includes('import "./dictionary-app-v108.js"'));assert(entry.includes('from "./dictionary-offline-warm-v108.js"'));
 });

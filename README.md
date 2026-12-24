@@ -32,8 +32,11 @@ The expanded lookup uses a small manifest, hash-checked English shards and a
 Chinese inverted index. English lookup keeps the existing compact hot dictionary
 first; missing words and Chinese reverse lookup load only relevant shards. Each
 canonical word has one result, with separately labelled source variants where
-available. Queries never invoke translation or AI. Search is not an automatic
-bulk import into anyone's private learning queue. Read the
+available. Ordinary searches use no online translation or AI. The browser
+can extract a word from a question and show spelling or usage notes. On
+the Worker, the authenticated owner can request a separate AI explanation
+or enable it for unanswered submissions on the current page. Explanations
+and suggestions never enter a learning queue or the public dictionary. Read the
 [release and data-boundary notes](tooling/dictionary/expanded-lookup.md) for counts,
 reproduction and verification.
 

@@ -130,6 +130,34 @@ test("active recall hides Chinese first, saves cloud history, excludes missing m
 
 test.describe("controlled cloud review races", () => {
   test.use({ serviceWorkers: "block" });
+  test("a due review unlocks on an idle page without polling or changing the learning record", async ({ context, page }) => {
+    const session = await seed(context);
+    const word = chapter("chapter-1")[0];
+    await select(context, session, [word.id]);
+    await page.clock.install();
+    await open(page);
+    const due = page.locator("#member-review-due");
+    await due.click();
+    await page.locator("#member-study-reveal").click();
+    await page.locator('[data-member-rating="again"]').click();
+    await expect(page.locator("#member-study-progress")).toHaveText("本次学习完成");
+    await page.locator("#member-study-close").click();
+    await expect(due).toBeDisabled();
+    const before = await learning(context);
+    const requests = [];
+    page.on("request", request => { if (request.url().startsWith(API)) requests.push(request.url()); });
+    await page.clock.fastForward("09:30");
+    await expect(due).toBeDisabled();
+    await expect(page.locator("#member-learning-summary")).toContainText("下次复习");
+    await page.clock.fastForward("01:00");
+    await expect(due).toBeEnabled();
+    await expect(page.locator("#member-learning-summary")).toContainText("待复习 1");
+    await due.click();
+    await expect(page.locator("#member-study-term")).toHaveText(word.term);
+    expect(requests).toEqual([]);
+    expect(await learning(context)).toEqual(before);
+  });
+
   test("lost review acknowledgement retries one mutation; revision conflict never advances the question", async ({ context, page }) => {
     const session = await seed(context); await select(context, session, [chapter("chapter-1")[0].id]);
     await open(page);

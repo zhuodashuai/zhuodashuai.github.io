@@ -1,0 +1,79 @@
+.lookup-help {
+  --help-accent: var(--accent, var(--green-2, #245c4d));
+  margin-block: .65rem 1rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  text-align: left;
+  font-size: .94rem;
+  line-height: 1.65;
+}
+.lookup-help[hidden], .lookup-help [hidden], .help-superseded { display: none !important; }
+/* A known expression like “rizz” should not be followed by unrelated
+   spelling prompts or an invitation to split it into individual words. */
+.lookup-help.has-usage ~ :is(#dictionary-suggestion-panel, #member-dictionary-suggestion-panel, #dictionary-recovery),
+.lookup-help.has-usage ~ #lookup-choices:has([data-lookup-suggestion]) { display: none; }
+.lookup-help h3 {
+  margin: 0 0 .45rem;
+  color: var(--help-accent);
+  font-size: .87rem;
+  font-weight: 650;
+}
+.lookup-help p { margin: .1rem 0; white-space: pre-line; }
+.lookup-help small { display: block; color: var(--muted); font-size: .77rem; line-height: 1.55; }
+.lookup-help .interpretation + .interpretation { margin-top: .65rem; padding-top: .65rem; border-top: 1px solid var(--line); }
+.lookup-help .interpretation > :is(strong, a) { color: var(--ink); font: 600 1.26rem/1.4 Georgia, serif; }
+.lookup-help .help-example { margin-top: .5rem; font: 1.04rem/1.45 Georgia, serif; }
+.lookup-help .help-translation { color: var(--muted); font-size: .86rem; }
+.lookup-help .help-question { margin: .15rem 0; }
+.lookup-help .interpretation + .help-question { margin-top: .65rem; }
+#lookup-help-local:not(:empty), #lookup-help-answer:not(:empty) {
+  margin-block: .5rem;
+  padding: .85rem 1rem;
+  border-radius: .7rem;
+  border: 1px solid var(--line);
+  background: var(--card, #fffdf8);
+}
+#lookup-help-answer:not(:empty) { border-left: 3px solid var(--help-accent); background: #edf4ec; }
+#lookup-help .help-actions, #lookup-help .help-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem .85rem;
+  align-items: center;
+  margin-top: .5rem;
+}
+#lookup-help .help-actions:empty { display: none; }
+#lookup-help .help-actions label {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  margin: 0;
+  font-size: .83rem;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: 44px;
+}
+#lookup-help input[type="checkbox"] { margin: 0; min-height: 0; width: 18px; height: 18px; accent-color: var(--help-accent); }
+#lookup-help button {
+  border: 1px solid var(--help-accent);
+  background: var(--help-accent);
+  color: white;
+  font-size: .88rem;
+  min-height: 44px;
+  padding: .5rem .9rem;
+  border-radius: .65rem;
+  cursor: pointer;
+}
+#lookup-help button:hover { background: var(--ink); }
+#lookup-help .help-actions > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+#lookup-help .help-context input {
+  min-width: 0;
+  flex: 1 1 12rem;
+  background: white;
+  font-size: 1rem;
+  padding: .55rem;
+  border: 1px solid var(--line);
+  min-height: 44px;
+  border-radius: .5rem;
+}
+#lookup-help .help-actions small { flex-basis: 100%; }

@@ -137,8 +137,16 @@ test("redirected offline shell fallback is normalized for HTML and clean navigat
     ["/dictionary", "./dictionary.html"],
     ["/dictionary/", "./dictionary.html"],
     ["/personal", "./personal.html"],
+    ["/personal/", "./personal.html"],
     ["/vocab/personal.html", "./personal.html"],
     ["/vocab/owner.html", "./owner.html"],
+    ["/owner?login=ok", "./owner.html"],
+    ["/guide", "./guide.html"],
+    ["/vocab/guide.html?from=home", "./guide.html"],
+    ["/quick-notes", "./quick-notes.html"],
+    ["/quick-notes/", "./quick-notes.html"],
+    ["/vocab/quick-notes.html/?wb_book=one", "./quick-notes.html"],
+    ["/writing?wb_book=never-let-me-go", "./writing.html"],
     ["/vocab/quick-notes.html", "./quick-notes.html"],
     ["/vocab/index.html", "./index.html"]
   ];
@@ -147,7 +155,16 @@ test("redirected offline shell fallback is normalized for HTML and clean navigat
       headers: { "Content-Type": "text/html; charset=utf-8", "X-Shell": fallback }
     });
     const sw = worker({ match: request => request === fallback ? cached : undefined });
-    const response = await sw.fetch(route);
+    let response = await sw.fetch(route);
+    const requested = new URL(route, origin);
+    if (requested.pathname.endsWith("/")) {
+      assert.equal(response.status, 302, route);
+      const target = new URL(response.headers.get("Location"));
+      assert.equal(target.origin, origin);
+      assert.equal(target.pathname, new URL("../" + fallback, requested).pathname);
+      assert.equal(target.search, requested.search);
+      response = await sw.fetch(target.href);
+    }
     assert.equal(response.redirected, false, route);
     assert.equal(response.headers.get("X-Shell"), fallback, route);
     assert.equal(await response.text(), `<main>${fallback}</main>`, route);

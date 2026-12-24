@@ -113,9 +113,15 @@ it("warm duplicate collections retain current permission and metadata checks wit
 });
 
 it("cached duplicate detection cannot bypass the existing per-minute publish rate", async () => {
+  // A slow run may cross the next wall-clock minute between the ten
+  // allowed requests and the eleventh. Exercise both buckets explicitly.
+  const now = Date.now();
+  const clock = vi.spyOn(Date, "now").mockReturnValue(now);
   const csrf = await session(), remote = github(snapshot([entry({ term: "hip", id: "public-cached-hip" })]));
   for (let count = 0; count < 10; count++) expect((await collect("hip", csrf)).status).toBe(200);
   expect((await collect("hip", csrf)).status).toBe(429);
+  clock.mockReturnValue(now + 60_000);
+  expect((await collect("hip", csrf)).status).toBe(200);
   expect(remote.state().writes).toBe(0);
 });
 

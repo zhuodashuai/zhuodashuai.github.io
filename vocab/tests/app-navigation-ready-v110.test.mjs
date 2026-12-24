@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { readyAppNavigation } from "../js/app-navigation-ready-v110.js";
 import { restoreChineseSearchPaginationShell } from "../../tooling/tests/helpers/chinese-search-pagination-shell.mjs";
 import { restoreSearchExperienceShell } from "../../tooling/tests/helpers/search-experience-shell.mjs";
+import { restoreBeforeLookupHelp } from "../../tooling/tests/helpers/search-release-125-shell.mjs";
 
 const selectors = [".app-header", ".app-footer", ".guide-footer-nav", "#member-github-owner-link", "#member-standard-login-link"];
 const d42SourceLabel = '<p id="dictionary-example-source" class="source">原创例句 · 仅覆盖所列义项</p>';
@@ -72,6 +73,7 @@ const shells = [
 for (const [file, header, footer, count, beforePins] of shells) {
   test(`v110 ${file} changes only the named navigation script and finite initial gates`, async () => {
     let html = await readFile(new URL(`../${file}`, import.meta.url), "utf8");
+    if (file === "guide.html") html = restoreBeforeLookupHelp(file, html);
     html = restoreSearchExperienceShell(file, html);
     if (file === "index.html") {
       assert.equal(html.split('src="js/public-app-v113.js?v=115"').length, 2);

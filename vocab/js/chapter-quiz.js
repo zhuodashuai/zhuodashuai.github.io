@@ -38,21 +38,25 @@ function meaningParts(value) {
     .filter((part) => part.length >= 2);
 }
 
+// Every retained part has at least two characters, so exact matches and
+// substring matches also share a bigram. Never join separate senses.
+function meaningBigrams(meaning) {
+  const pairs = new Set();
+  for (const part of meaningParts(meaning)) {
+    for (let i = 0; i < part.length - 1; i += 1) pairs.add(part.slice(i, i + 2));
+  }
+  return pairs;
+}
+
+function shareBigram(left, right) {
+  if (left.size > right.size) [left, right] = [right, left];
+  for (const pair of left) if (right.has(pair)) return true;
+  return false;
+}
+
 /** Conservative lexical collision check, not a claim to semantic equivalence. */
 export function quizMeaningsOverlap(left, right) {
-  const a = meaningParts(left);
-  const b = meaningParts(right);
-  for (const first of a) {
-    for (const second of b) {
-      if (first.includes(second) || second.includes(first)) return true;
-      // A shared two-character content fragment is enough to avoid using a
-      // potentially equivalent translation as a wrong answer.
-      for (let index = 0; index < first.length - 1; index += 1) {
-        if (second.includes(first.slice(index, index + 2))) return true;
-      }
-    }
-  }
-  return false;
+  return shareBigram(meaningBigrams(left), meaningBigrams(right));
 }
 
 function pairKey(first, second) { return [first, second].sort().join("\u0000"); }
@@ -90,13 +94,19 @@ export function createChapterQuiz(entries, {
     if (seenIds.has(entryId)) continue;
     seenIds.add(entryId);
     const term = requiredText(entry.term, "英文词条");
+    const normalizedTerm = normalizeEnglish(term);
     const meaning = definitionText(entry);
     if (!isPlausibleChineseMeaning(meaning, term)) {
       if (!targets || targets.has(entryId)) attempt.omitted.push({ entryId, term, reason: "missing-meaning" });
-    } else if (normalizedCounts.get(normalizeEnglish(term)).size > 1) {
+    } else if (normalizedCounts.get(normalizedTerm).size > 1) {
       if (!targets || targets.has(entryId)) attempt.omitted.push({ entryId, term, reason: "ambiguous-headword" });
     } else {
-      candidates.push({ entry, entryId, term, meaning, partOfSpeech: String(entry.partOfSpeech || ""), pos: canonicalPartOfSpeech(entry.partOfSpeech) });
+      // Each candidate is compared with the entire chapter. Prepare its keys
+      // once, keeping only the original text in the saved quiz.
+      candidates.push({
+        entry, entryId, term, normalizedTerm, meaning, bigrams: meaningBigrams(meaning),
+        partOfSpeech: String(entry.partOfSpeech || ""), pos: canonicalPartOfSpeech(entry.partOfSpeech)
+      });
     }
   }
   const synonymPairs = new Set();
@@ -106,9 +116,9 @@ export function createChapterQuiz(entries, {
     }
   }
   const conflicts = (left, right) => left.entryId === right.entryId
-    || normalizeEnglish(left.term) === normalizeEnglish(right.term)
-    || synonymPairs.has(pairKey(left.entryId, right.entryId))
-    || quizMeaningsOverlap(left.meaning, right.meaning);
+    || left.normalizedTerm === right.normalizedTerm
+    || (synonymPairs.size > 0 && synonymPairs.has(pairKey(left.entryId, right.entryId)))
+    || shareBigram(left.bigrams, right.bigrams);
   // Only targets become questions; the complete chapter remains the distractor
   // pool, even when the learner has just one unresolved word.
   for (const target of shuffleQuizItems(candidates.filter((candidate) => !targets || targets.has(candidate.entryId)), random)) {

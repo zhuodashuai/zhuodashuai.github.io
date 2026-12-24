@@ -195,6 +195,19 @@ test("due practise includes both new words and due reviews, but excludes future 
   assert.equal(summary.omitted, 1); assert.equal(summary.dueCount, 2); assert.equal(summary.newCount, 1);
 });
 
+test("next personal review follows only eligible words in scope, including the exact due instant", () => {
+  const word = privateWord(), missing = privateWord({ id: `member-${OTHER_UID}`, meaning: "" });
+  const reviews = [review(missing.id, "again"), review("outside", "again"), review(word.id, "hard")];
+  const due = Date.parse(reviews[2].dueAt);
+  assert.equal(personalStudySummary([word, missing], reviews, new Date(WHEN)).nextDueAt, due);
+  const before = personalStudySummary([word], reviews, new Date(due - 1));
+  assert.equal(before.nextDueAt, due);
+  assert.equal(before.dueCount, 0);
+  const after = personalStudySummary([word], reviews, new Date(due));
+  assert.equal(after.nextDueAt, null);
+  assert.equal(after.dueCount, 1);
+});
+
 test("recent history and v2 exports contain only own saved entries and validated learning; legacy exports remain v1", () => {
   const entry = privateWord();
   const learning = review();

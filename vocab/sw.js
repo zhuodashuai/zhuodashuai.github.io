@@ -295,6 +295,7 @@ const SHELL = [
   "./js/personal-selection.js", "./js/personal-study.js", "./js/study.js?v=77", "./js/review.js?v=77",
   "./quick-notes.html", "./quick-notes.css?v=77",
   "./writing.html", "./writing.css",
+  "./lookup-help.css", "./js/lookup-help.js", "./js/lookup-intent.js",
   "./js/quick-notes-app.js?v=77", "./js/quick-notes-storage.js?v=77",
   "./js/quick-notes-app.js", "./js/quick-notes-storage.js",
   "./", "./index.html", "./owner.html", "./guide.html", "./styles.css?v=96", "./styles.css?v=100", "./styles.css?v=117", "./manifest.webmanifest",
@@ -349,7 +350,8 @@ function navigationCacheResponse(request, response) {
 }
 
 async function networkFirst(request, fallbackUrl = "") {
-  const cache = await caches.open(CACHE_NAME);
+  // A browser can revoke storage access after the worker is installed.
+  const cache = await caches.open(CACHE_NAME).catch(() => null);
   const controller = new AbortController();
   let timer;
   let failedResponse;
@@ -371,7 +373,8 @@ async function networkFirst(request, fallbackUrl = "") {
         try {
           // Cache.put consumes the response body. Keep that work inside the
           // deadline too: successful headers do not prove a usable document.
-          await cache.put(request, response.clone());
+          if (cache) await cache.put(request, response.clone());
+          else await response.clone().arrayBuffer();
         } catch {
           // Quota/storage errors must not discard a healthy response. Verify
           // its body before returning it; a broken stream uses the fallback.
@@ -382,10 +385,10 @@ async function networkFirst(request, fallbackUrl = "") {
     })();
     return await Promise.race([network, timeout]);
   } catch {
-    const cached = await cache.match(request, { ignoreSearch: false });
+    const cached = await cache?.match(request, { ignoreSearch: false }).catch(() => null);
     if (cached?.ok) return navigationCacheResponse(request, cached);
-    if (fallbackUrl) {
-      const fallback = await cache.match(fallbackUrl);
+    if (fallbackUrl && cache) {
+      const fallback = await cache.match(fallbackUrl).catch(() => null);
       if (fallback?.ok) return navigationCacheResponse(request, fallback);
     }
     if (failedResponse) return failedResponse;
@@ -434,11 +437,16 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (request.mode === "navigate") {
-    const fallback = url.pathname.endsWith("/owner.html") ? "./owner.html"
-      : /\/personal(?:\.html)?\/?$/.test(url.pathname) ? "./personal.html"
-      : /\/dictionary(?:\.html)?\/?$/.test(url.pathname) ? "./dictionary.html"
-      : /\/writing(?:\.html)?\/?$/.test(url.pathname) ? "./writing.html"
-      : url.pathname.endsWith("/quick-notes.html") ? "./quick-notes.html" : "./index.html";
+    // Pages uses .html links and the Worker redirects them to clean paths.
+    const route = url.pathname.match(/\/(owner|personal|dictionary|writing|quick-notes|guide)(?:\.html)?\/?$/);
+    // A trailing slash would resolve relative scripts under /quick-notes/js/
+    // and leave a seemingly editable page without its autosave code.
+    if (route && url.pathname.endsWith("/")) {
+      url.pathname = url.pathname.replace(/(?:\.html)?\/$/, ".html");
+      event.respondWith(Response.redirect(url.href, 302));
+      return;
+    }
+    const fallback = route ? "./" + route[1] + ".html" : "./index.html";
     event.respondWith(networkFirst(request, fallback));
     return;
   }

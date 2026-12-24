@@ -116,6 +116,35 @@ test("clean-route fixture is cookie opt-in and preserves the default HTML routes
   }
 });
 
+test("offline clean links open the requested page and keep local notes across reload", async ({ context, page }) => {
+  await context.addCookies([{ name: "e2e_clean_html_redirects", value: "1", url: ORIGIN }]);
+  await page.goto(BOOK_PATH);
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await context.setOffline(true);
+  try {
+    await page.goto("/quick-notes");
+    const editor = page.locator("#quick-notes-text");
+    await editor.fill("a note written offline");
+    await expect(page.locator("#quick-notes-save-status")).toHaveAttribute("data-state", "saved");
+    await page.reload();
+    await expect(editor).toHaveValue("a note written offline");
+    await page.goto("/quick-notes/?from=library");
+    await expect(page).toHaveURL(`${ORIGIN}/quick-notes.html?from=library`);
+    await expect(editor).toHaveValue("a note written offline");
+    await editor.fill("updated offline");
+    await expect(page.locator("#quick-notes-save-status")).toHaveAttribute("data-state", "saved");
+    await page.reload();
+    await expect(editor).toHaveValue("updated offline");
+    await page.goto("/guide?from=notes");
+    await expect(page.locator("h1")).toHaveText("使用手册");
+    await page.goto("/writing?wb_book=never-let-me-go&wb_chapter=chapter-1#water");
+    await expect(page.locator("h1")).toHaveText("写作积累");
+    await page.locator(".app-primary-nav").getByRole("link", { name: "公开词本" }).click();
+    await expect(page.locator("#chapter-select")).toHaveValue("chapter-1");
+  } finally { await restoreOnline(context, page); }
+});
+
 test("offline actual dictionary navbar HTML navigation and fragment reload retain exact D18 content and book learning", async ({ context, page }, info) => {
   test.setTimeout(90_000);
   const before = await prepareRedirectedShell({ context, page }, info);

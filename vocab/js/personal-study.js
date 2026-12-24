@@ -34,7 +34,17 @@ export function eligiblePersonalWords(entries) { return entries.filter((entry) =
 
 export function personalStudySummary(entries, reviews, now = new Date()) {
   const eligible = eligiblePersonalWords(entries);
-  return { ...buildStudySummary(eligible, reviews, now), omitted: entries.length - eligible.length };
+  const summary = buildStudySummary(eligible, reviews, now);
+  let nextDueAt = null;
+  if (summary.scheduledCount) {
+    const ids = new Set(eligible.map(entry => entry.id));
+    for (const review of reviews) {
+      if (!ids.has(review.entryId)) continue;
+      const dueAt = Date.parse(review.dueAt);
+      if (dueAt > now && (nextDueAt === null || dueAt < nextDueAt)) nextDueAt = dueAt;
+    }
+  }
+  return { ...summary, omitted: entries.length - eligible.length, nextDueAt };
 }
 
 export function personalStudyQueue(entries, reviews, { mode = "all", now = new Date(), random = Math.random } = {}) {

@@ -31,7 +31,60 @@ const writingAdditions = {
  ]
 };
 
+// Verify the current worker, then undo only the cache and routing changes
+// before checking the writing collection and every earlier shell snapshot.
+function beforeOfflineFixes(text) {
+ const lf = text.replaceAll('\r\n','\n');
+ assert.equal(createHash('sha256').update(lf).digest('hex'),
+  '18ff958ae337ff6c411764531da41d9f788178c9f54de46f8a657901b13e66a8', 'offline worker snapshot changed');
+ const original = lf
+  .replace('  // A browser can revoke storage access after the worker is installed.\n','')
+  .replace('caches.open(CACHE_NAME).catch(() => null)', 'caches.open(CACHE_NAME)')
+  .replace('if (cache) await cache.put(request, response.clone());\n          else await response.clone().arrayBuffer();', 'await cache.put(request, response.clone());')
+  .replace('cache?.match(request, { ignoreSearch: false }).catch(() => null)', 'cache.match(request, { ignoreSearch: false })')
+  .replace('if (fallbackUrl && cache)', 'if (fallbackUrl)')
+  .replace('cache.match(fallbackUrl).catch(() => null)', 'cache.match(fallbackUrl)')
+  .replace(/    \/\/ Pages uses [^\n]*\n    const route = [\s\S]*?\n    const fallback = [^\n]*/u, [
+   '    const fallback = url.pathname.endsWith("/owner.html") ? "./owner.html"',
+   '      : /\\/personal(?:\\.html)?\\/?$/.test(url.pathname) ? "./personal.html"',
+   '      : /\\/dictionary(?:\\.html)?\\/?$/.test(url.pathname) ? "./dictionary.html"',
+   '      : /\\/writing(?:\\.html)?\\/?$/.test(url.pathname) ? "./writing.html"',
+   '      : url.pathname.endsWith("/quick-notes.html") ? "./quick-notes.html" : "./index.html";'
+  ].join('\n'));
+ return text.includes('\r\n') ? original.replaceAll('\n','\r\n') : original;
+}
+
+// Validate the entire enhanced shell before removing the lookup additions.
+// Older tests must still authenticate the exact same files as before.
+const lookupPins = new Map([
+ ['index.html', 'e73ae2b12330caf0e9c5c9d1be00666e1b7eada9552fefb680e721ec4c3c3a94'],
+ ['dictionary.html', '8edce8af794c63ce43e9629877e892bfe89ed233f069d157fbc20e10017ff42d'],
+ ['personal.html', '10fdbb0747dfe76c428c42cc30e3bc7e335b9dc265970de5495a54d50b24eb2b'],
+ ['guide.html', 'd1ca01484e1c1982163180ca256cb7d5679b2e24da10f1d331d3d2bbe3d73cc9'],
+ ['sw.js', '88c300377dc0ab5e1cd0488a29de2b7b1ce3a3c19882ad5e1d4dbebd6bcea35e']
+]);
+export function restoreBeforeLookupHelp(file, text) {
+ const hash = lookupPins.get(file);
+ if (!hash || !text.includes(file === 'guide.html' ? '本页查不到时自动问 AI' : 'lookup-help.')) return text;
+ assert.equal(createHash('sha256').update(text.replaceAll('\r\n','\n')).digest('hex'), hash, file + ': lookup help snapshot changed');
+ const nl = text.includes('\r\n') ? '\r\n' : '\n';
+ if (file === 'sw.js') return text.replace('  "./lookup-help.css", "./js/lookup-help.js", "./js/lookup-intent.js",' + nl, '');
+ if (file === 'guide.html') return text.replace(/      <p><strong>只记得大概意思？[^\n]*\n      <p>卓用 GitHub 登录后[^\n]*\n/u, '');
+ const oldPrompt = {
+  'index.html': '输入英文或中文',
+  'dictionary.html': '输入英文、短语或中文意思',
+  'personal.html': '英文或中文，例如 hip / 苹果'
+ };
+ return text.replace('  <link rel="stylesheet" href="lookup-help.css">' + nl, '')
+  .replace('  <script type="module" src="js/lookup-help.js"></script>' + nl, '')
+  .replace('单词、句子或描述', oldPrompt[file])
+  .replace('普通查词不调用在线翻译或 AI。仅在卓登录后主动选择时，才会使用 AI 解释。',
+   file === 'dictionary.html' ? '仅查询本站公开索引，不调用在线翻译或 AI。' : '按 Enter 查询 · 不调用在线翻译或 AI。');
+}
+
 export function restoreBeforeWritingCollection(file, text) {
+ text = restoreBeforeLookupHelp(file, text);
+ if (file === 'sw.js' && text.includes('const route = url.pathname.match(')) text = beforeOfflineFixes(text);
  const additions = writingAdditions[file];
  if (!additions?.some(line => text.includes(line))) return text;
  const eol = text.includes('\r\n') ? '\r\n' : '\n';

@@ -100,6 +100,9 @@ export function createPersonalApi({ fetchImpl = globalThis.fetch, timeoutMs = 20
   };
   return {
     session: (options) => request("/session", options),
+    explain: (input, csrfToken, { signal } = {}) => request("/ai/explain", {
+      owner: true, authType: "github-owner", method: "POST", body: { input }, csrfToken, signal
+    }),
     collectDictionary: (body, csrfToken, options) => request("/dictionary-collection", { ...options, authType: "github-owner", owner: true, method: "POST", body, csrfToken }),
     register: (body, options) => request("/register", { ...options, authType: "member", method: "POST", body }),
     login: (body, options) => request("/login", { ...options, authType: "member", method: "POST", body }),

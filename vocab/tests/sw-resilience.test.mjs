@@ -82,7 +82,7 @@ test("the real reload-mode manifest request revalidates online and retains a hea
 
 test("extensionless dictionary navigation falls back to its own offline shell", async () => {
   const sw = worker(async () => { throw Error("offline"); }, request => request === "./dictionary.html" ? new Response("dictionary shell") : undefined);
-  for (const route of ["/dictionary", "/dictionary/", "/vocab/dictionary.html"]) {
+  for (const route of ["/dictionary", "/dictionary.html", "/vocab/dictionary.html"]) {
     assert.equal(await (await sw.fetch(route)).text(), "dictionary shell");
   }
 });
@@ -115,6 +115,23 @@ test("a stalled dictionary cache write cannot delay returning the network body",
 test("denied CacheStorage still allows an online static dictionary lookup", async () => {
   const sw = worker(async () => new Response("uncached dictionary"), null, { cacheError: new Error("Storage denied") });
   assert.equal(await (await sw.fetch("/vocab/data/member-dictionary.json?v=new", "cors")).text(), "uncached dictionary");
+});
+
+test("denied CacheStorage cannot block online navigation, scripts or dictionary manifests", async () => {
+  for (const [path, mode] of [["/guide", "navigate"], ["/js/study.js", "cors"], ["/data/expanded-dictionary/manifest.json", "cors"]]) {
+    const sw = worker(async () => new Response("online"), null, { cacheError: Error("denied") });
+    assert.equal(await (await sw.fetch(path, mode)).text(), "online");
+    assert.equal(sw.writes.length, 0);
+    assert.equal(sw.timers.size, 0);
+  }
+});
+
+test("a cache read error preserves the HTTP error or a usable offline response", async () => {
+  const unreadable = () => { throw Error("unreadable"); };
+  const outage = worker(async () => new Response("upstream", { status: 502 }), unreadable);
+  assert.equal((await outage.fetch()).status, 502);
+  const offline = worker(async () => { throw Error("offline"); }, unreadable);
+  assert.equal((await offline.fetch()).status, 503);
 });
 
 test("an unresponsive fetch is aborted at the bounded deadline and uses the valid cache", async () => {
@@ -161,7 +178,7 @@ test("private member reads never enter caches even when successful, and offline 
 });
 
 test("Cloudflare's canonical personal route and explicit HTML both fall back to the blank personal shell", async () => {
-  for (const path of ["/personal", "/personal/", "/personal.html", "/personal?release=73"]) {
+  for (const path of ["/personal", "/personal.html", "/personal?release=73"]) {
     const sw = worker(async () => { throw new Error("offline"); }, async (request) => (
       request === "./personal.html" ? new Response("blank personal shell with disabled login forms") : null
     ));

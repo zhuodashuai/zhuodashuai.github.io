@@ -103,7 +103,7 @@ describe("private member API and tenant isolation", () => {
       const forged = await api("/entries", { method: "POST", auth, body: { term: "hello", mutationId: crypto.randomUUID(), [field]: "zhuodashuai" } });
       expect(forged.status).toBe(400);
     }
-    for (const path of ["/api/v1/owner/publish", "/api/v1/owner/ai/organize", "/api/v1/owner/synonyms"]) {
+    for (const path of ["/api/v1/owner/publish", "/api/v1/owner/ai/organize", "/api/v1/owner/ai/explain", "/api/v1/owner/synonyms"]) {
       const denied = await api(path, { method: "POST", auth, body: {} });
       expect(denied.status).toBe(401);
     }

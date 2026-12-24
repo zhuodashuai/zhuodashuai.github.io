@@ -47,7 +47,30 @@ test("all and only actual entry-sort values and three public view values survive
   }
 });
 
-test("dictionary-only namespaced query survives q replacement/reload and excludes private search", () => {
+test("writing contents and reload preserve only the live public scope across Pages and Worker", () => {
+  for (const [base, site, path] of [[pages, "pages", "writing.html"], [worker, "worker", "writing"]]) {
+    const source = `${base}?${new URLSearchParams(context)}&auth=owner&entry=private&query=secret#lookup=secret`;
+    const writing = new URL(navigationHref(path, source));
+    assert.equal(writing.href, `${base}${path}?${carried}&wb_site=${site}`);
+    for (const section of ["#morning-fog", "#valley", "#water", "#diary-example"]) {
+      assert.equal(navigationHref(section, writing.href), section);
+      writing.hash = section;
+      assert.deepEqual(readPublicNavigationContext(writing.href), context);
+      assert.equal(readPublicNavigationSite(writing.href), site);
+      assert.equal(navigationHref("./", writing.href), `${base}?${new URLSearchParams(context)}`);
+      const notes = navigationHref(`${pages}quick-notes.html`, writing.href);
+      assert.equal(navigationHref("./", notes), `${base}?${new URLSearchParams(context)}`);
+    }
+    writing.search = "?wb_book=a&wb_book=b&wb_chapter=chapter-1&wb_site=evil&auth=owner";
+    assert.deepEqual(readPublicNavigationContext(writing.href), {});
+    assert.equal(readPublicNavigationSite(writing.href), "");
+    assert.equal(navigationHref("./", writing.href, context), "./");
+  }
+  assert.equal(navigationHref("./", `${pages}writing.html#water`), "./");
+  assert.deepEqual(readPublicNavigationContext(`${pages}writing?${carried}`), {});
+});
+
+test("dictionary namespaced query survives q replacement/reload and excludes private search", () => {
   for (const route of [`${pages}dictionary.html`, `${worker}dictionary`]) {
     const target = new URL(navigationHref(`${route}#q=old+query`, publicHref));
     assert.equal(target.hash, "#q=old+query");

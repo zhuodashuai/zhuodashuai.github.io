@@ -33,6 +33,7 @@ const dictionaryDraftOrigins = new Map(); // Same-UID, memory-only automatic-fil
 const mutations = createPersonalMutationTracker();
 const scope = createPersonalSessionScope();
 const expiryTimer = createPersonalExpiryTimer();
+const reviewTimer = createPersonalExpiryTimer();
 const folderMutation = createPersonalFolderMutation();
 const LOCK_KEY = "zhuo-member-explicit-login-required"; // Nonsecret logout intent only.
 const tabId = crypto.randomUUID();
@@ -378,6 +379,7 @@ function clearSession({ discardDrafts = false } = {}) {
   if (discardDrafts) dictionaryCollector.clear();
   else dictionaryCollector.pause();
   expiryTimer.clear();
+  reviewTimer.clear();
   scope.advance();
   state.user = null;
   state.csrfToken = "";
@@ -1152,7 +1154,9 @@ async function loadLearning({ announce = true } = {}) {
 
 function currentStudyEntries() { return filterPersonalFolderEntries(filterPersonalEntries(state.entries, state.collectionId, state.chapterId), state.folders, state.folderId); }
 
-function renderLearning() {
+// Only the counts and buttons change when the next local deadline arrives.
+// Do not poll the server, re-render history or interrupt a study in progress.
+function renderLearningSummary() {
   const ready = state.phase === "ready" && state.user && state.entriesLoaded && state.learningLoaded && !state.learningBusy;
   const summary = ready ? personalStudySummary(currentStudyEntries(), state.reviews) : null;
   $("member-learning-summary").textContent = summary
@@ -1161,6 +1165,28 @@ function renderLearning() {
   $("member-study-all").disabled = !ready || state.entryBusy || !summary?.totalEntries;
   $("member-review-due").disabled = !ready || state.entryBusy || !summary?.dueCount;
   $("member-review-due").title = "包含尚未学习的新词和已经到期的词";
+  reviewTimer.clear();
+  if (!summary?.nextDueAt) return;
+  if (!summary.dueCount) {
+    const time = new Date(summary.nextDueAt).toLocaleString("zh-CN", { dateStyle: "short", timeStyle: "short" });
+    $("member-learning-summary").append(` · 下次复习 ${time}`);
+  }
+  if (document.hidden) return;
+  const token = scope.capture();
+  reviewTimer.schedule({
+    expiresAt: summary.nextDueAt,
+    isCurrent: () => scope.current(token) && state.phase === "ready",
+    onExpire: renderLearningSummary
+  });
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) reviewTimer.clear();
+  else if (state.phase === "ready") renderLearningSummary();
+});
+
+function renderLearning() {
+  renderLearningSummary();
   const history = state.phase === "ready" ? personalRecentHistory(state.entries, state.reviews) : [];
   $("member-learning-history-list").replaceChildren(...history.map((row) => {
     const item = document.createElement("li");

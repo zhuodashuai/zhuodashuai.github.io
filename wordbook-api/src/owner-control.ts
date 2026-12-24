@@ -360,7 +360,7 @@ export class OwnerControl implements DurableObject {
     if (record.count > rule.limit) {
       const retryAfter = Math.max(1, Math.ceil((record.resetAt - Date.now()) / 1000));
       throw kind === "ai-daily"
-        ? new ApiError(429, "free_ai_daily_limit", `为保护免费额度，今天的 ${AI_DAILY_REQUEST_LIMIT} 次 AI 整理／同义词比对共用额度已经用完；请在 UTC 00:00 后再试，手动保存与发布仍可使用。`, { retryAfter, resetAt: record.resetAt })
+        ? new ApiError(429, "free_ai_daily_limit", `今天的 ${AI_DAILY_REQUEST_LIMIT} 次 AI 整理、查词解释和同义词比对共用额度已经用完。请在 UTC 00:00 后再试，本地查词与手动保存仍可使用。`, { retryAfter, resetAt: record.resetAt })
         : new ApiError(429, "rate_limited", "操作过于频繁，请稍后再试。", { retryAfter });
     }
     return jsonResponse({ ok: true, remaining: rule.limit - record.count, resetAt: record.resetAt });

@@ -5,6 +5,23 @@ import { createPersonalApi, PersonalApiError } from "../js/personal-api.js";
 const ENTRY_ID = "member-11111111-1111-4111-8111-111111111111";
 const response = (value, status = 200, headers = {}) => new Response(JSON.stringify(value), { status, headers: { "Content-Type": "application/json", ...headers } });
 
+test("an explanation sends only the submitted text to the owner endpoint and cannot collect", async () => {
+  const requests = [];
+  const api = createPersonalApi({ fetchImpl: async (url, options) => { requests.push({ url, options }); return response({}); } });
+  const question = "她突然不回消息了，用英语怎么说？";
+  await api.explain(question, "synthetic-csrf");
+  assert.equal(requests.length, 1);
+  const [{ url, options }] = requests;
+  assert.equal(url, "/api/v1/owner/ai/explain");
+  assert.equal(options.method, "POST");
+  assert.equal(options.credentials, "same-origin");
+  assert.equal(options.cache, "no-store");
+  assert.equal(options.headers["X-CSRF-Token"], "synthetic-csrf");
+  assert.equal(options.headers["X-Wordbook-Auth"], "github-owner");
+  assert.equal(options.headers["Idempotency-Key"], undefined);
+  assert.deepEqual(JSON.parse(options.body), { input: question });
+});
+
 test("owner dictionary collection uses its separate same-origin owner endpoint and CSRF header", async () => {
   let seen;
   const api = createPersonalApi({ fetchImpl: async (url, options) => { seen = { url, options }; return response({}); } });
