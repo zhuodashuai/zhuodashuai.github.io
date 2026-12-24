@@ -5,13 +5,28 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {SEARCH_RELEASE_125_URLS,restoreBeforeWritingCollection,restoreSearchRelease125Shell,restoreSearchRelease125ServiceWorkerShell,restoreSearchRelease125AssetIfCurrent} from '../../tooling/tests/helpers/search-release-125-shell.mjs';
+import {SEARCH_RELEASE_125_URLS,restoreBeforeLookupHelp,restoreBeforeWritingCollection,restoreSearchRelease125Shell,restoreSearchRelease125ServiceWorkerShell,restoreSearchRelease125AssetIfCurrent} from '../../tooling/tests/helpers/search-release-125-shell.mjs';
 import {restoreLifeCoverageShell,restoreLifeCoverageServiceWorkerShell} from '../../tooling/tests/helpers/life-coverage-shell.mjs';
 const read=file=>readFile(new URL('../'+file,import.meta.url),'utf8'),sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const urls=text=>JSON.parse(text.match(/const SHELL = (\[[\s\S]*?\]);/u)[1].replace(/^\s*\/\/.*$/gmu,''));
+test('lookup help follows each original app, preserving its fallback and all historical shell checks', async () => {
+ for (const file of ['index.html', 'dictionary.html', 'personal.html', 'guide.html', 'sw.js']) {
+  const text = (await read(file)).replaceAll('\r\n', '\n');
+  const previous = restoreBeforeLookupHelp(file, text);
+  assert.notEqual(previous, text, file);
+  assert.equal(restoreBeforeLookupHelp(file, text.replaceAll('\n', '\r\n')), previous.replaceAll('\n', '\r\n'));
+  assert.throws(() => restoreBeforeLookupHelp(file, text + '\n'), /snapshot changed/u);
+  if (file === 'guide.html' || file === 'sw.js') continue;
+  const scripts = [...text.matchAll(/<script type="module" src="([^"]+)"/gu)].map(match => match[1]);
+  assert.match(scripts.at(-2), /\?v=125$/u);
+  assert.equal(scripts.at(-1), 'js/lookup-help.js');
+  assert.equal(text.split('href="lookup-help.css"').length, 2);
+  assert.equal(text.split('placeholder="单词、句子或描述"').length, 2);
+ }
+});
 test('release125 adds only26 precise code aliases before all399 actual previous URLs',async()=>{
  const sw=await read('sw.js'),current=urls(sw),all=urls(restoreBeforeWritingCollection('sw.js',sw));
- assert.deepEqual(current.filter(url=>!all.includes(url)),['./writing.html','./writing.css']);assert.equal(new Set(current).size,current.length);
+ assert.deepEqual(current.filter(url=>!all.includes(url)),['./writing.html','./writing.css','./lookup-help.css','./js/lookup-help.js','./js/lookup-intent.js']);assert.equal(new Set(current).size,current.length);
  assert.equal(all.length,425);assert.equal(new Set(all).size,425);assert.deepEqual(all.slice(0,26),SEARCH_RELEASE_125_URLS);
  assert.equal(sha(JSON.stringify(all.slice(26))),'97f826ed9520b0eceed7ea20855f3cd45e3647e31d4c8a6d3e2419363e708582');assert.equal(all.filter(x=>x==='./').length,1);
  assert(sw.includes('const CACHE_NAME = "zhuo-wordbook-v100";'));assert(!all.some(x=>x.includes('/api/')||x.includes('/data/chinese-query-cache/')));assert.deepEqual(urls(restoreSearchRelease125ServiceWorkerShell(sw)),all.slice(26));assert.doesNotThrow(()=>restoreLifeCoverageServiceWorkerShell(sw));

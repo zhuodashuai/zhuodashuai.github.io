@@ -62,6 +62,12 @@
 - 普通密码恢复/账号删除仅作用于普通账号；GitHub Owner 模式不显示或执行这些操作。旧匿名 IndexedDB 复习、章节测验、随手记均原样保留，绝不自动归属某个账号。
 - 回滚点 `wordbook-before-selection-study-2026-10-17` 保留旧版代码；完整 Git bundle 和当时公开 JSON 另存本机 output。回滚代码时仍须保留 `MemberAuth` / `PersonalWordbook` 绑定和数据；已新增的 sourceContexts/learning 数据不能因 UI 回滚被清空。旧客户端不理解扩展字段时应提示更新，不应重写旧字段来“修复”。
 
+### 只读查词解释
+
+- `POST /api/v1/owner/ai/explain` 需要同源请求、GitHub Owner 会话及 CSRF 校验。请求体为 `{"input":"I'm down 在回应邀请时是什么意思？"}`，最多 200 个字符。普通账号和访客仍可使用浏览器里的词典、拼写提示和常见用法。
+- 仅使用当前 Cloudflare Workers AI 主模型，最多一次调用，超时 15 秒。与原有 AI 功能共用每分钟 6 次、每 UTC 日 20 次额度。不重试，不调用付费备用引擎。请求不读取私人词卡，解释不写入存储、草稿或公开词库。
+- 响应字段为 `term`、`meaning`、`exampleEn`、`exampleZh`、`alternatives` 和 `clarification`。语境不足时允许只返回追问。每次追问由用户确认后，连同原问题作为新请求发出。
+
 ### 普通账号基础本地词典（v75）
 
 - 查词仅由浏览器精确检索本站静态 `vocab/data/ecdict-core.json`，约 7,500 条，沿用 ECDICT 的 MIT 许可。没有新增查词 API，也不借用所有者的 AI、在线拼写或机器翻译；缺词、缺中文明确返回未收录，不拆短语取首词、不猜释义。账号与学习同步仍使用本站已有私有接口。

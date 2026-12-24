@@ -1,4 +1,5 @@
 import { organizeEntry, organizeExactDictionaryFallback } from "./ai";
+import { ExplainRequest, explainInput } from "./ai-explain";
 import { handleMemberRequest } from "./member-api";
 import { DictionaryCollectionRequestSchema } from "./dictionary-collection";
 import {
@@ -310,6 +311,21 @@ async function publicSnapshot(request: Request, env: Env): Promise<Response> {
   return jsonResponse(snapshot, 200, responseHeaders);
 }
 
+async function explain(request: Request, env: Env): Promise<Response> {
+  assertSameOriginWrite(request);
+  const session = await sessionContext(request);
+  await controlCall(env, "/session/assert", { sessionHash: session.hash, csrfToken: csrfValue(request) });
+  const parsed = ExplainRequest.safeParse(await readJsonBody(request, 2048));
+  if (!parsed.success) throw new ApiError(400, "invalid_input", "请输入 1 至 200 个字符的中文或英文词句。");
+  const config = readConfig(env);
+  if (!config.AI || config.AI_PROVIDER !== "cloudflare") {
+    throw new ApiError(503, "ai_not_configured", "AI 解释暂未启用，可以继续使用本地查词。");
+  }
+  await controlCall(env, "/rate", { subject: session.hash, kind: "ai" });
+  await controlCall(env, "/rate", { subject: "zhuo-owner-account", kind: "ai-daily" });
+  return jsonResponse(await explainInput(parsed.data.input, config.AI, config.CLOUDFLARE_AI_MODEL));
+}
+
 async function organize(request: Request, env: Env): Promise<Response> {
   const requestStartedAt = Date.now();
   assertSameOriginWrite(request);
@@ -474,6 +490,7 @@ async function routeApi(request: Request, env: Env): Promise<Response> {
   if (path === `${API_PREFIX}/auth/logout` && request.method === "POST") return logout(request, env);
   if (path === `${API_PREFIX}/owner/wordbook` && request.method === "GET") return ownerSnapshot(request, env);
   if (path === `${API_PREFIX}/owner/ai/organize` && request.method === "POST") return organize(request, env);
+  if (path === `${API_PREFIX}/owner/ai/explain` && request.method === "POST") return explain(request, env);
   if (path === `${API_PREFIX}/owner/publish` && request.method === "POST") return publish(request, env);
   if (path === `${API_PREFIX}/owner/dictionary-collection` && request.method === "POST") return collectOwnerDictionary(request, env);
   if (path === `${API_PREFIX}/owner/synonyms` && request.method === "POST") return recognizeOwnerSynonyms(request, env);

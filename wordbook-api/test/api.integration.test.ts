@@ -95,6 +95,104 @@ beforeEach(async () => {
   await reset();
 });
 
+describe("read-only owner explanations", () => {
+  const path = "/api/v1/owner/ai/explain";
+  const query = "I'm down 是什么意思（补充语境：朋友问我周六去不去）";
+  const answer = {
+    term: "I'm down", meaning: "在回应邀请时，口语里表示我愿意参加。",
+    exampleEn: "Coffee after class? I'm down.", exampleZh: "下课喝杯咖啡？我去。",
+    alternatives: [{ term: "feel down", meaning: "情绪低落" }], clarification: ""
+  };
+  function explain(csrf: string, run: unknown, body: unknown = { input: query }, headers: Record<string, string> = {}) {
+    return worker.fetch(new Request("https://admin.example" + path, {
+      method: "POST", body: JSON.stringify(body),
+      headers: { Cookie: SESSION_COOKIE, Origin: "https://admin.example", "Content-Type": "application/json", "X-CSRF-Token": csrf, ...headers }
+    }), { ...testEnv, AI_PROVIDER: "cloudflare", AI: run ? { run } as Ai : undefined as unknown as Ai });
+  }
+  const owner = () => testEnv.OWNER_CONTROL.get(testEnv.OWNER_CONTROL.idFromName("owner:zhuodashuai"));
+
+  it("accepts a mixed query with personal GitHub-owner CSRF, never publishes, and sends only the query", async () => {
+    await seedSession();
+    const session = await api("/api/v1/member/session", { headers: { Cookie: SESSION_COOKIE, "X-Wordbook-Auth": "github-owner" } });
+    const { csrfToken } = await session.json() as { csrfToken: string };
+    const run = vi.fn().mockResolvedValue({ response: JSON.stringify(answer) });
+    const external = vi.fn(() => { throw Error("unexpected external call"); });
+    vi.stubGlobal("fetch", external);
+    const response = await explain(csrfToken, run);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual(answer);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(response.headers.has("access-control-allow-origin")).toBe(false);
+    expect(external).not.toHaveBeenCalled();
+    expect(run).toHaveBeenCalledTimes(1);
+    const [model, options, transport] = run.mock.calls[0];
+    expect(model).toBe("@cf/zai-org/glm-4.7-flash");
+    expect(options.messages).toEqual([{ role: "system", content: expect.any(String) }, { role: "user", content: JSON.stringify({ input: query }) }]);
+    expect(options.response_format.json_schema.required.sort()).toEqual(Object.keys(answer).sort());
+    expect(transport.signal).toBeInstanceOf(AbortSignal);
+    const stored = await runInDurableObject(owner(), async (_instance, state) => [...await state.storage.list()]);
+    expect(stored.every(([key]) => /^(?:session:|rate:ai:|rate:ai-daily:)/u.test(key))).toBe(true);
+    expect(JSON.stringify(stored)).not.toContain("朋友问我");
+  });
+
+  it("allows a clarification without an invented meaning and accepts the full 200-character input", async () => {
+    const uncertain = { term: "", meaning: "", exampleEn: "", exampleZh: "", alternatives: [], clarification: "能补充前后几个词吗？" };
+    const run = vi.fn().mockResolvedValue({ choices: [{ message: { content: JSON.stringify(uncertain) } }] });
+    const response = await explain(await seedSession(), run, { input: "词".repeat(200) });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual(uncertain);
+  });
+
+  it("checks owner, origin, CSRF, body and provider before consuming quota", async () => {
+    const token = await seedSession(), run = vi.fn();
+    expect((await explain(token, run, undefined, { Cookie: "" })).status).toBe(401);
+    expect((await explain(token, run, undefined, { Origin: "https://other.example" })).status).toBe(403);
+    expect((await explain("x".repeat(43), run)).status).toBe(403);
+    for (const body of [{ input: "" }, { input: "词".repeat(201) }, { input: "word\u202e" }, { input: query, publish: true }]) {
+      expect((await explain(token, run, body)).status).toBe(400);
+    }
+    expect((await explain(token, run, { input: "词".repeat(1000) })).status).toBe(413);
+    expect((await explain(token, null)).status).toBe(503);
+    expect(run).not.toHaveBeenCalled();
+    const count = await runInDurableObject(owner(), async (_instance, state) => (await state.storage.list({ prefix: "rate:" })).size);
+    expect(count).toBe(0);
+  });
+
+  it("does not expose raw errors, retry or fall back to a paid model", async () => {
+    const token = await seedSession(), run = vi.fn();
+    const external = vi.fn();
+    vi.stubGlobal("fetch", external);
+    for (const raw of ["malformed", { ...answer, meaning: "English only" }, { ...answer, term: "<i>wrong</i>" },
+      { ...answer, exampleZh: "" }, { ...answer, extra: query }]) {
+      run.mockResolvedValueOnce({ response: raw });
+      const response = await explain(token, run);
+      expect(response.status).toBe(502);
+      expect(await response.text()).not.toContain(query);
+    }
+    run.mockRejectedValueOnce(new Error(query));
+    const failed = await explain(token, run);
+    expect(failed.status).toBe(503);
+    expect(await failed.text()).not.toContain(query);
+    expect(run).toHaveBeenCalledTimes(6);
+    expect(external).not.toHaveBeenCalled();
+  });
+
+  it.each(["ai", "ai-daily"])("uses the same %s budget as the organizer", async kind => {
+    const token = await seedSession(), run = vi.fn().mockResolvedValue({ response: answer });
+    const subject = kind === "ai" ? await sha256Hex(SESSION_ID) : "zhuo-owner-account";
+    for (let index = 0; index < (kind === "ai" ? 6 : 20); index++) {
+      const debit = await owner().fetch("https://owner.internal/rate", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind, subject })
+      });
+      expect(debit.status).toBe(200);
+    }
+    const blocked = await explain(token, run);
+    expect(blocked.status).toBe(429);
+    expect(Number(blocked.headers.get("retry-after"))).toBeGreaterThan(0);
+    expect(run).not.toHaveBeenCalled();
+  });
+});
+
 describe("worker API integration", () => {
   it("redirects every HTTP request to the same HTTPS URL before routing", async () => {
     const response = await worker.fetch(new Request("http://admin.example/owner?release=test", {

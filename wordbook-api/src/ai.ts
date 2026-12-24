@@ -59,7 +59,7 @@ type EcdictRow = [
 ];
 
 const EMPTY_EVIDENCE: LexicalEvidence = { text: "", sources: [], exact: false, candidateKeys: [] };
-const DEFAULT_CLOUDFLARE_MODEL = "@cf/zai-org/glm-4.7-flash";
+export const DEFAULT_CLOUDFLARE_MODEL = "@cf/zai-org/glm-4.7-flash";
 const DEFAULT_CLOUDFLARE_RETRY_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const DEFAULT_CLOUDFLARE_RESCUE_MODEL = "@cf/openai/gpt-oss-120b";
 const ECDICT_SOURCE_URL = "https://github.com/skywind3000/ECDICT";
@@ -761,7 +761,7 @@ function cloudflareFailure(error: unknown): ApiError {
   );
 }
 
-function cloudflareCandidate(payload: unknown): unknown {
+export function cloudflareCandidate(payload: unknown): unknown {
   if (!payload || typeof payload !== "object") throw new Error("Cloudflare Workers AI returned an empty result");
   const record = payload as Record<string, unknown>;
   if (typeof record.suggestedTerm === "string" && Array.isArray(record.senses)) return record;

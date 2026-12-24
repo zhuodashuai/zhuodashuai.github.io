@@ -11,6 +11,7 @@
   <link rel="icon" href="assets/icon-192.png" type="image/png">
   <link rel="stylesheet" href="dictionary.css?v=114">
   <link rel="stylesheet" href="app-navigation.css?v=105">
+  <link rel="stylesheet" href="lookup-help.css">
   <title>中英词典 · 卓的单词本</title>
 </head>
 <body class="app-shell" data-page="dictionary">
@@ -30,7 +31,7 @@
       <form id="dictionary-form" action="dictionary.html" role="search">
         <label for="dictionary-query">输入英文或中文释义</label>
         <div class="search-row">
-          <div class="search-input-wrap"><input id="dictionary-query" type="search" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="输入英文、短语或中文意思" aria-describedby="dictionary-hint"><button id="dictionary-clear" type="button" class="clear-query" aria-label="清空查询" hidden>×</button></div>
+          <div class="search-input-wrap"><input id="dictionary-query" type="search" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="单词、句子或描述" aria-describedby="dictionary-hint"><button id="dictionary-clear" type="button" class="clear-query" aria-label="清空查询" hidden>×</button></div>
           <button id="dictionary-submit" type="submit" disabled>准备中…</button>
         </div>
         <div class="search-support">
@@ -92,9 +93,10 @@
       </article>
     </section>
   </main>
-  <footer class="app-footer" inert data-app-navigation-pending><div><p>基础释义来自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener noreferrer">ECDICT</a>（<a href="data/expanded-dictionary/ECDICT-LICENSE.txt">MIT 许可证</a>）；其他释义逐项标明来源。</p><p>仅查询本站公开索引，不调用在线翻译或 AI。</p></div><nav aria-label="帮助与更多"><a href="guide.html">使用手册</a><a href="https://zhuodashuai.github.io/">学术主页</a><a id="dictionary-owner-link" href="https://zhuo-wordbook-api.zhuo-wordbook-api.workers.dev/personal.html?auth=owner" aria-label="卓：查词并公开收录">卓的公开词本 <span aria-hidden="true">↗</span></a></nav></footer>
+  <footer class="app-footer" inert data-app-navigation-pending><div><p>基础释义来自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener noreferrer">ECDICT</a>（<a href="data/expanded-dictionary/ECDICT-LICENSE.txt">MIT 许可证</a>）；其他释义逐项标明来源。</p><p>普通查词不调用在线翻译或 AI。仅在卓登录后主动选择时，才会使用 AI 解释。</p></div><nav aria-label="帮助与更多"><a href="guide.html">使用手册</a><a href="https://zhuodashuai.github.io/">学术主页</a><a id="dictionary-owner-link" href="https://zhuo-wordbook-api.zhuo-wordbook-api.workers.dev/personal.html?auth=owner" aria-label="卓：查词并公开收录">卓的公开词本 <span aria-hidden="true">↗</span></a></nav></footer>
   <aside id="update-banner" class="update-banner" role="status" hidden><span>发现新版本。</span><button type="button" id="apply-update">立即更新</button></aside>
   <script type="module" src="js/app-navigation-ready-v110.js"></script>
   <script type="module" src="js/dictionary-entry-v109.js?v=125"></script>
+  <script type="module" src="js/lookup-help.js"></script>
 </body>
 </html>

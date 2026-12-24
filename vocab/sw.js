@@ -295,6 +295,7 @@ const SHELL = [
   "./js/personal-selection.js", "./js/personal-study.js", "./js/study.js?v=77", "./js/review.js?v=77",
   "./quick-notes.html", "./quick-notes.css?v=77",
   "./writing.html", "./writing.css",
+  "./lookup-help.css", "./js/lookup-help.js", "./js/lookup-intent.js",
   "./js/quick-notes-app.js?v=77", "./js/quick-notes-storage.js?v=77",
   "./js/quick-notes-app.js", "./js/quick-notes-storage.js",
   "./", "./index.html", "./owner.html", "./guide.html", "./styles.css?v=96", "./styles.css?v=100", "./styles.css?v=117", "./manifest.webmanifest",

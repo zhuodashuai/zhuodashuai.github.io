@@ -23,7 +23,9 @@
 
 ## AI 与出处
 
-- 默认使用 Worker 自带的 Cloudflare Workers AI binding，无需第三方模型 API key。首轮由 `@cf/zai-org/glm-4.7-flash` 整理；若结果未通过服务端质量闸门，先改用 `@cf/google/gemma-4-26b-a4b-it`，仍未通过才用 `@cf/openai/gpt-oss-120b` 作最后兜底。三款均共享账户 allocation；生产配置不设付费 fallback，且整个 Owner 账户每 UTC 日最多 20 次 AI 整理，额度不可用时只保留本地草稿。
+- 在首页、中英查词或我的词本里，可以直接问“abacus 是什么意思”、输入口语短句或描述意思。浏览器先使用本站词典、拼写建议和常见用法。补充解释和拼写预览不会改写输入或收录词条。卓在收录模式下按 Enter 时，原有的英文精确命中收录规则仍然适用。
+- 在 Worker 登录后，卓可以点「AI 解释」，或为本页开启「本页查不到时自动问 AI」。只在主动提交后把这次问题和手动补充的语境发送给 Cloudflare Workers AI。重新打开页面需要再次开启。解释仅供参考，不会写入草稿或词库。
+- 默认使用 Worker 自带的 Cloudflare Workers AI binding，无需第三方模型 API key。首轮由 `@cf/zai-org/glm-4.7-flash` 整理。若结果未通过服务端质量闸门，先改用 `@cf/google/gemma-4-26b-a4b-it`，仍未通过才用 `@cf/openai/gpt-oss-120b` 作最后兜底。查词解释仅使用首选模型。三款均共享账户 allocation，生产配置不设付费 fallback。整个 Owner 账户每 UTC 日最多 20 次 AI 请求，由整理、查词解释和同义词比对共享。额度用完后仍能查词和编辑本地草稿。
 - 上述应用上限控制本站请求，但不能感知同一 Cloudflare 账户中其他 Worker 的用量；Workers Paid 账户仍可能在免费 allocation 之外产生 Cloudflare 用量费用。严格零超额费用还需要账户保持 Workers Free 或使用账户侧预算控制。
 - Cloudflare 路径先读取完整英文词条对应的本地 ECDICT 证据，再让模型做分义项、中文组织和例句补充。没有本地证据时会显示更强的人工复核警告。
 - ECDICT 精确命中但英文资料不完整时，已有中文不会被清空：它会作为“待复核”候选保留且禁止发布；每分钟限流时，精确词条也可使用这一安全本地兜底。
